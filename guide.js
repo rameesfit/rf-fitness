@@ -141,6 +141,9 @@ var RPCSS='<svg width="0" height="0" style="position:absolute" aria-hidden="true
 '@keyframes dyin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}@keyframes cin{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}'+
 '@media(prefers-reduced-motion:reduce){.dy.go .dyb,.dy.go .ex,.figw:before{animation:none}}</style>';
 
+var PROCSS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rfm" gradientUnits="userSpaceOnUse" x1="0" y1="66" x2="0" y2="108"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="rfb" gradientUnits="userSpaceOnUse" x1="52" y1="0" x2="148" y2="0"><stop offset="0" style="stop-color:var(--b1)"/><stop offset=".5" style="stop-color:var(--b3)"/><stop offset="1" style="stop-color:var(--b1)"/></linearGradient><filter id="rfglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg><style>:root{--b1:#8C807D;--b2:#A99D9A;--b3:#C2B7B4}@media(prefers-color-scheme:dark){:root{--b1:#2A2224;--b2:#46393C;--b3:#5E4F52}}'+
+'.fig .pb{fill:url(#rfb);stroke:rgba(255,255,255,.1);stroke-width:1}.fig .sk{fill:var(--b2);stroke:none}.fig .lb{stroke:var(--b2);fill:none}.fig .hr{fill:#2E1F21;stroke:var(--b3);stroke-width:1px}.fig .mu path{fill:url(#rfm);stroke:none;filter:url(#rfglow)}.fig .mu2{fill:var(--g1);opacity:.55;stroke:none}.fig .ln{stroke:rgba(0,0,0,.28);stroke-width:1.5px;fill:none}.fig .ab{fill:var(--b1);stroke:none;opacity:.8}.fig .tp{fill:var(--g2);stroke:none;opacity:.95}.fig .tpl{stroke:var(--g2);stroke-width:4px;fill:none}.fig .fl{stroke:var(--l);stroke-width:2px}.fig .bn{fill:var(--l);stroke:none}.fig .eq{stroke-linecap:round}</style>';
+
 // ---- Per-client plan renderer. plan=[{day,rest,title,items:[{k|db,sr,tempo,rest,sec}]}], k = index in EX
 function renderPlan(id,plan){var el=document.getElementById(id);if(!el)return;
   var h=plan.length?'<p class="m">'+tr('legend')+'</p>':'<p class="m">'+tr('nop')+'</p>';
@@ -154,9 +157,52 @@ function renderPlan(id,plan){var el=document.getElementById(id);if(!el)return;
       if(t.db){var ok=function(p){return /^[\w\-.\/() %]+$/.test(String(p||''))};
         var im=(t.im||[]).filter(ok).map(function(p){return '<img draggable="false" alt="'+rpE(t.nm)+'" src="'+DBURL+'exercises/'+encodeURI(p)+'">'}).join('');
         h+=rpCard(i,k,rpE(t.nm),'<div class="figw">'+PHCSS+'<div class="ph">'+im+'</div></div>',t,(t.ins&&t.ins.length?'<ol class="cue">'+t.ins.map(function(x){return '<li>'+rpE(x)+'</li>'}).join('')+'</ol>':''),'',sn(t.sec||''));return}
-      var e=EX[t.k];if(!e)return;
-      h+=rpCard(i,k,e.n,'<div class="figw"><svg class="fig" viewBox="0 0 200 118" role="img" aria-label="'+e.n+' animation">'+e.svg+'</svg></div>',t,'<ol class="cue">'+e.cues.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ol>',e.bad,sn(t.sec||''))});
+      var e=EX[t.k];if(!e)return;var pro=proSvg(t.k,GENDER,t.tempo||e.tempo);
+      h+=rpCard(i,k,e.n,'<div class="figw"><svg class="fig" viewBox="0 0 200 '+(pro?180:118)+'" role="img" aria-label="'+e.n+' animation">'+(pro||e.svg)+'</svg></div>',t,'<ol class="cue">'+e.cues.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ol>',e.bad,sn(t.sec||''))});
     h+='</div></details>'});
-  el.innerHTML=RPCSS+h;
+  el.innerHTML=RPCSS+PROCSS+h;
   el.querySelectorAll('details.dy').forEach(function(d){if(d.open)d.classList.add('go');d.addEventListener('toggle',function(){d.classList.toggle('go',d.open)})});
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)el.querySelectorAll('svg').forEach(function(s){s.pauseAnimations()})}
+
+// ================= Muscle-body figures (male / female), front view. Chest exercises first =================
+var GENDER='male';function setGender(g){GENDER=(g=='female')?'female':'male'}
+var BGEO={male:{sw:40,cw:37,ww:27,hr:14,uw:18,fw:15,sj:34,hw:7,nk:7},female:{sw:33,cw:30,ww:21,hr:13,uw:14,fw:12,sj:28,hw:6,nk:6}};
+var PRO={0:{t:'press',eq:'bar'},1:{t:'press',eq:'db',inc:1},2:{t:'fly',eq:'db'},3:{t:'cross',h:1},4:{t:'push'},5:{t:'press',eq:'db'},6:{t:'press',eq:'bar',inc:1},7:{t:'press',eq:'bar'},8:{t:'fly',eq:'pad'},9:{t:'push',inc:1}};
+function pv(v){return Array.isArray(v)?v[0]:v}
+function pa(at,v,p){return Array.isArray(v)?an(at,v[0],v[1],p):''}
+function xs(s,v){return Array.isArray(v)?[100+s*v[0],100+s*v[1]]:100+s*v}
+function ad(v,d){return Array.isArray(v)?[v[0]+d,v[1]+d]:v+d}
+function pln(a,b,c,d,w,cls,p){return '<line class="'+cls+'" style="stroke-width:'+w+'px" x1="'+pv(a)+'" y1="'+pv(b)+'" x2="'+pv(c)+'" y2="'+pv(d)+'">'+pa('x1',a,p)+pa('y1',b,p)+pa('x2',c,p)+pa('y2',d,p)+'</line>'}
+function pcr(x,y,r,cls,p){return '<circle class="'+cls+'" r="'+r+'" cx="'+pv(x)+'" cy="'+pv(y)+'">'+pa('cx',x,p)+pa('cy',y,p)+'</circle>'}
+function pTr(a,b,p){var t=p[0]+p[1]+p[2]+(p[3]||0),k=[0,p[0]/t,(p[0]+p[1])/t,(p[0]+p[1]+p[2])/t],v=['0 '+a,'0 '+b,'0 '+b,'0 '+a];if(p[3]){k.push(1);v.push('0 '+a)}else k[3]=1;
+  return '<animateTransform attributeName="transform" type="translate" values="'+v.join(';')+'" keyTimes="'+k.map(function(x){return +x.toFixed(3)}).join(';')+'" dur="'+t+'s" repeatCount="indefinite"/>'}
+function pBody(g,oy,p){var P=BGEO[g],L=function(d){return 100-d},R=function(d){return 100+d},sw=P.sw,cw=P.cw,ww=P.ww,hr=P.hr,f=g=='female',h='';
+  h+='<path class="pb" d="M'+L(sw)+' 82 Q'+L(sw*.55)+' 68 100 70 Q'+R(sw*.55)+' 68 '+R(sw)+' 82 L'+R(cw)+' 112 L'+R(ww)+' 160 L'+R(ww)+' 250 L'+L(ww)+' 250 L'+L(ww)+' 160 L'+L(cw)+' 112Z"/>';
+  h+='<rect class="sk" x="'+L(P.nk)+'" y="56" width="'+P.nk*2+'" height="20" rx="5"/><circle class="sk" cx="100" cy="44" r="'+hr+'"/>';
+  h+='<path class="hr" d="M'+L(hr)+' 43 A'+hr+' '+hr+' 0 0 1 '+R(hr)+' 43 Q100 '+(43-hr*.5)+' '+L(hr)+' 43Z"/>';
+  if(f)h+='<ellipse class="hr" cx="'+R(hr+3)+'" cy="53" rx="4.5" ry="11" transform="rotate(-18 '+R(hr+3)+' 53)"/>';
+  var pec='M97 76 C'+L(sw*.5)+' 66 '+L(sw-5)+' 72 '+L(sw-3)+' 86 C'+L(cw+1)+' 99 '+L(cw*.5)+' 108 97 99 C95 91 96 83 97 76Z';
+  h+='<g class="mu"><path d="'+pec+'"/><path transform="translate(200 0) scale(-1 1)" d="'+pec+'"/><animate attributeName="opacity" values=".78;1;.78" dur="2s" repeatCount="indefinite"/></g>';
+  h+='<path class="ln" d="M100 76 L100 100"/><path class="mu2" d="M93 68 Q'+L(sw*.55)+' 70 '+L(sw-3)+' 84 L'+L(sw*.45)+' 84Z"/><path class="mu2" transform="translate(200 0) scale(-1 1)" d="M93 68 Q'+L(sw*.55)+' 70 '+L(sw-3)+' 84 L'+L(sw*.45)+' 84Z"/>';
+  if(f){h+='<path class="tp" d="M'+L(cw-3)+' 98 Q100 110 '+R(cw-3)+' 98 L'+R(cw-5)+' 115 Q100 123 '+L(cw-5)+' 115Z"/><path class="tpl" d="M'+L(cw-8)+' 100 L'+L(13)+' 74 M'+R(cw-8)+' 100 L'+R(13)+' 74"/><path class="ln" d="M100 124 L100 170"/><path class="ln" d="M93 138 L107 138 M94 152 L106 152"/>'}
+  else{for(var i=0;i<3;i++){var y=112+i*15;h+='<rect class="ab" x="90" y="'+y+'" width="9" height="12" rx="4"/><rect class="ab" x="101" y="'+y+'" width="9" height="12" rx="4"/>'}}
+  var tr=Array.isArray(oy)?pTr(oy[0],oy[1],p):'';
+  return '<g transform="translate(0,'+pv(oy)+')">'+h+tr+'</g>'}
+function proSvg(k,g,tempo){var sp=PRO[k];if(!sp)return null;g=BGEO[g]?g:'male';var P=BGEO[g],SJ=P.sj,SY=80,uw=P.uw,fw=P.fw,hw=P.hw,m=/(\d+)\s*-\s*(\d+)\s*-\s*(\d+)/.exec(tempo||''),
+  p=m?[+m[1],+m[2],+m[3],sp.h?1:0]:(sp.t=='push'?[2,0,1,0]:[3,1,1,0]);if(sp.t=='push')p[3]=0;
+  var h='<g class="env">',arms='',eq='',E,H,S,t=sp.t;
+  if(t=='push'){var inc=sp.inc,up=inc?12:32,dn=inc?42:62,hy=inc?150:170;
+    h+=inc?'<rect class="bn" x="46" y="152" width="108" height="20" rx="6"/>':'<line class="fl" x1="12" y1="172" x2="188" y2="172"/>';
+    h+=pBody(g,[up,dn],p);S=[SY+up,SY+dn];E={x:[SJ+8,SJ+29],y:inc?[121,125]:[141,146]};H={x:SJ+16,y:hy}}
+  else{h+=pBody(g,0,p);S=SY;
+    if(t=='press'){var bar=sp.eq=='bar',ty=sp.inc?46:56;H={x:bar?SJ+10:[SJ+4,SJ+14],y:[SY-ty,SY-(bar?6:4)]};E={x:bar?[SJ+5,SJ+22]:[SJ+3,SJ+22],y:[SY-(sp.inc?22:28),SY+20]}}
+    else if(t=='fly'){E={x:[SJ+10,SJ+26],y:[SY+14,SY+4]};H={x:[16,SJ+54],y:[SY+8,SY+10]}}
+    else{E={x:[SJ-2,SJ+24],y:[SY+26,SY-2]};H={x:[8,SJ+48],y:[SY+44,SY+8]}}}
+  [-1,1].forEach(function(s){var sx=100+s*SJ,ex=xs(s,E.x),hx=xs(s,H.x);
+    arms+=pln(sx,S,ex,E.y,uw,'lb',p)+pln(ex,E.y,hx,H.y,fw,'lb',p)+pcr(sx,S,uw*.62,'sk',p)+pcr(ex,E.y,uw*.55,'sk',p)+pcr(sx,S,uw*.7,'mu2',p)+pcr(hx,H.y,hw,'sk',p);
+    if(t=='press'){if(sp.eq=='bar')eq+=pln(xs(s,SJ+29),ad(H.y,-17),xs(s,SJ+29),ad(H.y,17),8,'eq',p);
+      else eq+=pln(xs(s,ad(H.x,-11)),H.y,xs(s,ad(H.x,11)),H.y,5,'eq',p)+pln(xs(s,ad(H.x,-12)),ad(H.y,-10),xs(s,ad(H.x,-12)),ad(H.y,10),7,'eq',p)+pln(xs(s,ad(H.x,12)),ad(H.y,-10),xs(s,ad(H.x,12)),ad(H.y,10),7,'eq',p)}
+    else if(t=='fly'){eq+=sp.eq=='pad'?pln(hx,ad(H.y,-15),hx,ad(H.y,15),11,'eq',p):pcr(hx,H.y,9,'eq',p)}
+    else if(t=='cross'){eq+='<circle class="eq" cx="'+(100+s*90)+'" cy="8" r="5"/>'+pln(100+s*90,8,hx,H.y,2.5,'eq',p)+pcr(hx,H.y,4.5,'eq',p)}});
+  if(t=='press'&&sp.eq=='bar')eq+=pln(100-SJ-29,H.y,100+SJ+29,H.y,6,'eq',p);
+  return h+arms+eq+'</g>'}

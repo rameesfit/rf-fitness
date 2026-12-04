@@ -4,13 +4,13 @@
 <div id="app" hidden>
 <div class="c"><h2>New client</h2><input id="nn" placeholder="Name"><input id="np" type="tel" placeholder="Phone number"><input id="npin" inputmode="numeric" placeholder="6-digit PIN"><input id="nd" type="number" placeholder="Membership days (default 30)"><button id="add">Add client (after cash paid)</button><p id="m"></p></div>
 <div class="c"><h2>Client plan</h2><select id="sel"></select>
-<div id="ed" hidden><div class="r"><b>Copy workout from another client</b><select id="cs"></select><button class="s" id="cc">Copy workout</button></div><p>Tap "Make rest day" on any day that should be a rest day.</p><div id="b"></div><datalist id="mus"><option value="Chest"><option value="Back"><option value="Shoulders"><option value="Front shoulder"><option value="Rear shoulder"><option value="Biceps"><option value="Triceps"><option value="Forearms"><option value="Legs"><option value="Quadriceps"><option value="Hamstrings"><option value="Glutes"><option value="Calves"><option value="Abs"><option value="Cardio"></datalist>
+<div id="ed" hidden><div class="r"><b>Body figure for this client</b><select id="gen"><option value="male">Male</option><option value="female">Female</option></select></div><div class="r"><b>Copy workout from another client</b><select id="cs"></select><button class="s" id="cc">Copy workout</button></div><p>Tap "Make rest day" on any day that should be a rest day.</p><div id="b"></div><datalist id="mus"><option value="Chest"><option value="Back"><option value="Shoulders"><option value="Front shoulder"><option value="Rear shoulder"><option value="Biceps"><option value="Triceps"><option value="Forearms"><option value="Legs"><option value="Quadriceps"><option value="Hamstrings"><option value="Glutes"><option value="Calves"><option value="Abs"><option value="Cardio"></datalist>
 <h3>Diet plan</h3><textarea id="diet" rows="8"></textarea><button id="save">Save plan</button> <span id="ok"></span></div></div>
 <button class="s" id="out">Logout</button></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="config.js"></script><script src="guide.js"></script>
+<script src="config.js"></script><script src="guide.js?v=10"></script>
 <script>
 firebase.initializeApp(FIREBASE_CONFIG);var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)},P=[],cur=null,M={};
 var GR={};EX.forEach(function(e,i){(GR[e.g||'Other']=GR[e.g||'Other']||[]).push('<option value="'+i+'">'+e.n+'</option>')});var opts=Object.keys(GR).map(function(g){return '<optgroup label="'+g+'">'+GR[g].join('')+'</optgroup>'}).join('');
@@ -23,7 +23,7 @@ $('add').onclick=function(){var sec;try{sec=firebase.app('sec')}catch(e){sec=fir
  sec.auth().createUserWithEmailAndPassword(mail($('np').value),$('npin').value).then(function(c){var x=new Date();x.setDate(x.getDate()+(+$('nd').value||30));
   return db.collection('members').doc(c.user.uid).set({name:$('nn').value,expiry:firebase.firestore.Timestamp.fromDate(x),plan:'[]',diet:''}).then(function(){return sec.auth().signOut()})})
  .then(function(){$('m').textContent="Client added.";load()}).catch(function(e){$('m').textContent=e.message})};
-$('sel').onchange=function(){cur=this.value;$('ed').hidden=!cur;if(!cur)return;P=normWeek(JSON.parse(M[cur].plan||'[]'));$('diet').value=M[cur].diet||'';draw()};
+$('sel').onchange=function(){cur=this.value;$('ed').hidden=!cur;if(!cur)return;P=normWeek(JSON.parse(M[cur].plan||'[]'));$('diet').value=M[cur].diet||'';$('gen').value=M[cur].gender||'male';draw()};
 var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function blankWeek(){return WD.map(function(n){return{day:n,title:'',rest:false,items:[]}})}
 function normWeek(x){return(x.length==7&&x[0].day=='Sunday')?x:blankWeek()}
@@ -54,5 +54,5 @@ function draw(){$('b').innerHTML=P.map(function(d,i){var top='<div class="c"><b>
  (CS=null,CN=0,'')+d.items.map(function(t,j){var sc=t.sec||'',hd='';if(sc!==CS){CS=sc;CN=0;if(sc)hd='<div class="r"><b style="color:var(--a)">'+esc(sc)+'</b></div>'}CN++;var f=function(n,ph){return '<input value="'+esc(t[n])+'" placeholder="'+ph+'" oninput="P['+i+'].items['+j+'].'+n+'=this.value">'};
   return hd+'<div class="r"><b>'+CN+'. '+esc(t.db?t.nm:EX[t.k].n)+'</b>'+f('sr','Sets x reps')+f('tempo','Tempo')+f('rest','Rest')+'<button class="s" onclick="mvI('+i+','+j+',-1)">&#9650;</button> <button class="s" onclick="mvI('+i+','+j+',1)">&#9660;</button> <button class="s" onclick="P['+i+'].items.splice('+j+',1);draw()">Remove</button></div>'}).join('')+
  '<div class="r"><b>Add exercises</b><select id="mu'+i+'" onchange="pick('+i+')">'+MU+'</select><input id="q'+i+'" placeholder="Search (optional), e.g. press, curl" oninput="pick('+i+')"><div id="ck'+i+'"></div><input id="sc'+i+'" list="mus" placeholder="Section name (optional, default = muscle)"><button class="s" onclick="addPicked('+i+')">+ Add ticked exercises</button> <span id="dm'+i+'"></span></div></div>'}).join('')}
-$('save').onclick=function(){db.collection('members').doc(cur).update({plan:JSON.stringify(P),diet:$('diet').value}).then(function(){M[cur].plan=JSON.stringify(P);M[cur].diet=$('diet').value;$('ok').textContent="Saved"}).catch(function(e){$('ok').textContent=e.message})};
+$('save').onclick=function(){db.collection('members').doc(cur).update({plan:JSON.stringify(P),diet:$('diet').value,gender:$('gen').value}).then(function(){M[cur].plan=JSON.stringify(P);M[cur].diet=$('diet').value;M[cur].gender=$('gen').value;$('ok').textContent="Saved"}).catch(function(e){$('ok').textContent=e.message})};
 </script></div></body></html>
