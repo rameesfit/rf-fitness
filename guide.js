@@ -98,6 +98,7 @@ X('Abs','Side Plank',tPlank(A1),'3 x 20-30 sec each side','Hold','45 sec',["Elbo
 ].forEach(function(e){EX.push(e)});
 
 // ================= Photo exercises from Free Exercise DB (public domain, Unlicense) =================
+var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 var DBURL='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/';
 var PHCSS='<style>.ph{position:relative;max-width:320px;margin:0 auto;pointer-events:none;-webkit-user-select:none;user-select:none}.ph img{width:100%;display:block;border-radius:8px;-webkit-touch-callout:none}.ph img+img{position:absolute;top:0;left:0;animation:phf 2s step-end infinite}@keyframes phf{0%{opacity:0}50%{opacity:1}}</style>';
 function dbCard(t,i,s){var ok=function(p){return /^[\w\-.\/() %]+$/.test(String(p||''))};
@@ -114,7 +115,7 @@ function renderGuide(id){var el=document.getElementById(id);if(!el)return;
 function renderPlan(id,plan){var el=document.getElementById(id);if(!el)return;
   var css=PHCSS+'<style>.fig{width:100%;max-width:320px;display:block;margin:0 auto;color:var(--ink)}.fig line,.fig path,.fig rect{stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}.fig .h{fill:currentColor;stroke:none}.fig .eq{stroke:var(--a);fill:var(--a)}.fig .o{fill:none}.chips span{display:inline-block;border:1px solid var(--l);border-radius:999px;padding:2px 12px;margin:2px 4px 2px 0;font-size:14px}.cue{margin:8px 0 8px 20px;padding:0}.bad{color:var(--m);font-size:15px}</style>';
   var h=plan.length?'<p class="m">Tempo = seconds lowering - pause at bottom - lifting.</p>':'<p class="m">Your trainer has not added a plan yet.</p>';
-  plan.forEach(function(d){h+='<h3>'+String(d.day).replace(/[&<>]/g,'')+'</h3>';
+  plan.forEach(function(d){var tdy=(d.day==DN[new Date().getDay()]);h+='<h3>'+String(d.day).replace(/[&<>]/g,'')+(d.title?' - '+String(d.title).replace(/[&<>]/g,''):'')+(tdy?' (Today)':'')+'</h3>';if(d.rest){h+='<div class="c" style="white-space:normal">Rest day. Relax and recover.</div>';return}
     d.items.forEach(function(t,i){var s=function(x){return String(x||'').replace(/[&<>"]/g,'')};if(t.db){h+=dbCard(t,i,s);return}var e=EX[t.k];if(!e)return;
       h+='<div class="c" style="white-space:normal"><b>'+(i+1)+'. '+e.n+'</b><svg class="fig" viewBox="0 0 200 118" role="img" aria-label="'+e.n+' animation">'+e.svg+'</svg><div class="chips"><span>Sets x reps: '+s(t.sr)+'</span><span>Tempo: '+s(t.tempo)+'</span><span>Rest: '+s(t.rest)+'</span></div><ul class="cue">'+e.cues.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ul><div class="bad">Avoid: '+e.bad+'</div></div>'})});
   el.innerHTML=css+h;
