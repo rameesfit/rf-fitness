@@ -1,11 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RF FITNESS - Member</title>
-<style>:root{--bg:#E9ECEF;--s:#F8F9FA;--ink:#0E1B2C;--m:#4D5A6A;--l:#C3CBD3;--a:#E8501A}
-@media(prefers-color-scheme:dark){:root{--bg:#0B1420;--s:#142133;--ink:#ECF0F4;--m:#9AA8B8;--l:#2A3B52;--a:#FF6A33}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}.w{max-width:680px;margin:0 auto;padding:20px}
-h1{margin:0 0 16px}input{width:100%;box-sizing:border-box;padding:13px;margin:6px 0 14px;border:1.5px solid var(--l);border-radius:10px;background:var(--s);color:var(--ink);font:inherit}
-button{background:var(--a);color:#fff;border:0;border-radius:10px;padding:14px 24px;font:inherit;font-weight:700;cursor:pointer}
-.c{background:var(--s);border:1px solid var(--l);border-radius:10px;padding:16px;margin:12px 0;white-space:pre-wrap}#e{color:var(--a);font-weight:700}.m{color:var(--m)}a{color:var(--a)}.nocopy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@media print{#wk{display:none}body:before{content:"Printing is not allowed";font-size:30px}}h3{margin:20px 0 4px}</style></head><body><div class="w">
-<h1>RF FITNESS</h1>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="theme.css"><style>.nocopy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@media print{#wk{display:none}body:before{content:"Printing is not allowed";font-size:30px}}</style></head><body><div class="w">
+<div class="top"><img class="lg" src="logo.png" alt="Coach Ramees RF logo"><b>RF FITNESS</b></div>
 <div id="login"><label>Phone number</label><input id="ph" type="tel" inputmode="tel"><label>PIN</label><input id="pin" type="password" inputmode="numeric"><button id="go">Login</button><p id="e"></p><p><a href="index.html">Back</a></p></div>
 <div id="plan" hidden><p class="m" id="who"></p><h2>Workout plan</h2><div id="wk" class="nocopy"></div><h2>Diet plan</h2><div class="c" id="dt"></div><p><button id="cp">Copy diet</button> <button id="dl">Download diet</button></p><button id="out">Logout</button></div>
 </div>
@@ -26,7 +21,7 @@ auth.onAuthStateChanged(function(u){
     $('who').innerHTML='<b style="font-size:20px">'+x.name.replace(/[&<>]/g,'')+'</b><br>Membership ends: <b>'+ed.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+'</b> ('+left+' day'+(left==1?'':'s')+' left)';
     renderPlan('wk',JSON.parse(x.plan||'[]'));$('dt').textContent=x.diet||"";
   }).catch(function(){
-    $('plan').hidden=true;$('login').hidden=false;$('e').textContent="Your membership has expired. Please renew at the gym.";auth.signOut();
+    $('plan').hidden=true;$('login').hidden=false;$('e').textContent="Your membership has expired. Please renew.";auth.signOut();
   });
 });
 
