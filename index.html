@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RF FITNESS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hind:wght@400;600;700&family=Tajawal:wght@400;700;900&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#E9ECEF;--surface:#F8F9FA;--ink:#0E1B2C;--muted:#4D5A6A;--line:#C3CBD3;--accent:#E8501A;--on-accent:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0B1420;--surface:#142133;--ink:#ECF0F4;--muted:#9AA8B8;--line:#2A3B52;--accent:#FF6A33}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0B1420;--surface:#142133;--ink:#ECF0F4;--muted:#9AA8B8;--line:#2A3B52;--accent:#FF6A33}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html[lang=ar] .en,html[lang=en] .ar{display:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 'Hind','Tajawal',system-ui,sans-serif}
+html[lang=ar] body{font-family:'Tajawal','Hind',system-ui,sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.top b{font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.06em}
+button,a,input,select,textarea{font:inherit}
+.lang{appearance:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{padding:40px 0 32px}
+.hero h1{margin:0;font:400 clamp(72px,24vw,150px)/.88 'Bebas Neue',sans-serif;letter-spacing:.01em}
+html[lang=ar] .hero h1{font:900 clamp(44px,13vw,80px)/1.1 'Tajawal',sans-serif}
+.hero p{margin:20px 0 24px;max-width:28em;color:var(--muted);font-size:19px}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);border:0;text-decoration:none;font-weight:700;border-radius:10px;padding:16px 26px;cursor:pointer}
+h2{margin:48px 0 14px;font:400 36px/1 'Bebas Neue',sans-serif;letter-spacing:.03em}
+html[lang=ar] h2{font:900 26px/1.3 'Tajawal',sans-serif}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 40px/1 'Bebas Neue',sans-serif;color:var(--accent)}
+.steps b{display:block}
+.steps span.d{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card b{display:block;font-size:19px}
+.card span.d{color:var(--muted);font-size:15px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,select,textarea{width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:13px 14px}
+textarea{min-height:84px;resize:vertical}
+#msg{margin:12px 0 0;color:var(--accent);font-weight:700;min-height:1.6em}
+.note{margin-top:14px;color:var(--muted);font-size:15px}
+footer{margin-top:44px;color:var(--muted);font-size:14px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <b>RF FITNESS</b>
+    <button class="lang" id="lang" type="button"><span class="en">العربية</span><span class="ar">English</span></button>
+  </div>
+
+  <section class="hero">
+    <h1>RF FITNESS</h1>
+    <p><span class="en">Register, pay by UPI or cash, and get your own workout and diet plan.</span><span class="ar">سجّل، ادفع عبر UPI أو نقدًا، واحصل على برنامج التمرين والتغذية الخاص بك.</span></p>
+    <a class="btn" href="#register"><span class="en">Register now</span><span class="ar">سجّل الآن</span></a>
+  </section>
+
+  <h2><span class="en">How it works</span><span class="ar">كيف يعمل</span></h2>
+  <ol class="steps">
+    <li><div><b><span class="en">Register below</span><span class="ar">سجّل بالأسفل</span></b><span class="d"><span class="en">Send your details to us on WhatsApp.</span><span class="ar">أرسل بياناتك لنا عبر واتساب.</span></span></div></li>
+    <li><div><b><span class="en">Pay by UPI or cash</span><span class="ar">ادفع عبر UPI أو نقدًا</span></b><span class="d"><span class="en">Your place is confirmed after the payment.</span><span class="ar">يتم تأكيد مكانك بعد الدفع.</span></span></div></li>
+    <li><div><b><span class="en">Get your plans</span><span class="ar">استلم برنامجك</span></b><span class="d"><span class="en">Your workout plan and diet plan come to you on WhatsApp.</span><span class="ar">يصلك برنامج التمرين والتغذية على واتساب.</span></span></div></li>
+  </ol>
+
+  <h2><span class="en">What you get</span><span class="ar">ماذا تحصل</span></h2>
+  <div class="two">
+    <div class="card"><b><span class="en">Workout plan</span><span class="ar">برنامج تمرين</span></b><span class="d"><span class="en">Written for your goal and level.</span><span class="ar">مكتوب حسب هدفك ومستواك.</span></span></div>
+    <div class="card"><b><span class="en">Diet plan</span><span class="ar">برنامج تغذية</span></b><span class="d"><span class="en">Meals that fit your goal.</span><span class="ar">وجبات تناسب هدفك.</span></span></div>
+  </div>
+
+  <h2 id="register"><span class="en">Register</span><span class="ar">التسجيل</span></h2>
+  <div>
+    <label for="name"><span class="en">Name</span><span class="ar">الاسم</span></label>
+    <input id="name" autocomplete="name">
+    <label for="phone"><span class="en">Phone number</span><span class="ar">رقم الهاتف</span></label>
+    <input id="phone" type="tel" inputmode="tel" autocomplete="tel">
+    <label for="goal"><span class="en">Your goal</span><span class="ar">هدفك</span></label>
+    <select id="goal">
+      <option value="Lose fat">Lose fat / خسارة الدهون</option>
+      <option value="Build muscle">Build muscle / بناء العضلات</option>
+      <option value="Get fit">Get fit / لياقة عامة</option>
+    </select>
+    <label for="note"><span class="en">Anything we should know? (optional)</span><span class="ar">هل هناك شيء نعرفه؟ (اختياري)</span></label>
+    <textarea id="note"></textarea>
+    <p id="msg" role="status"></p>
+    <button class="btn" id="send" type="button"><span class="en">Send on WhatsApp</span><span class="ar">أرسل عبر واتساب</span></button>
+    <p class="note"><span class="en">Your message opens in WhatsApp. Press send there to finish.</span><span class="ar">ستفتح رسالتك في واتساب. اضغط إرسال هناك لإتمام التسجيل.</span></p>
+  </div>
+
+  <div id="pay" hidden>
+    <h2><span class="en">Pay by UPI</span><span class="ar">الدفع عبر UPI</span></h2>
+    <div class="card"><div id="price" style="font:400 56px/1 'Bebas Neue',sans-serif;color:var(--accent)"></div><b id="upiid"></b>
+      <p><a class="btn" id="upipay" href="#"><span class="en">Pay with UPI app</span><span class="ar">ادفع بتطبيق UPI</span></a></p>
+      <p><button class="lang" id="upicopy" type="button"><span class="en">Copy UPI ID</span><span class="ar">نسخ معرّف UPI</span></button>
+      <a class="lang" id="paid" href="#" target="_blank" style="display:inline-block;text-decoration:none"><span class="en">I have paid</span><span class="ar">لقد دفعت</span></a></p>
+      <span class="d"><span class="en">After paying, send the screenshot on WhatsApp.</span><span class="ar">بعد الدفع أرسل لقطة الشاشة عبر واتساب.</span></span></div>
+  </div>
+
+  <footer>RF FITNESS &middot; <a href="member.html">Member login</a></footer>
+</div>
+<script>
+var WA = "918921843552"; // gym WhatsApp number with country code, digits only
+var T = {
+  en:{need:"Please enter your name and phone number.",nowa:"WhatsApp number is not set yet.",hi:"Hello RF FITNESS, I want to register.",n:"Name",p:"Phone",g:"Goal",m:"Note"},
+  ar:{need:"الرجاء إدخال الاسم ورقم الهاتف.",nowa:"رقم واتساب غير مضبوط بعد.",hi:"مرحبا RF FITNESS، أريد التسجيل.",n:"الاسم",p:"الهاتف",g:"الهدف",m:"ملاحظة"}
+};
+document.getElementById('lang').addEventListener('click',function(){
+  var h=document.documentElement,ar=h.lang==='ar';
+  h.lang=ar?'en':'ar';h.dir=ar?'ltr':'rtl';
+});
+document.getElementById('send').addEventListener('click',function(){
+  var t=T[document.documentElement.lang],msg=document.getElementById('msg');
+  var n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.trim();
+  if(!n||!p){msg.textContent=t.need;return}
+  if(!WA){msg.textContent=t.nowa;return}
+  msg.textContent="";
+  var g=document.getElementById('goal').value,m=document.getElementById('note').value.trim();
+  var text=t.hi+"\n"+t.n+": "+n+"\n"+t.p+": "+p+"\n"+t.g+": "+g+(m?"\n"+t.m+": "+m:"");
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text),"_blank");
+});
+var UPI_ID="8921843552@ibl", UPI_NAME="RF FITNESS", AMOUNT="2999"; // put your UPI ID here, e.g. "name@okhdfcbank"
+if(UPI_ID){document.getElementById('pay').hidden=false;document.getElementById('upiid').textContent=UPI_ID;document.getElementById('price').textContent=AMOUNT?'\u20B9'+AMOUNT:'';
+document.getElementById('upipay').href="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent(UPI_NAME)+"&cu=INR"+(AMOUNT?"&am="+AMOUNT:"");
+document.getElementById('upicopy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(UPI_ID)};
+document.getElementById('paid').href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello RF FITNESS, I have paid by UPI. Screenshot attached.")}
+</script>
+</body>
+</html>

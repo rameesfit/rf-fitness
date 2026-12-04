@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RF FITNESS - Trainer</title>
+<style>:root{--bg:#E9ECEF;--s:#F8F9FA;--ink:#0E1B2C;--m:#4D5A6A;--l:#C3CBD3;--a:#E8501A}
+@media(prefers-color-scheme:dark){:root{--bg:#0B1420;--s:#142133;--ink:#ECF0F4;--m:#9AA8B8;--l:#2A3B52;--a:#FF6A33}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}.w{max-width:720px;margin:0 auto;padding:20px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px;margin:4px 0 10px;border:1.5px solid var(--l);border-radius:10px;background:var(--s);color:var(--ink);font:inherit}
+button{background:var(--a);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}button.s{background:var(--m);padding:6px 12px;font-size:14px}
+.c{background:var(--s);border:1px solid var(--l);border-radius:10px;padding:14px;margin:12px 0}.r{border-top:1px solid var(--l);padding-top:8px;margin-top:8px}#e,#m{color:var(--a);font-weight:700}</style></head><body><div class="w"><h1>RF FITNESS - Trainer</h1>
+<div id="login"><input id="em" type="email" placeholder="Trainer email"><input id="pw" type="password" placeholder="Password"><button id="go">Login</button><p id="e"></p></div>
+<div id="app" hidden>
+<div class="c"><h2>New client</h2><input id="nn" placeholder="Name"><input id="np" type="tel" placeholder="Phone number"><input id="npin" inputmode="numeric" placeholder="6-digit PIN"><input id="nd" type="number" placeholder="Membership days (default 30)"><button id="add">Add client (after cash paid)</button><p id="m"></p></div>
+<div class="c"><h2>Client plan</h2><select id="sel"></select>
+<div id="ed" hidden><input id="dn" placeholder="Day name e.g. Monday - Chest"><button class="s" id="ad">+ Add day</button><div id="b"></div>
+<h3>Diet plan</h3><textarea id="diet" rows="8"></textarea><button id="save">Save plan</button> <span id="ok"></span></div></div>
+<button class="s" id="out">Logout</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script><script src="guide.js"></script>
+<script>
+firebase.initializeApp(FIREBASE_CONFIG);var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)},P=[],cur=null,M={};
+var opts=EX.map(function(e,i){return '<option value="'+i+'">'+e.n+'</option>'}).join('');
+function mail(p){return p.replace(/\D/g,'')+"@rf.fit"}function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,'')}
+$('go').onclick=function(){auth.signInWithEmailAndPassword($('em').value,$('pw').value).catch(function(){$('e').textContent="Wrong email or password."})};
+$('out').onclick=function(){auth.signOut()};
+auth.onAuthStateChanged(function(u){$('login').hidden=!!u;$('app').hidden=!u;if(u)load()});
+function load(){db.collection('members').get().then(function(s){M={};var h='<option value="">Select client</option>';s.forEach(function(d){M[d.id]=d.data();h+='<option value="'+d.id+'">'+esc(d.data().name)+'</option>'});$('sel').innerHTML=h})}
+$('add').onclick=function(){var sec;try{sec=firebase.app('sec')}catch(e){sec=firebase.initializeApp(FIREBASE_CONFIG,'sec')}
+ sec.auth().createUserWithEmailAndPassword(mail($('np').value),$('npin').value).then(function(c){var x=new Date();x.setDate(x.getDate()+(+$('nd').value||30));
+  return db.collection('members').doc(c.user.uid).set({name:$('nn').value,expiry:firebase.firestore.Timestamp.fromDate(x),plan:'[]',diet:''}).then(function(){return sec.auth().signOut()})})
+ .then(function(){$('m').textContent="Client added.";load()}).catch(function(e){$('m').textContent=e.message})};
+$('sel').onchange=function(){cur=this.value;$('ed').hidden=!cur;if(!cur)return;P=JSON.parse(M[cur].plan||'[]');$('diet').value=M[cur].diet||'';draw()};
+$('ad').onclick=function(){if($('dn').value){P.push({day:$('dn').value,items:[]});$('dn').value='';draw()}};
+function addEx(i){var k=+$('x'+i).value,e=EX[k];P[i].items.push({k:k,sr:e.sr,tempo:e.tempo,rest:e.rest});draw()}
+function draw(){$('b').innerHTML=P.map(function(d,i){return '<div class="c"><b>'+esc(d.day)+'</b> <button class="s" onclick="P.splice('+i+',1);draw()">Delete day</button>'+
+ d.items.map(function(t,j){var f=function(n,ph){return '<input value="'+esc(t[n])+'" placeholder="'+ph+'" oninput="P['+i+'].items['+j+'].'+n+'=this.value">'};
+  return '<div class="r"><b>'+(j+1)+'. '+EX[t.k].n+'</b>'+f('sr','Sets x reps')+f('tempo','Tempo')+f('rest','Rest')+'<button class="s" onclick="P['+i+'].items.splice('+j+',1);draw()">Remove</button></div>'}).join('')+
+ '<div class="r"><select id="x'+i+'">'+opts+'</select><button class="s" onclick="addEx('+i+')">+ Add exercise</button></div></div>'}).join('')}
+$('save').onclick=function(){db.collection('members').doc(cur).update({plan:JSON.stringify(P),diet:$('diet').value}).then(function(){M[cur].plan=JSON.stringify(P);M[cur].diet=$('diet').value;$('ok').textContent="Saved"}).catch(function(e){$('ok').textContent=e.message})};
+</script></div></body></html>
