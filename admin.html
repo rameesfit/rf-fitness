@@ -18,7 +18,7 @@ button{background:var(--a);color:#fff;border:0;border-radius:10px;padding:11px 1
 <script src="config.js"></script><script src="guide.js"></script>
 <script>
 firebase.initializeApp(FIREBASE_CONFIG);var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)},P=[],cur=null,M={};
-var opts=EX.map(function(e,i){return '<option value="'+i+'">'+e.n+'</option>'}).join('');
+var GR={};EX.forEach(function(e,i){(GR[e.g||'Other']=GR[e.g||'Other']||[]).push('<option value="'+i+'">'+e.n+'</option>')});var opts=Object.keys(GR).map(function(g){return '<optgroup label="'+g+'">'+GR[g].join('')+'</optgroup>'}).join('');
 function mail(p){return p.replace(/\D/g,'')+"@rf.fit"}function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,'')}
 $('go').onclick=function(){auth.signInWithEmailAndPassword($('em').value,$('pw').value).catch(function(){$('e').textContent="Wrong email or password."})};
 $('out').onclick=function(){auth.signOut()};
@@ -31,9 +31,14 @@ $('add').onclick=function(){var sec;try{sec=firebase.app('sec')}catch(e){sec=fir
 $('sel').onchange=function(){cur=this.value;$('ed').hidden=!cur;if(!cur)return;P=JSON.parse(M[cur].plan||'[]');$('diet').value=M[cur].diet||'';draw()};
 $('ad').onclick=function(){if($('dn').value){P.push({day:$('dn').value,items:[]});$('dn').value='';draw()}};
 function addEx(i){var k=+$('x'+i).value,e=EX[k];P[i].items.push({k:k,sr:e.sr,tempo:e.tempo,rest:e.rest});draw()}
+var DB=null,MU='<option value="">All muscles</option>'+['abdominals','abductors','adductors','biceps','calves','chest','forearms','glutes','hamstrings','lats','lower back','middle back','neck','quadriceps','shoulders','traps','triceps'].map(function(m){return '<option value="'+m+'">'+m+'</option>'}).join('');
+function loadDB(i,cb){if(DB)return cb();$('dm'+i).textContent='Loading...';fetch(DBURL+'dist/exercises.json').then(function(r){return r.json()}).then(function(j){DB=j;$('dm'+i).textContent='';cb()}).catch(function(){$('dm'+i).textContent='Could not load photo library. Check internet.'})}
+function srch(i){loadDB(i,function(){var q=$('q'+i).value.toLowerCase().trim(),m=$('mu'+i).value;var r=DB.filter(function(e){return(!q||e.name.toLowerCase().indexOf(q)>=0)&&(!m||(e.primaryMuscles||[]).indexOf(m)>=0)}).slice(0,80);$('r'+i).innerHTML=r.map(function(e){return '<option value="'+esc(e.id)+'">'+esc(e.name)+' ('+esc(e.equipment||'body only')+')</option>'}).join('')})}
+function addDb(i){var id=$('r'+i).value;if(!id||!DB)return;var e=DB.filter(function(x){return x.id==id})[0];if(!e)return;P[i].items.push({db:e.id,nm:e.name,im:(e.images||[]).slice(0,2),ins:e.instructions||[],sr:'3 x 10-12',tempo:'2-0-2',rest:'60 sec'});draw()}
 function draw(){$('b').innerHTML=P.map(function(d,i){return '<div class="c"><b>'+esc(d.day)+'</b> <button class="s" onclick="P.splice('+i+',1);draw()">Delete day</button>'+
  d.items.map(function(t,j){var f=function(n,ph){return '<input value="'+esc(t[n])+'" placeholder="'+ph+'" oninput="P['+i+'].items['+j+'].'+n+'=this.value">'};
-  return '<div class="r"><b>'+(j+1)+'. '+EX[t.k].n+'</b>'+f('sr','Sets x reps')+f('tempo','Tempo')+f('rest','Rest')+'<button class="s" onclick="P['+i+'].items.splice('+j+',1);draw()">Remove</button></div>'}).join('')+
- '<div class="r"><select id="x'+i+'">'+opts+'</select><button class="s" onclick="addEx('+i+')">+ Add exercise</button></div></div>'}).join('')}
+  return '<div class="r"><b>'+(j+1)+'. '+esc(t.db?t.nm:EX[t.k].n)+'</b>'+f('sr','Sets x reps')+f('tempo','Tempo')+f('rest','Rest')+'<button class="s" onclick="P['+i+'].items.splice('+j+',1);draw()">Remove</button></div>'}).join('')+
+ '<div class="r"><select id="x'+i+'">'+opts+'</select><button class="s" onclick="addEx('+i+')">+ Add exercise</button></div>'+
+ '<div class="r"><b>Photo library</b><select id="mu'+i+'" onchange="srch('+i+')">'+MU+'</select><input id="q'+i+'" placeholder="Search name e.g. row, curl, squat" oninput="srch('+i+')"><select id="r'+i+'"></select><button class="s" onclick="addDb('+i+')">+ Add photo exercise</button> <span id="dm'+i+'"></span></div></div>'}).join('')}
 $('save').onclick=function(){db.collection('members').doc(cur).update({plan:JSON.stringify(P),diet:$('diet').value}).then(function(){M[cur].plan=JSON.stringify(P);M[cur].diet=$('diet').value;$('ok').textContent="Saved"}).catch(function(e){$('ok').textContent=e.message})};
 </script></div></body></html>
