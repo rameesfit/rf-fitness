@@ -10,7 +10,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="config.js"></script><script src="guide.js?v=11"></script>
+<script src="config.js"></script><script src="guide.js?v=12"></script>
 <script>
 firebase.initializeApp(FIREBASE_CONFIG);var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)},P=[],cur=null,M={};
 var GR={};EX.forEach(function(e,i){(GR[e.g||'Other']=GR[e.g||'Other']||[]).push('<option value="'+i+'">'+e.n+'</option>')});var opts=Object.keys(GR).map(function(g){return '<optgroup label="'+g+'">'+GR[g].join('')+'</optgroup>'}).join('');
@@ -28,31 +28,42 @@ var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function blankWeek(){return WD.map(function(n){return{day:n,title:'',rest:false,items:[]}})}
 function normWeek(x){return(x.length==7&&x[0].day=='Sunday')?x:blankWeek()}
 $('cc').onclick=function(){var id=$('cs').value;if(!id||!cur)return;P=normWeek(JSON.parse(M[id].plan||'[]'));draw()};
-var SC={},CS=null,CN=0;function put(i,it,def){var sc=(SC[i]||'').trim()||def||'';it.sec=sc;var q=P[i].items,p=-1;q.forEach(function(x,n){if((x.sec||'')===sc)p=n});if(p<0)q.push(it);else q.splice(p+1,0,it);SC[i]='';draw()}
+var MAXG=6,PEND={},TK={},DB=null;
+var SEC=[{n:'Chest',m:['chest'],a:[0,1,2,3,4,5,6,7,8,9]},{n:'Back',m:['lats','middle back','lower back','traps'],a:[10,11,12,13,14,15]},
+{n:'Shoulders - Front',m:['shoulders'],a:[16,17,18,20],re:/front|overhead|shoulder press|military|arnold|push press/i},
+{n:'Shoulders - Side',m:['shoulders'],a:[19],re:/lateral|side raise|upright/i},
+{n:'Shoulders - Rear',m:['shoulders'],a:[21],re:/rear|reverse fly|reverse flye|face pull|bent over|bent-over/i},
+{n:'Traps',m:['traps'],a:[22]},{n:'Biceps',m:['biceps'],a:[23,24,25,26]},{n:'Triceps',m:['triceps'],a:[27,28,29]},{n:'Forearms',m:['forearms'],a:[]},
+{n:'Quadriceps',m:['quadriceps'],a:[30,31,32,33,34,36]},{n:'Hamstrings',m:['hamstrings'],a:[35,37]},{n:'Glutes',m:['glutes'],a:[38,39]},{n:'Calves',m:['calves'],a:[40]},{n:'Abs',m:['abdominals'],a:[41,42,43,44,45,46]}];
+var SOPT=SEC.map(function(x){return '<option value="'+x.n+'">'+x.n+'</option>'}).join('')+'<option value="__c">Other / custom...</option>';
+function secDef(n){for(var k=0;k<SEC.length;k++)if(SEC[k].n==n)return SEC[k];return{custom:1}}
 function cap(x){x=String(x||'');return x.charAt(0).toUpperCase()+x.slice(1)}
+function loadDB(cb){if(DB)return cb();fetch(DBURL+'dist/exercises.json').then(function(r){return r.json()}).then(function(j){DB=j;cb()}).catch(function(){alert('Could not load the photo library. Check internet.')})}
+function groups(i){var g=[],seen={};P[i].items.forEach(function(t){var s=t.sec||'Other';if(!seen[s]){seen[s]=1;g.push(s)}});(PEND[i]||[]).forEach(function(s){if(!seen[s]){seen[s]=1;g.push(s)}});return g}
+function ins(i,it,sc){it.sec=sc;var q=P[i].items,p=-1;q.forEach(function(x,n){if((x.sec||'Other')===sc)p=n});if(p<0)q.push(it);else q.splice(p+1,0,it)}
 function mvI(i,j,d){var q=P[i].items,k=j+d;if(k<0||k>=q.length||(q[k].sec||'')!==(q[j].sec||''))return;var t=q[j];q[j]=q[k];q[k]=t;draw()}
-function addEx(i){var k=+$('x'+i).value,e=EX[k];put(i,{k:k,sr:e.sr,tempo:e.tempo,rest:e.rest},e.g)}
-var DB=null,MU='<option value="">All muscles</option>'+['abdominals','abductors','adductors','biceps','calves','chest','forearms','glutes','hamstrings','lats','lower back','middle back','neck','quadriceps','shoulders','traps','triceps'].map(function(m){return '<option value="'+m+'">'+m+'</option>'}).join('');
-function loadDB(i,cb){if(DB)return cb();$('dm'+i).textContent='Loading...';fetch(DBURL+'dist/exercises.json').then(function(r){return r.json()}).then(function(j){DB=j;$('dm'+i).textContent='';cb()}).catch(function(){$('dm'+i).textContent='Could not load photo library. Check internet.'})}
-function srch(i){loadDB(i,function(){var q=$('q'+i).value.toLowerCase().trim(),m=$('mu'+i).value;var r=DB.filter(function(e){return(!q||e.name.toLowerCase().indexOf(q)>=0)&&(!m||(e.primaryMuscles||[]).indexOf(m)>=0)}).slice(0,80);$('r'+i).innerHTML=r.map(function(e){return '<option value="'+esc(e.id)+'">'+esc(e.name)+' ('+esc(e.equipment||'body only')+')</option>'}).join('')})}
-function addDb(i){var id=$('r'+i).value;if(!id||!DB)return;var e=DB.filter(function(x){return x.id==id})[0];if(!e)return;put(i,{db:e.id,nm:e.name,im:(e.images||[]).slice(0,2),ins:e.instructions||[],sr:'3 x 10-12',tempo:'2-0-2',rest:'60 sec'},cap((e.primaryMuscles||[])[0]))}
-var TK={},AM={Chest:['chest'],Back:['lats','middle back','lower back','traps'],Shoulders:['shoulders'],Arms:['biceps','triceps','forearms'],Legs:['quadriceps','hamstrings','glutes','calves'],Abs:['abdominals']};
-function ins(i,it,sc){it.sec=sc;var q=P[i].items,p=-1;q.forEach(function(x,n){if((x.sec||'')===sc)p=n});if(p<0)q.push(it);else q.splice(p+1,0,it)}
-function row(i,id,t){var on=(TK[i]||[]).indexOf(id)>=0;return '<label style="font-weight:400;display:flex;gap:12px;align-items:center;margin:0;padding:9px 0;border-bottom:1px solid var(--l)"><input type="checkbox" style="width:22px;height:22px;margin:0;flex:none"'+(on?' checked':'')+' value="'+id+'" onchange="tk('+i+',this.value,this.checked)"><span>'+esc(t)+'</span></label>'}
-function tk(i,id,on){var a=TK[i]=TK[i]||[],p=a.indexOf(id);if(on&&p<0)a.push(id);if(!on&&p>=0)a.splice(p,1)}
-function pick(i){loadDB(i,function(){var m=$('mu'+i).value,q=$('q'+i).value.toLowerCase().trim(),h='';
-EX.forEach(function(e,k){if((!m||(AM[e.g]||[]).indexOf(m)>=0)&&(!q||e.n.toLowerCase().indexOf(q)>=0))h+=row(i,'a'+k,e.n+' (animated)')});
-DB.filter(function(e){return(!q||e.name.toLowerCase().indexOf(q)>=0)&&(!m||(e.primaryMuscles||[]).indexOf(m)>=0)}).slice(0,60).forEach(function(e){h+=row(i,'d'+esc(e.id),e.name+' ('+(e.equipment||'body only')+')')});
-$('ck'+i).innerHTML='<div style="max-height:320px;overflow:auto;margin:6px 0 12px">'+(h||'<p class="m">No exercises found.</p>')+'</div><p class="m" style="margin:0 0 8px">Ticked: '+(TK[i]||[]).length+'</p>'})}
-function addPicked(i){var a=TK[i]||[];if(!a.length||!DB)return;var sc=($('sc'+i).value||'').trim(),m=$('mu'+i).value;
-a.forEach(function(id){var it,def;if(id.charAt(0)=='a'){var k=+id.slice(1),e=EX[k];it={k:k,sr:e.sr,tempo:e.tempo,rest:e.rest};def=m?cap(m):e.g}
-else{var e=DB.filter(function(x){return esc(x.id)==id.slice(1)})[0];if(!e)return;it={db:e.id,nm:e.name,im:(e.images||[]).slice(0,2),ins:e.instructions||[],sr:'3 x 10-12',tempo:'2-0-2',rest:'60 sec'};def=m?cap(m):cap((e.primaryMuscles||[])[0])}
-ins(i,it,sc||def)});TK[i]=[];draw()}
-function draw(){$('b').innerHTML=P.map(function(d,i){var top='<div class="c"><b>'+esc(d.day)+'</b> <button class="s" onclick="P['+i+'].rest=!P['+i+'].rest;draw()">'+(d.rest?'Make workout day':'Make rest day')+'</button>';
+function mvG(i,gi,d){var g=groups(i),by={},k=gi+d;P[i].items.forEach(function(t){var s=t.sec||'Other';(by[s]=by[s]||[]).push(t)});var real=g.filter(function(s){return by[s]}).length;if(k<0||k>=real||gi>=real)return;var o=g[gi];g[gi]=g[k];g[k]=o;P[i].items=[];g.forEach(function(s){(by[s]||[]).forEach(function(t){P[i].items.push(t)})});draw()}
+function addGroup(i){var s=$('gs'+i).value;if(s=='__c')s=($('gc'+i).value||'').replace(/['"\\<>&]/g,'').trim();if(!s)return;if(groups(i).indexOf(s)>=0)return;(PEND[i]=PEND[i]||[]).push(s);draw()}
+function delGroup(i,gi){var s=groups(i)[gi],n=P[i].items.filter(function(t){return(t.sec||'Other')===s}).length;if(n&&!confirm('Remove "'+s+'" and its '+n+' exercises?'))return;P[i].items=P[i].items.filter(function(t){return(t.sec||'Other')!==s});PEND[i]=(PEND[i]||[]).filter(function(x){return x!==s});draw()}
+function row(key,id,t){var on=(TK[key]||[]).indexOf(id)>=0;return '<label style="font-weight:400;display:flex;gap:12px;align-items:center;margin:0;padding:9px 0;border-bottom:1px solid var(--l)"><input type="checkbox" style="width:22px;height:22px;margin:0;flex:none"'+(on?' checked':'')+' value="'+id+'" onchange="tk(\''+key+'\',this.value,this.checked)"><span>'+esc(t)+'</span></label>'}
+function tk(key,id,on){var a=TK[key]=TK[key]||[],p=a.indexOf(id);if(on&&p<0)a.push(id);if(!on&&p>=0)a.splice(p,1);var c=document.getElementById('tc'+key);if(c)c.textContent='Ticked: '+a.length}
+function pick(i,gi){var s=groups(i)[gi],d=secDef(s),key=i+'_'+gi;loadDB(function(){var q=($('q'+key).value||'').toLowerCase().trim(),h='';
+ EX.forEach(function(e,k){var ok=d.custom||(d.a||[]).indexOf(k)>=0;if(ok&&(!q||e.n.toLowerCase().indexOf(q)>=0))h+=row(key,'a'+k,e.n+' (animated)')});
+ DB.filter(function(e){var nm=e.name;if(q&&nm.toLowerCase().indexOf(q)<0)return false;if(d.custom)return true;var pm=e.primaryMuscles||[];if(!d.m.some(function(m){return pm.indexOf(m)>=0}))return false;return!d.re||d.re.test(nm)}).slice(0,60).forEach(function(e){h+=row(key,'d'+esc(e.id),e.name+' ('+(e.equipment||'body only')+')')});
+ $('ck'+key).innerHTML='<div style="max-height:320px;overflow:auto;margin:6px 0 12px">'+(h||'<p class="m">No exercises found.</p>')+'</div><button class="s" onclick="addPicked('+i+','+gi+')">+ Add ticked exercises</button> <span class="m" id="tc'+key+'">Ticked: '+(TK[key]||[]).length+'</span>'})}
+function addPicked(i,gi){var key=i+'_'+gi,a=TK[key]||[],s=groups(i)[gi];if(!a.length||!DB)return;
+ a.forEach(function(id){var it;if(id.charAt(0)=='a'){var k=+id.slice(1),e=EX[k];it={k:k,sr:e.sr,tempo:e.tempo,rest:e.rest}}
+ else{var e=DB.filter(function(x){return esc(x.id)==id.slice(1)})[0];if(!e)return;it={db:e.id,nm:e.name,im:(e.images||[]).slice(0,2),ins:e.instructions||[],sr:'3 x 10-12',tempo:'2-0-2',rest:'60 sec'}}
+ ins(i,it,s)});PEND[i]=(PEND[i]||[]).filter(function(x){return x!==s});TK[key]=[];draw()}
+function draw(){TK={};$('b').innerHTML=P.map(function(d,i){var top='<div class="c"><b>'+esc(d.day)+'</b> <button class="s" onclick="P['+i+'].rest=!P['+i+'].rest;draw()">'+(d.rest?'Make workout day':'Make rest day')+'</button>';
  if(d.rest)return top+'<p>Rest day</p></div>';
- return top+'<input value="'+esc(d.title)+'" placeholder="Day name e.g. Push day (optional)" oninput="P['+i+'].title=this.value">'+
- (CS=null,CN=0,'')+d.items.map(function(t,j){var sc=t.sec||'',hd='';if(sc!==CS){CS=sc;CN=0;if(sc)hd='<div class="r"><b style="color:var(--a)">'+esc(sc)+'</b></div>'}CN++;var f=function(n,ph){return '<input value="'+esc(t[n])+'" placeholder="'+ph+'" oninput="P['+i+'].items['+j+'].'+n+'=this.value">'};
-  return hd+'<div class="r"><b>'+CN+'. '+esc(t.db?t.nm:EX[t.k].n)+'</b>'+f('sr','Sets x reps')+f('tempo','Tempo')+f('rest','Rest')+'<button class="s" onclick="mvI('+i+','+j+',-1)">&#9650;</button> <button class="s" onclick="mvI('+i+','+j+',1)">&#9660;</button> <button class="s" onclick="P['+i+'].items.splice('+j+',1);draw()">Remove</button></div>'}).join('')+
- '<div class="r"><b>Add exercises</b><select id="mu'+i+'" onchange="pick('+i+')">'+MU+'</select><input id="q'+i+'" placeholder="Search (optional), e.g. press, curl" oninput="pick('+i+')"><div id="ck'+i+'"></div><input id="sc'+i+'" list="mus" placeholder="Section name (optional, default = muscle)"><button class="s" onclick="addPicked('+i+')">+ Add ticked exercises</button> <span id="dm'+i+'"></span></div></div>'}).join('')}
+ var g=groups(i),h=top+'<input value="'+esc(d.title)+'" placeholder="Day name e.g. Push day (optional)" oninput="P['+i+'].title=this.value">';
+ g.forEach(function(s,gi){var its=[];P[i].items.forEach(function(t,j){if((t.sec||'Other')===s)its.push(j)});
+  h+='<div class="r" style="border:1px solid var(--a);border-radius:14px;padding:12px;margin:14px 0"><b style="color:var(--a)">Muscle group '+(gi+1)+': '+esc(s)+'</b><p style="margin:8px 0"><button class="s" onclick="mvG('+i+','+gi+',-1)">&#9650; Up</button> <button class="s" onclick="mvG('+i+','+gi+',1)">&#9660; Down</button> <button class="s" onclick="delGroup('+i+','+gi+')">Remove group</button></p>';
+  its.forEach(function(j,n){var t=P[i].items[j],f=function(nm,ph){return '<input value="'+esc(t[nm])+'" placeholder="'+ph+'" oninput="P['+i+'].items['+j+'].'+nm+'=this.value">'};
+   h+='<div class="r"><b>'+(n+1)+'. '+esc(t.db?t.nm:EX[t.k].n)+'</b>'+f('sr','Sets x reps')+f('tempo','Tempo')+f('rest','Rest')+'<button class="s" onclick="mvI('+i+','+j+',-1)">&#9650;</button> <button class="s" onclick="mvI('+i+','+j+',1)">&#9660;</button> <button class="s" onclick="P['+i+'].items.splice('+j+',1);draw()">Remove</button></div>'});
+  h+='<input id="q'+i+'_'+gi+'" placeholder="Search exercise (optional)" oninput="pick('+i+','+gi+')"><button class="s" onclick="pick('+i+','+gi+')">Show exercises to add</button><div id="ck'+i+'_'+gi+'"></div></div>'});
+ if(g.length<MAXG)h+='<div class="r"><b>Add muscle group ('+g.length+' of '+MAXG+')</b><select id="gs'+i+'" onchange="document.getElementById(\'gc'+i+'\').style.display=this.value==\'__c\'?\'block\':\'none\'">'+SOPT+'</select><input id="gc'+i+'" placeholder="Custom name e.g. Cardio" style="display:none"><button class="s" onclick="addGroup('+i+')">+ Add muscle group</button></div>';
+ return h+'</div>'}).join('')}
 $('save').onclick=function(){db.collection('members').doc(cur).update({plan:JSON.stringify(P),diet:$('diet').value,gender:$('gen').value}).then(function(){M[cur].plan=JSON.stringify(P);M[cur].diet=$('diet').value;M[cur].gender=$('gen').value;$('ok').textContent="Saved"}).catch(function(e){$('ok').textContent=e.message})};
 </script></div></body></html>
