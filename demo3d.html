@@ -1,0 +1,96 @@
+<!doctype html><html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>RF FITNESS - 3D demo</title>
+<style>
+:root{--bg:#0E0B0C;--s:#17110F;--ink:#F3EEE9;--m:#A89C96;--l:#34282A;--a:#E8B54A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Noto Sans Malayalam",sans-serif}
+.w{max-width:560px;margin:0 auto;padding:18px 16px 40px}h1{font-size:26px;letter-spacing:.06em;margin:4px 0 12px}h1 small{font-size:13px;color:var(--a);letter-spacing:.1em;margin-left:8px}
+#stage{position:relative;width:100%;aspect-ratio:1/1.05;border:1px solid var(--l);border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#3a1219,#0E0B0C 72%)}
+#cv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#msg{position:absolute;inset:auto 12px 12px 12px;color:var(--m);font-size:14px;text-align:center}
+.row{display:flex;gap:8px;margin:14px 0}.row button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--l);background:var(--s);color:var(--ink);font:inherit;font-weight:700}.row button.on{background:var(--a);color:#1a1208;border-color:var(--a)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;color:var(--m);margin:4px 0}.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.st div{background:var(--s);border:1px solid var(--l);border-radius:14px;padding:12px 6px;text-align:center}.st small{display:block;color:var(--m);font-size:12px}.st b{font-size:20px}
+.hint{text-align:center;color:var(--m);font-size:14px}
+</style></head><body><div class="w">
+<h1>BENCH PRESS<small>3D DEMO</small></h1>
+<div id="stage"><canvas id="cv"></canvas><div id="msg">വിരൽ കൊണ്ട് തൊട്ട് തിരിക്കൂ</div></div>
+<div class="row"><button id="bm" class="on">Male</button><button id="bf">Female</button></div>
+<div class="lgd"><span><i style="background:#E8B54A"></i>പ്രധാന പേശി: നെഞ്ച് (Chest)</span><span><i style="background:#9a7a55"></i>ഒപ്പം: തോൾ, ട്രൈസെപ്സ്</span></div>
+<div class="st"><div><small>SETS X REPS</small><b>4 x 8-10</b></div><div><small>TEMPO</small><b>3-1-1</b></div><div><small>REST</small><b>90 sec</b></div></div>
+<p class="hint">ചുവന്ന അമ്പ് = ബാർ തള്ളുന്ന ദിശ</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var msg=document.getElementById('msg');
+if(typeof THREE==='undefined'){msg.textContent='3D library could not load. Check internet and reload the page.';return}
+var cv=document.getElementById('cv'),stage=document.getElementById('stage'),R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){msg.textContent='This phone/browser could not start 3D.';return}
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,0.1,50);
+scene.add(new THREE.HemisphereLight(0xffffff,0x2a2024,0.8));
+var key=new THREE.DirectionalLight(0xfff1dd,0.95);key.position.set(1.5,3,2);scene.add(key);
+var rim=new THREE.DirectionalLight(0xffc15a,0.9);rim.position.set(-2,1.5,-2);scene.add(rim);
+var V=function(x,y,z){return new THREE.Vector3(x,y,z)},Y=V(0,1,0);
+function mat(c,e,ei,r,m){return new THREE.MeshStandardMaterial({color:c,emissive:e||0,emissiveIntensity:ei||0,roughness:r==null?0.55:r,metalness:m||0})}
+var SKIN=mat(0x84726f,0,0,0.6),GOLD=mat(0xE8B54A,0x9a6200,0.9,0.4),GOLD2=mat(0xF2CD7A,0x6b4300,0.5,0.45),TRI=mat(0xA5805A,0x4a2c00,0.4,0.5),
+HAIR=mat(0x1d1517),DARK=mat(0x2c2326,0,0,0.5),TOP=mat(0x8a1f33,0x2a0008,0.3,0.5),CHROME=mat(0xd5d9de,0,0,0.25,0.6),PLATE=mat(0x2b2b30,0,0,0.45,0.4),
+BENCH=mat(0x3a2e30,0,0,0.7),FLOOR=mat(0x1a1315,0,0,0.9),RED=mat(0xE5383B,0xE5383B,0.8,0.5),ABS=mat(0x927f7c,0,0,0.6);
+function ell(g,m,x,y,z,sx,sy,sz){var o=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o}
+function cyl(g,m,r1,r2,seg){var o=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,1,seg||18,1),m);g.add(o);return o}
+function setLimb(o,a,b){var d=b.clone().sub(a),l=d.length()||0.0001;o.position.copy(a).add(b).multiplyScalar(0.5);o.scale.set(1,l,1);o.quaternion.setFromUnitVectors(Y,d.normalize())}
+function lerp3(a,b,t){return a.clone().add(b.clone().sub(a).multiplyScalar(t))}
+function ik(S,H,L1,L2,pole){var u=H.clone().sub(S),d=u.length(),mx=L1+L2-0.002;if(d>mx){d=mx;u.setLength(d)}if(d<0.05){d=0.05;u.setLength(d)}u.normalize();
+ var a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(L1*L1-a*a,0)),n=pole.clone().sub(u.clone().multiplyScalar(pole.dot(u))).normalize();
+ return{e:S.clone().add(u.clone().multiplyScalar(a)).add(n.multiplyScalar(h)),h:S.clone().add(u.clone().multiplyScalar(d))}}
+var FEM=false,body=null,PT=null;
+var GEO={m:{rib:[0.29,0.14,0.225],belly:[0.2,0.11,0.17],pel:[0.15,0.1,0.2],shZ:0.235,pec:[0.13,0.055,0.115],pz:0.115,ur:0.052,fr:0.042,dr:0.075,grip:0.3,hip:0.1},
+ f:{rib:[0.26,0.125,0.19],belly:[0.2,0.1,0.14],pel:[0.16,0.105,0.22],shZ:0.2,pec:[0.12,0.05,0.1],pz:0.1,ur:0.042,fr:0.034,dr:0.06,grip:0.27,hip:0.115}};
+var BX=-0.22,SH=V(-0.3,0.03,0);
+function build(){if(body)scene.remove(body);var G=FEM?GEO.f:GEO.m,g=new THREE.Group();PT={arms:[],pec:[],G:G};
+ ell(g,SKIN,-0.17,0,0,G.rib[0],G.rib[1],G.rib[2]);ell(g,SKIN,0.12,-0.005,0,G.belly[0],G.belly[1],G.belly[2]);ell(g,SKIN,0.27,-0.01,0,G.pel[0],G.pel[1],G.pel[2]);
+ var nk=cyl(g,SKIN,0.05,0.045);setLimb(nk,V(-0.4,0.0,0),V(-0.5,0.0,0));ell(g,SKIN,-0.57,0.0,0,0.098,0.095,0.092);
+ var hc=new THREE.Mesh(new THREE.SphereGeometry(0.1,24,14,0,Math.PI*2,0,Math.PI*0.55),HAIR);hc.position.set(-0.575,0.012,0);hc.rotation.z=0.5;g.add(hc);
+ if(FEM)ell(g,HAIR,-0.66,-0.03,0,0.05,0.06,0.04);
+ [-1,1].forEach(function(sd){PT.pec.push(ell(g,GOLD,-0.2,G.rib[1]*0.62,sd*G.pz,G.pec[0],G.pec[1],G.pec[2]))});
+ if(FEM)ell(g,TOP,-0.12,0.05,0,0.085,0.068,G.rib[2]*0.9);
+ else for(var r=0;r<3;r++)[-1,1].forEach(function(sd){ell(g,ABS,0.0+r*0.065,G.belly[1]*0.92,sd*0.032,0.03,0.02,0.027)});
+ var hipZ=G.hip;[-1,1].forEach(function(sd){var th=cyl(g,SKIN,0.075,0.055),sh=cyl(g,SKIN,0.055,0.04);setLimb(th,V(0.24,-0.02,sd*hipZ),V(0.6,0.04,sd*(hipZ+0.05)));setLimb(sh,V(0.6,0.04,sd*(hipZ+0.05)),V(0.7,-0.5,sd*(hipZ+0.06)));ell(g,SKIN,0.6,0.04,sd*(hipZ+0.05),0.058,0.058,0.058);ell(g,DARK,0.73,-0.525,sd*(hipZ+0.06),0.11,0.03,0.05)});
+ [-1,1].forEach(function(sd){var A={sd:sd,S:V(SH.x,SH.y,sd*G.shZ)};A.up=cyl(g,SKIN,G.ur,G.ur*0.82);A.fo=cyl(g,SKIN,G.fr*1.15,G.fr*0.8);A.tri=cyl(g,TRI,G.ur*1.12,G.ur*1.0);A.el=ell(g,SKIN,0,0,0,G.ur*0.78,G.ur*0.78,G.ur*0.78);A.hand=ell(g,SKIN,0,0,0,0.045,0.04,0.045);
+  A.dl=ell(g,GOLD2,A.S.x,A.S.y+0.01,A.S.z,G.dr,G.dr*0.95,G.dr);PT.arms.push(A)});
+ body=g;scene.add(body)}
+// environment: bench, posts, floor, bar, arrow
+var env=new THREE.Group();scene.add(env);
+var fl=new THREE.Mesh(new THREE.CircleGeometry(1.7,48),FLOOR);fl.rotation.x=-Math.PI/2;fl.position.y=-0.56;env.add(fl);
+var bn=new THREE.Mesh(new THREE.BoxGeometry(1.3,0.07,0.34),BENCH);bn.position.set(0.02,-0.17,0);env.add(bn);
+[-0.5,0.52].forEach(function(x){var l=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.4,0.3),BENCH);l.position.set(x,-0.37,0);env.add(l)});
+[-1,1].forEach(function(sd){var p=new THREE.Mesh(new THREE.BoxGeometry(0.05,1.0,0.05),DARK);p.position.set(-0.5,-0.06,sd*0.5);env.add(p)});
+var bar=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,1.6,16),CHROME);bar.rotation.x=Math.PI/2;env.add(bar);
+var plates=[];[-1,1].forEach(function(sd){[0.6,0.66].forEach(function(z){var p=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.04,32),PLATE);p.rotation.x=Math.PI/2;env.add(p);plates.push({m:p,z:sd*z})})});
+var arrow=new THREE.Group(),sh=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.26,12),RED),hd=new THREE.Mesh(new THREE.ConeGeometry(0.035,0.08,16),RED);sh.position.y=0;hd.position.y=0.17;arrow.add(sh);arrow.add(hd);arrow.position.set(BX,0.36,0.93);env.add(arrow);
+// timing 3-1-1 : lower 3s, pause 1s, press 1s
+function ease(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function lift(t){var p=t%5;if(p<3)return 1-ease(p/3);if(p<4)return 0;return ease(p-4)}
+var YB=0.2,YT=0.58,clock=new THREE.Clock();
+function update(t){var u=lift(t),yH=YB+u*(YT-YB);if(!PT)return;var G=PT.G;
+ bar.position.set(BX,yH,0);plates.forEach(function(p){p.m.position.set(BX,yH,p.z)});
+ PT.arms.forEach(function(A){var sd=A.sd,H=V(BX,yH,sd*G.grip),r=ik(A.S,H,0.3,0.27,V(0,-0.55,sd*0.85));
+  setLimb(A.up,A.S,r.e);setLimb(A.fo,r.e,r.h);setLimb(A.tri,lerp3(A.S,r.e,0.28),lerp3(A.S,r.e,0.82));A.el.position.copy(r.e);A.hand.position.copy(r.h)});
+ var pulse=0.75+0.25*Math.sin(t*3.2);GOLD.emissiveIntensity=0.55+0.6*pulse;GOLD2.emissiveIntensity=0.3+0.3*pulse;
+ arrow.position.y=0.38+0.03*Math.sin(t*4);arrow.scale.y=1+0.08*Math.sin(t*4)}
+// camera orbit
+var az=0.95,el=0.38,rad=2.35,auto=true,idle=0,TG=V(0.04,0.1,0),drag=null;
+function cameraPos(){cam.position.set(TG.x+rad*Math.cos(el)*Math.sin(az),TG.y+rad*Math.sin(el),TG.z+rad*Math.cos(el)*Math.cos(az));cam.lookAt(TG)}
+cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};auto=false;idle=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+cv.addEventListener('pointermove',function(e){if(!drag)return;az-=(e.clientX-drag.x)*0.008;el=Math.max(-0.05,Math.min(1.25,el+(e.clientY-drag.y)*0.006));drag={x:e.clientX,y:e.clientY};idle=0});
+['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(){drag=null})});
+cv.addEventListener('wheel',function(e){e.preventDefault();rad=Math.max(1.5,Math.min(3.6,rad+e.deltaY*0.002))},{passive:false});
+function size(){var w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+window.addEventListener('resize',size);size();
+function setG(f){FEM=f;document.getElementById('bm').className=f?'':'on';document.getElementById('bf').className=f?'on':'';build()}
+document.getElementById('bm').onclick=function(){setG(false)};document.getElementById('bf').onclick=function(){setG(true)};
+build();
+var last=0;function loop(){requestAnimationFrame(loop);var dt=clock.getDelta(),t=clock.elapsedTime;
+ if(!auto){idle+=dt;if(idle>4)auto=true}if(auto)az+=dt*0.18;
+ update(t);cameraPos();R.render(scene,cam)}
+loop();
+})();
+</script></body></html>
