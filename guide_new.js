@@ -262,13 +262,16 @@ function dCable(anch){return function(S){var m=hMid(S);return[{k:'line',a:anch,b
 function dCable2(az,ay,ax){return function(S){return S.sides.map(function(x){return{k:'line',a:[ax||0,ay,az*x.s],b:x.H}})}}
 // scenery builders -> list of {k:'box',p,s,rz}|{k:'cyl',p,r,l,ax}
 function bx(x,y,z,w,h,d,rz){return{k:'box',p:[x,y,z],s:[w,h,d],rz:rz||0}}
-function cy(x,y,z,r,l,ax){return{k:'cyl',p:[x,y,z],r:r,l:l,ax:ax||'y'}}
-function sBench(R){var pad=va(va(R.pel,vm(R.td,0.2)),vm(R.f,-0.17)),L=[{k:'box',p:pad,s:[0.08,0.95,0.34],rz:-R.th},bx(R.pel[0]+0.18,R.pel[1]-0.17,0,0.5,0.07,0.34,0)];
- L.push(bx(R.pel[0]+0.3,(R.pel[1]-0.2)/2,0,0.06,Math.max(R.pel[1]-0.2,0.1),0.3,0));var hh=R.shc[1]-0.2;if(hh>0.12)L.push(bx(R.shc[0]+0.02,hh/2,0,0.06,hh,0.3,0));return L}
-function sRack(x,hgt){return[bx(x,hgt/2,-0.55,0.06,hgt,0.06,0),bx(x,hgt/2,0.55,0.06,hgt,0.06,0)]}
-function sMat(){return[bx(-0.2,0.012,0,2.2,0.024,0.75,0)]}
-function sSeat(R,back){var pad=va(va(R.pel,vm(R.td,0.42)),vm(R.f,-0.17));return[bx(R.pel[0]+0.1,R.pel[1]-0.14,0,0.5,0.07,0.4,0),{k:'box',p:pad,s:[0.08,0.8,0.34],rz:-R.th},bx(R.pel[0]+0.02,(R.pel[1]-0.18)/2,0,0.1,R.pel[1]-0.18,0.1,0),bx(R.pel[0]-0.1,0.02,0,0.9,0.04,0.5,0)]}
-function sTower(x,z,h){return[bx(x,h/2,z,0.08,h,0.08,0),bx(x,h,z,0.08,0.05,0.2,0)]}
+function cy(x,y,z,r,l,ax){return{k:'cyl',p:[x,y,z],r:r,l:l,ax:ax||'y',m:'steel'}}
+function tb(a,b,r,m){return{k:'tube',a:a,b:b,r:r,m:m||'steel'}}
+function px(o,m){o.m=m;return o}
+function sBench(R){var pad=va(va(R.pel,vm(R.td,0.2)),vm(R.f,-0.17)),L=[px({k:'box',p:pad,s:[0.08,0.95,0.34],rz:-R.th},'pad'),px(bx(R.pel[0]+0.18,R.pel[1]-0.17,0,0.5,0.07,0.34,0),'pad')];
+ var fx=R.pel[0]+0.38,fy=R.pel[1]-0.2;if(fy>0.1){L.push(tb([fx,fy,0],[fx,0.03,0],0.03),tb([fx,0.03,-0.26],[fx,0.03,0.26],0.03))}
+ var hh=R.shc[1]-0.2;if(hh>0.12){var bxp=R.shc[0]+0.02;L.push(tb([bxp,hh,0],[bxp,0.03,0],0.03),tb([bxp,0.03,-0.26],[bxp,0.03,0.26],0.03),tb([bxp,0.03,0],[fx,0.03,0],0.025))}return L}
+function sRack(x,hgt){var L=[];[-0.55,0.55].forEach(function(z){L.push(tb([x,0.03,z],[x,hgt,z],0.035),tb([x-0.4,0.03,z],[x+0.35,0.03,z],0.03))});L.push(tb([x,hgt,-0.55],[x,hgt,0.55],0.03));return L}
+function sMat(){return[px(bx(-0.2,0.015,0,2.2,0.03,0.75,0),'mat')]}
+function sSeat(R,back){var pad=va(va(R.pel,vm(R.td,0.42)),vm(R.f,-0.17)),x0=R.pel[0];return[px(bx(x0+0.1,R.pel[1]-0.14,0,0.5,0.07,0.4,0),'pad'),px({k:'box',p:pad,s:[0.08,0.8,0.34],rz:-R.th},'pad'),tb([x0+0.02,R.pel[1]-0.18,0],[x0+0.02,0.04,0],0.04),tb([x0-0.55,0.04,0],[x0+0.35,0.04,0],0.035),tb([x0-0.5,0.04,-0.25],[x0-0.5,0.04,0.25],0.035),tb([x0+0.3,0.04,-0.25],[x0+0.3,0.04,0.25],0.035)]}
+function sTower(x,z,h){return[tb([x,0.03,z],[x,h,z],0.04),px(bx(x,0.015,z,0.35,0.03,0.35,0),'steel'),tb([x,h,z-0.1],[x,h,z+0.1],0.03)]}
 var P2=Math.PI/2;
 var EX3={};
 function def(k,o){EX3[k]=o}
@@ -369,7 +372,7 @@ function init3(){var T=THREE,cv=document.createElement('canvas');cv.className='c
  scene.add(new T.HemisphereLight(0xffffff,0x2a2024,0.85));var key=new T.DirectionalLight(0xfff1dd,0.95);key.position.set(2,4,3);scene.add(key);var rim=new T.DirectionalLight(0xffc15a,1.3);rim.position.set(-3,2,-3);scene.add(rim);
  var Yv=new T.Vector3(0,1,0);
  function mat(c,e,ei,r,m){return new T.MeshStandardMaterial({color:c,emissive:e||0,emissiveIntensity:ei||0,roughness:r==null?0.55:r,metalness:m||0})}
- var SKIN=mat(0xdde1e6,0x0c0e12,0.25,0.38),IDLE=mat(0xe6e9ed,0x101216,0.25,0.38),PRI=mat(0xE8B54A,0x9a6200,0.9,0.4),SEC=mat(0xA5805A,0x4a2c00,0.4,0.5),HAIR=SKIN,DARK=mat(0x1a1a1f,0,0,0.5),TOP=SKIN,CHROME=mat(0xd5d9de,0,0,0.25,0.6),PLATE=mat(0x2b2b30,0,0,0.45,0.4),BENCH=mat(0x4a4a52,0,0,0.6),PAD=mat(0x17171b,0,0,0.65),STEEL=mat(0x9aa0a8,0,0,0.3,0.7),FLOOR=mat(0x26222a,0,0,0.9),CABLE=mat(0xE5383B,0xE5383B,0.6,0.5);
+ var SKIN=mat(0xdde1e6,0x0c0e12,0.25,0.38),IDLE=mat(0xe6e9ed,0x101216,0.25,0.38),PRI=mat(0xE8B54A,0x9a6200,0.9,0.4),SEC=mat(0xA5805A,0x4a2c00,0.4,0.5),HAIR=SKIN,DARK=mat(0x1a1a1f,0,0,0.5),TOP=SKIN,CHROME=mat(0xd5d9de,0,0,0.25,0.6),PLATE=mat(0x2b2b30,0,0,0.45,0.4),BENCH=mat(0x4a4a52,0,0,0.6),PAD=mat(0x17171b,0,0,0.65),MATM=mat(0x2b3a52,0,0,0.8),STEEL=mat(0x9aa0a8,0,0,0.3,0.7),FLOOR=mat(0x26222a,0,0,0.9),CABLE=mat(0xE5383B,0xE5383B,0.6,0.5);
  function ell(g,m,x,y,z,sx,sy,sz){var o=new T.Mesh(new T.SphereGeometry(1,22,16),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o}
  function cyl(g,m,r1,r2,seg){var o=new T.Mesh(new T.CylinderGeometry(r2,r1,1,seg||14,1),m);g.add(o);return o}
  function sl(o,a,b){var d=vs(b,a),l=vl(d)||0.0001;o.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);o.scale.set(1,l,1);o.quaternion.setFromUnitVectors(Yv,new T.Vector3(d[0]/l,d[1]/l,d[2]/l))}
@@ -388,14 +391,14 @@ function init3(){var T=THREE,cv=document.createElement('canvas');cv.className='c
   var arms=[0,1].map(function(i){var A={up:cyl(w,SKIN,g.ur,g.ur*0.82),fo:cyl(w,SKIN,g.fr*1.15,g.fr*0.8),el:ell(w,SKIN,0,0,0,g.ur*0.78,g.ur*0.78,g.ur*0.78),hand:ell(w,SKIN,0,0,0,0.045,0.04,0.045),bi:ell(w,IDLE,0,0,0,1,1,1),tri:ell(w,IDLE,0,0,0,1,1,1)};M.biceps.push(A.bi);M.triceps.push(A.tri);return A});
   var legs=[0,1].map(function(i){var L={th:cyl(w,SKIN,g.th,g.th*0.72),sh:cyl(w,SKIN,g.sh*1.05,g.sh*0.7),kn:ell(w,SKIN,0,0,0,g.sh*0.95,g.sh*0.95,g.sh*0.95),ft:new T.Mesh(new T.BoxGeometry(0.24,0.05,0.09),DARK),q:ell(w,IDLE,0,0,0,1,1,1),h:ell(w,IDLE,0,0,0,1,1,1),c:ell(w,IDLE,0,0,0,1,1,1)};w.add(L.ft);M.quads.push(L.q);M.hams.push(L.h);M.calves.push(L.c);return L});
   return{w:w,tz:tz,ty:ty,hg:hg,M:M,arms:arms,legs:legs,g:g}}
- function MM(m){return m=='pad'?PAD:(m=='steel'?STEEL:BENCH)}
+ function MM(m){return m=='pad'?PAD:(m=='steel'?STEEL:(m=='mat'?MATM:BENCH))}
  function mkSpec(g,s){var o;
   if(s.k=='bar'){o=new T.Group();var b=cyl(o,CHROME,0.014,0.014,12);b.scale.set(1,s.w,1);b.rotation.x=Math.PI/2;(s.pz||[]).forEach(function(z){[-1,1].forEach(function(sg){var p=cyl(o,PLATE,s.pr,s.pr,24);p.scale.set(1,0.04,1);p.rotation.x=Math.PI/2;p.position.z=sg*z})})}
   else if(s.k=='db'||s.k=='dbV'){o=new T.Group();var h=cyl(o,CHROME,0.014,0.014,10);h.scale.set(1,0.15,1);[-1,1].forEach(function(sg){var p=cyl(o,PLATE,0.05,0.05,18);p.scale.set(1,0.035,1);p.position.y=sg*0.085});if(s.k=='db'){if(s.ax=='z')o.rotation.x=Math.PI/2;else o.rotation.z=Math.PI/2}}
   else if(s.k=='line'){o=cyl(g,CABLE,0.006,0.006,6);return o}
   else if(s.k=='tube'){o=cyl(g,MM(s.m),s.r,s.r,14);return o}
   else if(s.k=='box'){o=new T.Mesh(new T.BoxGeometry(s.s[0],s.s[1],s.s[2]),MM(s.m))}
-  else{o=cyl(g,BENCH,s.r,s.r,16);o.scale.set(1,s.l,1);if(s.ax=='z')o.rotation.x=Math.PI/2;else if(s.ax=='x')o.rotation.z=Math.PI/2;return o}
+  else{o=cyl(g,MM(s.m),s.r,s.r,16);o.scale.set(1,s.l,1);if(s.ax=='z')o.rotation.x=Math.PI/2;else if(s.ax=='x')o.rotation.z=Math.PI/2;return o}
   g.add(o);return o}
  function setPos(o,s){if(s.k=='line'||s.k=='tube'){sl(o,s.a,s.b);return}o.position.set(s.p[0],s.p[1],s.p[2]);if(s.k=='box')o.rotation.z=s.rz||0}
  function bounds(){var xs=[],ys=[];[0,1].forEach(function(u){var S=solve(ex,u,fem);[S.pel,S.shc,S.head].concat(S.sides.map(function(x){return x.H}),S.sides.map(function(x){return x.A})).forEach(function(p){xs.push(p[0]);ys.push(p[1])})});
