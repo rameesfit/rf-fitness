@@ -16,18 +16,18 @@ html[lang=ar] button{letter-spacing:0}</style></head><body><div class="w">
 <script>
 firebase.initializeApp(FIREBASE_CONFIG);var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)};
 var M={
-en:{ph:'Phone number',pin:'PIN',login:'Login',back:'Back',bad:'Wrong phone number or PIN.',exp:'Your membership has expired. Please renew.',wp:'Workout plan',dp:'Diet plan',cp:'Copy diet',dl:'Download diet',cd:'Copied',lo:'Logout',ends:'Membership ends',left:function(n){return n+(n==1?' day left':' days left')}},
-ml:{ph:'ഫോൺ നമ്പർ',pin:'പിൻ',login:'ലോഗിൻ',back:'തിരികെ',bad:'ഫോൺ നമ്പറോ പിന്നോ തെറ്റാണ്.',exp:'നിങ്ങളുടെ അംഗത്വം കഴിഞ്ഞു. ദയവായി പുതുക്കുക.',wp:'വർക്കൗട്ട് പ്ലാൻ',dp:'ഡയറ്റ് പ്ലാൻ',cp:'ഡയറ്റ് കോപ്പി ചെയ്യുക',dl:'ഡയറ്റ് ഡൗൺലോഡ്',cd:'കോപ്പി ചെയ്തു',lo:'ലോഗൗട്ട്',ends:'അംഗത്വം അവസാനിക്കുന്നത്',left:function(n){return n+' ദിവസം ബാക്കി'}},
-ar:{ph:'رقم الهاتف',pin:'الرمز السري',login:'تسجيل الدخول',back:'رجوع',bad:'رقم الهاتف أو الرمز السري غير صحيح.',exp:'انتهت عضويتك. يرجى التجديد.',wp:'خطة التمرين',dp:'الخطة الغذائية',cp:'نسخ الخطة الغذائية',dl:'تحميل الخطة الغذائية',cd:'تم النسخ',lo:'تسجيل الخروج',ends:'تنتهي العضوية في',left:function(n){return 'متبقي '+n+' يوم'}}};
+en:{ph:'Phone number',pin:'PIN',login:'Login',back:'Back',bad:'Wrong phone number or PIN.',exp:'Your membership has expired. Please renew.',nodoc:'No plan found for this account. Please contact your trainer.',err:'Could not load your plan.',wp:'Workout plan',dp:'Diet plan',cp:'Copy diet',dl:'Download diet',cd:'Copied',lo:'Logout',ends:'Membership ends',left:function(n){return n+(n==1?' day left':' days left')}},
+ml:{ph:'ഫോൺ നമ്പർ',pin:'പിൻ',login:'ലോഗിൻ',back:'തിരികെ',bad:'ഫോൺ നമ്പറോ പിന്നോ തെറ്റാണ്.',exp:'നിങ്ങളുടെ അംഗത്വം കഴിഞ്ഞു. ദയവായി പുതുക്കുക.',nodoc:'ഈ അക്കൗണ്ടിന് പ്ലാൻ കണ്ടെത്തിയില്ല. ട്രെയിനറെ ബന്ധപ്പെടുക.',err:'പ്ലാൻ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.',wp:'വർക്കൗട്ട് പ്ലാൻ',dp:'ഡയറ്റ് പ്ലാൻ',cp:'ഡയറ്റ് കോപ്പി ചെയ്യുക',dl:'ഡയറ്റ് ഡൗൺലോഡ്',cd:'കോപ്പി ചെയ്തു',lo:'ലോഗൗട്ട്',ends:'അംഗത്വം അവസാനിക്കുന്നത്',left:function(n){return n+' ദിവസം ബാക്കി'}},
+ar:{ph:'رقم الهاتف',pin:'الرمز السري',login:'تسجيل الدخول',back:'رجوع',bad:'رقم الهاتف أو الرمز السري غير صحيح.',exp:'انتهت عضويتك. يرجى التجديد.',nodoc:'لم يتم العثور على خطة لهذا الحساب. يرجى التواصل مع المدرب.',err:'تعذر تحميل خطتك.',wp:'خطة التمرين',dp:'الخطة الغذائية',cp:'نسخ الخطة الغذائية',dl:'تحميل الخطة الغذائية',cd:'تم النسخ',lo:'تسجيل الخروج',ends:'تنتهي العضوية في',left:function(n){return 'متبقي '+n+' يوم'}}};
 var lang='';try{lang=localStorage.getItem('rflang')||''}catch(x){}
 if(!M[lang]){var nl=(navigator.language||'').slice(0,2);lang=M[nl]?nl:'en'}
-var cur=null,errK='';
+var cur=null,errK='',errMsg='';
 function T(k){return M[lang][k]}
 function mail(p){return p.replace(/\D/g,'')+"@rf.fit"}
 function paint(){var h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rtl':'ltr';setLang(lang);
   document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T(e.dataset.t)});
   document.querySelectorAll('.lsw button').forEach(function(b){b.classList.toggle('on',b.dataset.l==lang)});
-  $('e').textContent=errK?T(errK):'';
+  $('e').textContent=errK?T(errK)+(errMsg?' ['+errMsg+']':''):'';
   if(cur){var loc={en:'en-GB',ml:'ml-IN',ar:'ar'}[lang];
     $('who').innerHTML='<b style="font-size:20px">'+cur.name+'</b><br>'+T('ends')+': <b>'+cur.ed.toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'})+'</b> ('+T('left')(cur.left)+')';
     renderPlan('wk',cur.plan);$('dt').textContent=cur.diet}}
@@ -37,10 +37,10 @@ $('out').onclick=function(){cur=null;auth.signOut()};
 auth.onAuthStateChanged(function(u){
   $('login').hidden=!!u;$('plan').hidden=!u;if(!u)return;
   db.collection('members').doc(u.uid).get().then(function(d){
-    var x=d.data();setGender(x.gender);var ed=x.expiry.toDate(),pl=[];try{pl=JSON.parse(x.plan||'[]')}catch(e){}
+    if(!d.exists){throw{nodoc:1}}var x=d.data();setGender(x.gender);var ed=x.expiry.toDate(),pl=[];try{pl=JSON.parse(x.plan||'[]')}catch(e){}
     cur={name:String(x.name||'').replace(/[&<>]/g,''),ed:ed,left:Math.ceil((ed-new Date())/864e5),plan:pl,diet:x.diet||''};paint();
-  }).catch(function(){
-    $('plan').hidden=true;$('login').hidden=false;errK='exp';paint();auth.signOut();
+  }).catch(function(e){
+    $('plan').hidden=true;$('login').hidden=false;errK=(e&&e.nodoc)?'nodoc':'err';errMsg=(e&&e.nodoc)?'':String((e&&(e.code||e.message))||e).slice(0,120);paint();auth.signOut();
   });
 });
 paint();
