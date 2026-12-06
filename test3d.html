@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RF FITNESS - 3D Test</title>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="theme.css?v=12">
+<style>.gb{display:flex;gap:8px;margin:10px 0}.gb button.on{background:var(--a);color:var(--on);border-color:var(--a)}</style></head><body><div class="w">
+<div class="top"><img class="lg" src="logo.png" alt="logo"><b>3D TEST</b></div>
+<p class="m">Test page only. All 47 exercises, scroll down one by one. Tell Coach the names of the wrong ones.</p>
+<div class="gb"><button class="s" id="gm" type="button">Male</button><button class="s" id="gf" type="button">Female</button></div>
+<div id="wk"></div></div>
+<script src="guide.js?v=16"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function show(g){setGender(g);$('gm').classList.toggle('on',g=='male');$('gf').classList.toggle('on',g=='female');
+ var items=EX.map(function(e,k){return{k:k,sr:e.sr,tempo:e.tempo,rest:e.rest,sec:e.g||'Other'}});
+ renderPlan('wk',[{day:DN[new Date().getDay()],title:'All 47 exercises',rest:false,items:items}]);window.scrollTo(0,0)}
+$('gm').onclick=function(){show('male')};$('gf').onclick=function(){show('female')};
+show('male');
+</script></body></html>
