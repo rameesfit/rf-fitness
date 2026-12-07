@@ -9,7 +9,7 @@ details.day>summary{list-style:none;cursor:pointer;padding:14px 16px;display:fle
 .f{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px}.f input{padding:7px 8px;font-size:14px;text-align:center;margin:0}.f small{display:block;color:var(--m);font-size:11px;text-align:center;margin-bottom:2px}
 .tray{background:var(--s);border:1px dashed var(--a);border-radius:12px;padding:8px 10px;margin:8px 0}.tl{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--l);font-weight:400;margin:0}.tl input{width:22px;height:22px;flex:none;margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.addb{background:transparent;color:var(--a);border:1.5px dashed var(--a);width:100%;padding:11px;border-radius:12px;font-weight:700}.addg{margin-top:10px}.addg select{margin-bottom:8px}.xx{color:#E5383B}
-</style></head><body><div class="w"><div class="top"><img class="lg" src="logo.png" alt="Coach Ramees RF logo"><b>TRAINER PANEL</b></div>
+</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RF FITNESS"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#140D0F"></head><body><div class="w"><div class="top"><img class="lg" src="logo.png" alt="Coach Ramees RF logo"><b>TRAINER PANEL</b></div>
 <div id="login"><input id="em" type="email" placeholder="Trainer email"><input id="pw" type="password" placeholder="Password"><button id="go">Login</button><p id="e"></p></div>
 <div id="app" hidden><p id="who2" style="color:var(--m);font-size:14px"></p>
 <div class="c"><h2>New client</h2><input id="nn" placeholder="Name"><input id="np" type="tel" placeholder="Phone number"><input id="npin" inputmode="numeric" placeholder="6-digit PIN"><input id="nd" type="number" placeholder="Membership days (default 30)"><button id="add">Add client (after cash paid)</button><p id="m"></p></div>
@@ -20,7 +20,7 @@ details.day>summary{list-style:none;cursor:pointer;padding:14px 16px;display:fle
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="config.js"></script><script src="guide.js?v=17"></script>
+<script src="config.js"></script><script src="guide.js?v=16"></script>
 <script>
 firebase.initializeApp(FIREBASE_CONFIG);var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)},P=[],cur=null,M={};
 var GR={};EX.forEach(function(e,i){(GR[e.g||'Other']=GR[e.g||'Other']||[]).push('<option value="'+i+'">'+e.n+'</option>')});var opts=Object.keys(GR).map(function(g){return '<optgroup label="'+g+'">'+GR[g].join('')+'</optgroup>'}).join('');
@@ -75,4 +75,4 @@ function draw(){TK={};$('b').innerHTML=P.map(function(d,i){
  return h+'</div></details>'}).join('');
  P.forEach(function(d,i){groups(i).forEach(function(s,gi){if(TRAY[i+'_'+gi])fillTray(i,gi)})})}
 $('save').onclick=function(){db.collection('members').doc(cur).update({plan:JSON.stringify(P),diet:$('diet').value,gender:$('gen').value}).then(function(){M[cur].plan=JSON.stringify(P);M[cur].diet=$('diet').value;M[cur].gender=$('gen').value;$('ok').textContent="Saved"}).catch(function(e){$('ok').textContent=e.message})};
-</script></div></body></html>
+</script></div><script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script></body></html>
