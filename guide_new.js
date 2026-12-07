@@ -336,8 +336,8 @@ def(31,{rel:'chest',B:PX({pel:[-0.3,0.52],th:0.45,hd:0.3,LF:[0,0.08,-0.2],RF:[0,
 var LP=PX({pel:[0,0.45],th:-0.69,hd:-0.6,lp:[-0.7,0.7,0.2],ap:[0,-1,0.5]},{LH:[-0.15,0.62,-0.3],RH:[-0.15,0.62,0.3]});
 def(32,{B:PX(LP,F2(0.33,0.77,0.2)),T:PX(LP,F2(0.62,1.07,0.2)),dyn:function(S){var a=vlr(S.sides[0].A,S.sides[1].A,0.5);return[{k:'box',p:va(a,[0.06,0.06,0]),s:[0.05,0.5,0.7],rz:0.78}]},env:function(){return[{k:'box',p:[-0.35,0.55,0],s:[0.08,0.8,0.5],rz:0.69},bx(0,0.3,0,0.5,0.06,0.5,0),{k:'box',p:[0.6,0.78,0],s:[1.6,0.06,0.08],rz:0.78},{k:'box',p:[0.35,0.5,0],s:[0.06,0.9,0.06],rz:0}]},mus:['quads'],mus2:['glutes','hams']});
 var LU=PX({th:0.05,hd:0,lp:[1,0,0.1]},{LH:[0,0.6,-0.25],RH:[0,0.6,0.25]});
-def(33,{B:PX(LU,{pel:[0.02,0.56],LF:[-0.55,0.28,-0.12],RF:[0.6,0.08,0.12]}),T:PX(LU,{pel:[0,0.95],LF:[0,0.08,-0.12],RF:[0,0.08,0.12]}),dyn:function(S){return S.sides.map(function(x){return{k:'db',p:va(x.H,[0,0,0]),ax:'x'}})},env:sMat,rel:'hang',mus:['quads','glutes'],mus2:['hams','calves']});
-def(34,{rel:'hang',B:PX({pel:[0.03,0.6],th:0.15,hd:0.1,LF:[0.35,0.08,-0.12],RF:[-0.7,0.5,0.12],lp:[1,0,0.1]}),T:PX({pel:[0,0.93],th:0.1,hd:0.05,LF:[0.3,0.08,-0.12],RF:[-0.7,0.5,0.12],lp:[1,0,0.1]}),dyn:dDb('x'),env:function(){return[bx(-0.85,0.22,0.12,0.5,0.44,0.34,0)].concat(sMat())},mus:['quads','glutes'],mus2:['hams']});
+def(33,{B:PX(LU,{pel:[0.02,0.58],LF:[-0.55,0.28,-0.12],RF:[0.47,0.08,0.12]}),T:PX(LU,{pel:[0,0.95],LF:[0,0.08,-0.12],RF:[0,0.08,0.12]}),dyn:function(S){return S.sides.map(function(x){return{k:'db',p:va(x.H,[0,0,0]),ax:'x'}})},env:sMat,rel:'hang',mus:['quads','glutes'],mus2:['hams','calves']});
+def(34,{rel:'hang',B:PX({pel:[0.03,0.62],th:0.15,hd:0.1,LF:[0.45,0.08,-0.12],RF:[-0.7,0.5,0.12],lp:[1,0,0.1]}),T:PX({pel:[0.02,0.86],th:0.1,hd:0.05,LF:[0.45,0.08,-0.12],RF:[-0.7,0.5,0.12],lp:[1,0,0.1]}),dyn:dDb('x'),env:function(){return[bx(-0.85,0.22,0.12,0.5,0.44,0.34,0)].concat(sMat())},mus:['quads','glutes'],mus2:['hams']});
 def(35,{B:PX({pel:[-0.35,0.88],th:1.2,hd:0.8,LF:[0,0.08,-0.15],RF:[0,0.08,0.15],ap:[-0.3,-1,0.3]},H2(0.14,0.5,0.2)),T:PX({pel:[0,0.97],th:0.05,hd:0,LF:[0,0.08,-0.15],RF:[0,0.08,0.15]},H2(0.06,0.88,0.2)),dyn:dBar(1.5,0.12,[0.55,0.61]),env:sMat,mus:['hams','glutes'],mus2:['traps','lats']});
 var LE=PX({pel:[0,0.5],th:-0.15,hd:-0.1,lp:[0,1,0.1],ap:[0,-1,0.5]},{LH:[0.1,0.62,-0.25],RH:[0.1,0.62,0.25]});
 def(36,{B:PX(LE,F2(0.5,0.1,0.14)),T:PX(LE,F2(0.88,0.55,0.14)),dyn:function(S){var a=vlr(S.sides[0].A,S.sides[1].A,0.5);return[{k:'cyl',p:va(a,[-0.04,0.07,0]),r:0.035,l:0.45,ax:'z'}]},env:function(R){return sSeat(R)},mus:['quads'],mus2:[]});
@@ -359,7 +359,7 @@ var RC=PX({lp:[-0.3,1,0.1],ap:[0,-0.2,0.5],hd:-1.45},{LH:[0.12,0.08,-0.16],RH:[0
 def(44,{B:PX(RC,{pel:[0,0.14],th:-P2},F2(0.45,0.62,0.1)),T:PX(RC,{pel:[-0.1,0.3],th:-1.45},F2(0.15,0.85,0.1)),dyn:null,env:sMat,mus:['abs'],mus2:[]});
 var PL=PX({pel:[-0.51,0.27],th:1.35,hd:1.3,LF:[-1.38,0.1,-0.15],RF:[-1.38,0.1,0.15],lp:[0,1,0.1],ap:[0,-1,0.3]},H2(0.27,0.06,0.1));
 def(45,{B:PX(PL),T:PX(PL),dyn:null,env:sMat,mus:['abs'],mus2:['delts']});
-var SP=PX({pel:[-0.5,0.35],th:1.45,rl:1.45,hd:1.45,LF:[-1.2,0.2,0],RF:[-1.2,0.1,0],lp:[0,0,1],ap:[-0.2,-1,0]},{LH:[0.0,1.2,0],RH:[0.3,0.06,0]});
+var SP=PX({pel:[-0.5,0.45],th:1.45,rl:1.45,hd:1.45,LF:[-1.2,0.13,0],RF:[-1.2,0.1,0],lp:[0,0,1],ap:[-0.2,-1,0]},{LH:[0.0,1.2,0],RH:[0.2,0.05,0]});
 def(46,{B:PX(SP),T:PX(SP),dyn:null,env:sMat,mus:['abs'],mus2:['delts']});
 var CF3=EX3;
 
