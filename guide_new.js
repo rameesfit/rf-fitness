@@ -97,6 +97,20 @@ X('Abs','Plank',tPlank(A1),'3 x 30-45 sec hold','Hold','45 sec',["Elbows under t
 X('Abs','Side Plank',tPlank(A1),'3 x 20-30 sec each side','Hold','45 sec',["Elbow under the shoulder, feet stacked","Lift the hips so the body is straight","Keep the hips high and do not roll forward"],'Hips dropping toward the floor.')
 ].forEach(function(e){EX.push(e)});
 
+// ================= Gym batch 1 (indices 47-56). Only append at the END. =================
+[
+X('Chest','Machine Chest Press',BODY,'3 x 10-12','3-1-1','75 sec',["Adjust the seat so the handles are at mid-chest height","Shoulder blades back and down, back flat on the pad","Press forward until the arms are almost straight, then return slowly"],'Shrugging the shoulders or lifting the hips off the seat.'),
+X('Chest','Chest Dips',BODY,'3 x 8-12','3-1-1','90 sec',["Grip the bars, lean the torso forward and cross the ankles behind you","Lower until the upper arms are about parallel to the floor","Press up without locking the elbows hard"],'Dropping too deep or letting the shoulders roll forward.'),
+X('Arms','Skull Crushers',BODY,'3 x 10-12','3-1-1','60 sec',["Lie on a flat bench, bar above the chest, arms vertical","Bend only at the elbows to lower the bar toward the forehead","Extend the arms back up, keep the upper arms still"],'Letting the elbows flare out or the upper arms drift back.'),
+X('Arms','Concentration Curl',BODY,'3 x 10-12 each arm','3-1-2','60 sec',["Sit with the elbow braced against the inner thigh","Curl the dumbbell up toward the shoulder, do not swing","Lower slowly until the arm is almost straight"],'Lifting the elbow off the thigh or leaning back.'),
+X('Arms','Cable Curl',BODY,'3 x 12-15','2-1-2','60 sec',["Stand tall facing the low pulley, elbows pinned to the sides","Curl the bar up and squeeze the biceps at the top","Lower under control and keep tension on the cable"],'Swinging the body or letting the elbows drift forward.'),
+X('Shoulders','Reverse Pec Deck',BODY,'3 x 12-15','2-1-2','60 sec',["Sit facing the pad, chest supported, handles at shoulder height","Open the arms wide with a soft elbow bend, lead with the elbows","Squeeze the rear shoulders, return slowly without resting the stack"],'Using momentum or shrugging the shoulders.'),
+X('Shoulders','Upright Row',BODY,'3 x 10-12','2-0-2','60 sec',["Stand tall, bar held close with hands about shoulder width","Pull the bar up along the body, elbows leading and higher than the wrists","Stop around chest height and lower slowly"],'Pulling the bar too high or swinging the body.'),
+X('Legs','Seated Leg Curl',BODY,'3 x 10-12','2-1-2','60 sec',["Adjust the pad so it rests just above the heels","Curl the heels down and back toward the seat","Return slowly until the legs are almost straight"],'Lifting the hips or using momentum.'),
+X('Legs','Seated Calf Raise',BODY,'4 x 12-15','2-1-2','45 sec',["Balls of the feet on the platform, knee pad snug on the thighs","Lift the heels as high as you can and pause at the top","Lower slowly for a full stretch in the calves"],'Bouncing at the bottom or cutting the range short.'),
+X('Abs','Cable Crunch',BODY,'3 x 12-15','2-1-2','45 sec',["Kneel facing the stack, rope held beside the head","Round the spine and bring the elbows toward the knees","Return slowly to the start and keep the hips still"],'Pulling with the arms or sitting the hips back.')
+].forEach(function(e){EX.push(e)});
+
 // ================= Photo exercises from Free Exercise DB (public domain, Unlicense) =================
 var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 var DBURL='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/';
@@ -361,6 +375,25 @@ var PL=PX({pel:[-0.51,0.27],th:1.35,hd:1.3,LF:[-1.38,0.1,-0.15],RF:[-1.38,0.1,0.
 def(45,{B:PX(PL),T:PX(PL),dyn:null,env:sMat,mus:['abs'],mus2:['delts']});
 var SP=PX({pel:[-0.5,0.45],th:1.45,rl:1.45,hd:1.45,LF:[-1.2,0.13,0],RF:[-1.2,0.1,0],lp:[0,0,1],ap:[-0.2,-1,0]},{LH:[0.0,1.2,0],RH:[0.2,0.05,0]});
 def(46,{B:PX(SP),T:PX(SP),dyn:null,env:sMat,mus:['abs'],mus2:['delts']});
+// ---- Gym batch 1 poses (47-56) ----
+var MC=PX({pel:[0,0.54],th:-0.08,hd:-0.08,ap:[-0.3,-0.4,1]},F2(0.4,0.08,0.22));
+def(47,{B:PX(MC,H2(0.12,1.02,0.2)),T:PX(MC,H2(0.5,1.04,0.2)),dyn:function(S){var a=[];S.sides.forEach(function(x){a.push({k:'cyl',p:x.H,r:0.02,l:0.14,ax:'z',m:'steel'});a.push(tb(x.H,[-0.4,1.02,x.H[2]*1.5],0.02,'steel'))});return a},env:function(R){return sSeat(R).concat([tb([-0.55,0.03,-0.4],[-0.55,1.6,-0.4],0.035),tb([-0.55,0.03,0.4],[-0.55,1.6,0.4],0.035),tb([-0.55,1.6,-0.4],[-0.55,1.6,0.4],0.03)])},mus:['chest'],mus2:['delts','triceps']});
+var DP={th:0.25,hd:0.2,ap:[-1,-0.4,0.6],lp:[1,0,0.1]};
+def(48,{B:PX(DP,{pel:[-0.22,0.78],th:0.5,hd:0.4,LF:[-0.45,0.36,-0.1],RF:[-0.45,0.36,0.1]},H2(0,1.0,0.27)),T:PX(DP,{pel:[-0.13,1.05],LF:[-0.42,0.62,-0.1],RF:[-0.42,0.62,0.1]},H2(0,1.0,0.27)),dyn:null,env:function(){var L=[];[-0.27,0.27].forEach(function(z){L.push(tb([-0.2,1.0,z],[0.6,1.0,z],0.03),tb([0.55,0.03,z],[0.55,1.0,z],0.03),tb([-0.2,0.03,z],[-0.2,1.0,z],0.03))});L.push(tb([0.55,0.03,-0.35],[0.55,0.03,0.35],0.03),tb([-0.2,0.03,-0.35],[-0.2,0.03,0.35],0.03));return L},mus:['chest'],mus2:['triceps','delts']});
+def(49,{B:PX(BN,{ap:[0.3,1,0.4]},H2(-0.78,0.78,0.12)),T:PX(BN,{ap:[0.2,1,0.3]},H2(-0.55,1.1,0.1)),dyn:dBar(0.7,0.07,[0.28,0.32]),env:sBench,mus:['triceps'],mus2:['delts']});
+var CC=PX({pel:[0,0.52],th:0.7,hd:0.45,ap:[-0.3,-1,0.2],lp:[1,0,0.6],LH:[0.25,0.55,-0.22]},F2(0.42,0.08,0.32));
+def(50,{B:PX(CC,{RH:[0.4,0.42,0.18]}),T:PX(CC,{RH:[0.5,0.8,0.15]}),dyn:dDbR('z'),env:function(){return[px(bx(0,0.45,0,0.4,0.07,0.4,0),'pad'),tb([0,0.42,0],[0,0.04,0],0.035),tb([-0.25,0.04,0],[0.25,0.04,0],0.035),tb([0,0.04,-0.25],[0,0.04,0.25],0.035)]},mus:['biceps'],mus2:[]});
+def(51,{B:PX(CU,H2(0.08,0.86,0.16)),T:PX(CU,H2(0.3,1.38,0.16)),dyn:dCable([0.95,0.18,0]),env:function(){return sTower(0.95,0,1.7).concat(sMat())},mus:['biceps'],mus2:[]});
+var RD=PX({pel:[0,0.52],th:0.12,hd:0.05,ap:[-0.3,0.2,1]},F2(0.4,0.08,0.22));
+def(52,{B:PX(RD,H2(0.52,1.02,0.2)),T:PX(RD,H2(0.08,1.02,0.7)),dyn:function(S){var a=[];S.sides.forEach(function(x){a.push({k:'cyl',p:x.H,r:0.025,l:0.18,ax:'y',m:'steel'});a.push(tb(x.H,[0.5,1.02,x.H[2]*0.15],0.02,'steel'))});return a},env:function(){return[px(bx(0.1,0.46,0,0.5,0.07,0.4,0),'pad'),tb([0.1,0.43,0],[0.1,0.04,0],0.04),tb([-0.3,0.04,0],[0.5,0.04,0],0.035),px(bx(0.3,1.02,0,0.1,0.5,0.22,0.12),'pad'),tb([0.55,0.04,0],[0.55,1.4,0],0.04),tb([0.55,0.04,-0.3],[0.55,0.04,0.3],0.035)]},mus:['delts'],mus2:['traps']});
+var UR=PX({ap:[0,0.3,1]});
+def(53,{B:PX(UR,H2(0.18,0.9,0.15)),T:PX(UR,H2(0.2,1.38,0.15)),dyn:dBar(0.6,0.1,[0.28,0.32]),env:sMat,mus:['delts','traps'],mus2:['biceps']});
+var LC=PX({pel:[0,0.5],th:-0.25,hd:-0.25,ap:[-0.4,-0.6,0.8],lp:[1,0.4,0.1]},H2(0.1,0.62,0.3));
+def(54,{B:PX(LC,F2(0.86,0.4,0.12)),T:PX(LC,F2(0.2,0.1,0.12)),dyn:function(S){var A=S.sides[0].A;return[{k:'cyl',p:[A[0]-0.02,A[1]+0.09,0],r:0.05,l:0.36,ax:'z',m:'pad'}]},env:function(R){return sSeat(R).concat([px(bx(0.45,0.66,0,0.55,0.08,0.34,0),'pad')])},mus:['hams'],mus2:[]});
+var SCR=PX({pel:[0,0.56],th:-0.02,hd:-0.02,ap:[-0.3,-0.4,0.8],lp:[1,0,0.1]},H2(0.25,0.72,0.2));
+def(55,{B:PX(SCR,F2(0.46,0.14,0.12),{fp:0}),T:PX(SCR,F2(0.46,0.27,0.12),{fp:0.75}),dyn:null,env:function(){return[px(bx(0,0.5,0,0.4,0.07,0.4,0),'pad'),tb([0,0.47,0],[0,0.04,0],0.04),tb([-0.3,0.04,0],[0.7,0.04,0],0.035),px(bx(0.4,0.7,0,0.16,0.1,0.42,0),'pad'),px(bx(0.5,0.035,0,0.3,0.07,0.5,0),'steel')]},mus:['calves'],mus2:[]});
+var KN=PX({pel:[0,0.46],LF:[-0.4,0.06,-0.12],RF:[-0.4,0.06,0.12],lp:[1,-0.5,0.1],ap:[-0.5,-0.3,0.8]});
+def(56,{B:PX(KN,{th:0.2,hd:0.15},H2(0.2,1.12,0.1)),T:PX(KN,{th:1.25,hd:1.2},H2(0.6,0.62,0.1)),dyn:dCable([0.9,2.1,0]),env:function(){return sTower(0.9,0,2.2).concat([px(bx(0.05,0.015,0,0.7,0.03,0.45,0),'mat')])},mus:['abs'],mus2:[]});
 var CF3=EX3;
 
 // ================= 3D renderer (three.js loaded on demand). One shared canvas that moves into the visible card =================
