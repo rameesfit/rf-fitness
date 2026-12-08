@@ -15,6 +15,13 @@ details.day>summary{list-style:none;cursor:pointer;padding:14px 16px;display:fle
 <div class="c"><h2>New client</h2><input id="nn" placeholder="Name"><input id="np" type="tel" placeholder="Phone number"><input id="npin" inputmode="numeric" placeholder="6-digit PIN"><input id="nd" type="number" placeholder="Membership days (default 30)"><button id="add">Add client (after cash paid)</button><p id="m"></p></div>
 <div class="c"><h2>Client plan</h2><select id="sel"></select>
 <div id="ed" hidden><div class="r"><b>Body figure for this client</b><select id="gen"><option value="male">Male</option><option value="female">Female</option></select></div><div class="r"><b>Copy workout from another client</b><select id="cs"></select><button class="s" id="cc">Copy workout</button></div><div id="b"></div><datalist id="mus"><option value="Chest"><option value="Back"><option value="Shoulders"><option value="Front shoulder"><option value="Rear shoulder"><option value="Biceps"><option value="Triceps"><option value="Forearms"><option value="Legs"><option value="Quadriceps"><option value="Hamstrings"><option value="Glutes"><option value="Calves"><option value="Abs"><option value="Cardio"></datalist>
+<div class="r"><details id="aik"><summary><b>AI key settings</b></summary>
+<input id="akey" type="password" placeholder="Paste Gemini API key" autocomplete="off"><input id="amod" placeholder="Model name" autocomplete="off"><button class="s" id="aksave">Save key</button> <span id="akm"></span></details></div>
+<div class="r" style="display:block"><b>Make diet plan with AI</b>
+<textarea id="aform" rows="6" placeholder="Paste the diet form answers here. Remove the phone number first."></textarea>
+<label class="tl"><input type="checkbox" class="ast" value="Arabian"><span>Arabian</span></label><label class="tl"><input type="checkbox" class="ast" value="Kerala"><span>Kerala</span></label><label class="tl"><input type="checkbox" class="ast" value="North Indian"><span>North Indian</span></label>
+<select id="alang"><option value="English">Plan language: English</option><option value="Malayalam">Plan language: Malayalam</option><option value="Arabic">Plan language: Arabic</option></select>
+<button id="aigo">Make plan with AI</button> <span id="aim"></span></div>
 <h3>Diet plan</h3><textarea id="diet" rows="8"></textarea><button id="save">Save plan</button> <span id="ok"></span></div></div>
 <button class="s" id="out">Logout</button></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -75,4 +82,30 @@ function draw(){TK={};$('b').innerHTML=P.map(function(d,i){
  return h+'</div></details>'}).join('');
  P.forEach(function(d,i){groups(i).forEach(function(s,gi){if(TRAY[i+'_'+gi])fillTray(i,gi)})})}
 $('save').onclick=function(){db.collection('members').doc(cur).update({plan:JSON.stringify(P),diet:$('diet').value,gender:$('gen').value}).then(function(){M[cur].plan=JSON.stringify(P);M[cur].diet=$('diet').value;M[cur].gender=$('gen').value;$('ok').textContent="Saved"}).catch(function(e){$('ok').textContent=e.message})};
+
+function lsGet(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+$('amod').value=lsGet('rf_ai_model','gemini-3.8-flash');
+if(lsGet('rf_ai_key',''))$('akey').placeholder='Key is saved on this phone (paste a new one to replace)';
+$('aksave').onclick=function(){var k=$('akey').value.trim(),m=$('amod').value.trim()||'gemini-3.8-flash',ok=true;if(k)ok=lsSet('rf_ai_key',k);ok=lsSet('rf_ai_model',m)&&ok;
+ if(!ok){$('akm').textContent='Could not save on this phone.';return}
+ $('akey').value='';$('akey').placeholder='Key is saved on this phone (paste a new one to replace)';$('akm').textContent=lsGet('rf_ai_key','')?'Saved':'Model saved. No key yet.'};
+function aiPrompt(form,styles,lang){return 'You are a nutrition assistant for a gym trainer in Kerala, India. Make a 7-day diet plan (Day 1 to Day 7) for the client below.\n\nRules:\n- Everything must be halal. No pork, no alcohol.\n- Follow every allergy, food dislike and medical condition in the client answers. Never include a food the client is allergic to.\n- Cuisine style: '+(styles.length?styles.join(', '):'simple Kerala and Indian home food')+'. Use foods that are easy to find in Kerala.\n- For each day give meals with amounts: Breakfast, Mid-morning snack, Lunch, Evening snack, Dinner. Give approximate calories and protein for each day.\n- If the client is under 18, pregnant, breastfeeding, diabetic, or has a heart, kidney or other serious illness: do NOT make a weight loss plan. Write a short note telling the client to see a doctor first, and give only a general healthy eating plan.\n- Write the whole plan in '+lang+'.\n- Plain text only. No markdown, no asterisks, no hash signs, no tables.\n\nClient answers:\n'+form}
+function aiClean(t){return t.replace(/\*\*/g,'').replace(/^#+\s*/gm,'').replace(/^\s*[*]\s+/gm,'- ').trim()}
+$('aigo').onclick=function(){var m=$('aim'),f=$('aform').value.trim(),k=lsGet('rf_ai_key',''),mod=lsGet('rf_ai_model','gemini-3.8-flash');
+ if(!cur){m.textContent='Select a client first.';return}
+ if(!k){m.textContent='Open AI key settings and save your key first.';return}
+ if(!f){m.textContent='Paste the diet form answers first.';return}
+ if(/\d{8,}/.test(f.replace(/[\s-]/g,''))){m.textContent='Remove the phone number from the answers first.';return}
+ if($('diet').value.trim()&&!confirm('Replace the current diet plan text?'))return;
+ var st=[].slice.call(document.querySelectorAll('.ast')).filter(function(x){return x.checked}).map(function(x){return x.value});
+ $('aigo').disabled=true;m.textContent='Making plan... please wait.';
+ fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(mod)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{role:'user',parts:[{text:aiPrompt(f,st,$('alang').value)}]}],generationConfig:{temperature:0.7}})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(x){if(!x.ok){var e=(x.j&&x.j.error&&x.j.error.message)||'Error';throw new Error(e)}
+  var c=x.j.candidates&&x.j.candidates[0],t=c&&c.content&&c.content.parts?c.content.parts.map(function(p){return p.text||''}).join(''):'';
+  if(!t.trim())throw new Error('Empty answer'+(c&&c.finishReason?' ('+c.finishReason+')':''));
+  $('diet').value=aiClean(t);m.textContent='Plan ready. Check and edit it, then press Save plan.'})
+ .catch(function(e){var s=String(e.message||e);m.textContent='Error: '+s+(/not found|not supported|model/i.test(s)?' (Change the model name in AI key settings.)':'')})
+ .then(function(){$('aigo').disabled=false})};
 </script></div><script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script></body></html>
