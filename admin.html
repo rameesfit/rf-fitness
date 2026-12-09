@@ -178,7 +178,7 @@ $('abuild').onclick=function(){var m=$('abm'),v={};
    ch.forEach(function(x,n){var pa=x.split('+').map(fmt);ex.forEach(function(i){if(SL[i]===n)pa.push(fmt(i))});L.push(names[n]+': '+pa.join(', '))});
    return{L:L,tk:tk,tp:tp}}
   var R=ev();
-  for(var bz=0;bz<3&&R.tp<pt*0.95;bz++){var bi=BO.filter(function(i){return ok(i)&&ex.indexOf(i)<0})[0];if(!bi)break;ex.push(bi);R=ev()}
+  for(var bz=0;bz<3&&R.tp<pt*0.95;bz++){var bi=BO.filter(function(i){return ok(i)&&ex.indexOf(i)<0&&ch[SL[i]].split('+').indexOf(i)<0})[0];if(!bi)break;ex.push(bi);R=ev()}
   out+='\nDay '+(d+1)+'\n'+R.L.join('\n')+'\n';var tp=R.tp,tk=R.tk;
   if(tp<pt*0.9)low++;if(tk<tg*0.93)lk++;out+='Total: about '+Math.round(tk/10)*10+' kcal, '+Math.round(tp)+' g protein\n'}
  out+='\nWater: about '+(Math.round(w*35/100)/10)+' litres a day.\nTip: Eat a protein meal within an hour after training.\n';
