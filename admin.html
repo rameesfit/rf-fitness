@@ -26,6 +26,7 @@ details.day>summary{list-style:none;cursor:pointer;padding:14px 16px;display:fle
 <div class="r" style="display:block"><b>Kerala plan builder (exact calories)</b>
 <button class="s" id="aread">1. Read answers with AI</button> <span id="arm"></span>
 <textarea id="asum" rows="9" placeholder="Summary appears here. Check it and fix any mistake before step 2."></textarea>
+<select id="atype"><option value="normal">Client type: Normal</option><option value="bb">Client type: Muscle builder (more protein)</option></select>
 <button id="abuild">2. Build Kerala plan</button> <span id="abm"></span></div>
 <h3>Diet plan</h3><textarea id="diet" rows="8"></textarea><button class="s" id="dclean">Clean pasted text</button> <span id="dcm"></span><br><button id="save">Save plan</button> <span id="ok"></span></div></div>
 <button class="s" id="out">Logout</button></div></div>
@@ -138,7 +139,7 @@ $('aread').onclick=function(){var m=$('arm'),f=$('aform').value.trim();
  if(/\d{8,}/.test(f.replace(/[\s-]/g,''))){m.textContent='Remove the phone number from the answers first.';return}
  var pr='Read the client answers below and reply with ONLY these 9 lines, nothing else, no markdown:\nage: (number)\nsex: (male or female)\nweight: (kg, number)\nheight: (cm, number)\ngoal: (gain or loss or maintain)\nactivity: (low or moderate or high)\neats: (comma list from chicken, beef, fish, egg, dairy; only foods the client eats; empty if vegan)\navoid: (comma list of every allergy, food the client dislikes or cannot eat, in English; none if nothing)\ndoctor: (yes if under 18, pregnant, breastfeeding, diabetic, or has heart, kidney or other serious illness; otherwise no)\nIf a value is not in the answers write: unknown. Never guess.\n\nClient answers:\n'+f;
  $('aread').disabled=true;m.textContent='Reading... please wait.';
- aiCall(pr).then(function(t){var tx=t.replace(/```\w*/g,'').trim();if(!/^protein:/im.test(tx))tx+='\nprotein: 2.0   (g per kg body weight. For bodybuilders use 2.2 to 2.5)';$('asum').value=tx;m.textContent='Check every line below, fix mistakes, then press step 2.'}).catch(function(e){m.textContent='Error: '+(e.message||e)}).then(function(){$('aread').disabled=false})};
+ aiCall(pr).then(function(t){var tx=t.replace(/```\w*/g,'').trim();tx=tx.replace(/^protein:.*$/gim,'').trim();$('asum').value=tx;m.textContent='Check every line below, fix mistakes, then press step 2.'}).catch(function(e){m.textContent='Error: '+(e.message||e)}).then(function(){$('aread').disabled=false})};
 function bShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 $('abuild').onclick=function(){var m=$('abm'),v={};
  $('asum').value.split('\n').forEach(function(l){var i=l.indexOf(':');if(i>0)v[l.slice(0,i).trim().toLowerCase()]=l.slice(i+1).trim().toLowerCase()});
@@ -150,7 +151,7 @@ $('abuild').onclick=function(){var m=$('abm'),v={};
  if(v.doctor==='yes'||a<18||v.doctor==='unknown'){$('diet').value='Please see a doctor before starting any diet plan. A general healthy eating plan can be made after the doctor agrees.';m.textContent=v.doctor==='unknown'?'Doctor line is unknown. Check the form, then build again.':'Doctor first. No plan made, a note was put in the Diet plan box.';return}
  var fem=/^f/.test(v.sex),goal=v.goal||'maintain',af={low:1.375,moderate:1.55,high:1.725}[v.activity]||1.55;
  var bmr=10*w+6.25*h-5*a+(fem?-161:5),tg=bmr*af+(goal==='gain'?350:goal==='loss'?-450:0);tg=Math.round(Math.max(tg,fem?1200:1500)/10)*10;
- var pk=parseFloat(v.protein);if(!(pk>=1.2&&pk<=3.0))pk=goal==='maintain'?1.8:2.0;var pt=Math.round(w*pk);
+ var pk=parseFloat(v.protein);if(!(pk>=1.2&&pk<=3.0))pk=$('atype').value==='bb'?2.4:(goal==='maintain'?1.8:2.0);var pt=Math.round(w*pk);
  var eats=(v.eats||'').split(/[ ,]+/),av=(v.avoid||'').split(',').map(function(x){return x.trim()}).filter(function(x){return x&&x!=='none'&&x!=='unknown'}),bad={},unm=[];
  av.forEach(function(t){var hit=false;Object.keys(AM).forEach(function(k){if(t.indexOf(k)>=0){hit=true;AM[k].forEach(function(g){bad[g]=1})}});
   Object.keys(FD).forEach(function(i){if(t.length>=3&&FD[i].n.toLowerCase().indexOf(t)>=0){hit=true;bad[i]=1}});if(!hit)unm.push(t)});
