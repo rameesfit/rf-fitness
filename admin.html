@@ -86,7 +86,7 @@ $('save').onclick=function(){db.collection('members').doc(cur).update({plan:JSON
 
 function lsGet(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
-var PV={groq:{key:'rf_ai_key_groq',model:'rf_ai_model_groq',dm:'llama-3.3-70b-versatile'},gemini:{key:'rf_ai_key',model:'rf_ai_model',dm:'gemini-3.8-flash'}};
+var PV={groq:{key:'rf_ai_key_groq',model:'rf_ai_model_groq',dm:'openai/gpt-oss-120b'},gemini:{key:'rf_ai_key',model:'rf_ai_model',dm:'gemini-3.8-flash'}};
 function aiShow(){var c=PV[$('aprov').value];$('amod').value=lsGet(c.model,c.dm);$('akey').value='';$('akey').placeholder=lsGet(c.key,'')?'Key is saved on this phone (paste a new one to replace)':'Paste API key';$('akm').textContent=''}
 $('aprov').value=lsGet('rf_ai_provider','groq');if(!PV[$('aprov').value])$('aprov').value='groq';aiShow();
 $('aprov').onchange=function(){lsSet('rf_ai_provider',$('aprov').value);aiShow()};
@@ -102,7 +102,7 @@ $('aigo').onclick=function(){var m=$('aim'),f=$('aform').value.trim(),p=$('aprov
  if(/\d{8,}/.test(f.replace(/[\s-]/g,''))){m.textContent='Remove the phone number from the answers first.';return}
  if($('diet').value.trim()&&!confirm('Replace the current diet plan text?'))return;
  var st=[].slice.call(document.querySelectorAll('.ast')).filter(function(x){return x.checked}).map(function(x){return x.value}),pr=aiPrompt(f,st,$('alang').value),url,opt;
- if(p==='groq'){url='https://api.groq.com/openai/v1/chat/completions';opt={method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},body:JSON.stringify({model:mod,messages:[{role:'user',content:pr}],temperature:0.4})}}
+ if(p==='groq'){url='https://api.groq.com/openai/v1/chat/completions';opt={method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},body:JSON.stringify({model:mod,messages:[{role:'user',content:pr}],temperature:0.4,max_completion_tokens:8000,reasoning_effort:'low'})}}
  else{url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(mod)+':generateContent';opt={method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{role:'user',parts:[{text:pr}]}],generationConfig:{temperature:0.4}})}}
  $('aigo').disabled=true;m.textContent='Making plan... please wait.';
  fetch(url,opt).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
