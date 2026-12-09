@@ -119,7 +119,7 @@ $('aigo').onclick=function(){var m=$('aim'),f=$('aform').value.trim(),p=$('aprov
  .catch(function(e){var s=String(e.message||e);m.textContent='Error: '+s+(/not found|not supported|model/i.test(s)?' (Change the model name in AI key settings.)':'')+(/load failed|failed to fetch|network/i.test(s)?' (The AI service did not answer. Check the key and the service name.)':'')})
  .then(function(){$('aigo').disabled=false})};
 
-var FI="idli|Idli|pc|3|175|6|;dosa|Dosa|pc|2|260|6|;puttu|Puttu|g|150|230|4|;appam|Appam|pc|2|240|4|;oats|Oats porridge (dry oats)|g|40|150|5|;chapati|Chapati|pc|2|210|7|gluten;rice|Cooked rice|g|200|260|5|;idiyappam|Idiyappam|g|150|220|4|;upma|Upma|g|200|250|6|gluten;pesarattu|Pesarattu (green gram dosa)|pc|2|220|12|;sambar|Sambar|g|150|90|4|;kadala|Kadala curry (black chickpea)|g|150|200|9|;cherupayar|Cherupayar curry (green gram)|g|150|160|11|;dal|Parippu curry (dal)|g|150|150|9|;thoran|Vegetable thoran|g|100|90|3|;avial|Avial|g|120|130|3|;boiledegg|Boiled egg|pc|2|140|12|egg;omelette|Egg omelette|pc|2|200|13|egg;eggroast|Egg roast|pc|2|220|13|egg;chickencurry|Chicken curry|g|150|230|28|chicken;chickenroast|Chicken pepper roast|g|130|230|30|chicken;chickenstew|Chicken stew|g|200|260|25|chicken;beefcurry|Beef curry|g|130|260|26|beef;fishcurry|Fish curry|g|150|160|24|fish;fishfry|Fish fry|g|120|190|24|fish;milk|Milk|ml|250|150|8|dairy;curd|Curd|g|100|60|4|dairy;moru|Buttermilk|ml|200|40|3|dairy;banana|Banana|pc|1|105|1|;fruit|Seasonal fruit|g|150|80|1|;nendran|Boiled nendran banana|g|100|120|1|;sundal|Sundal (boiled chickpea)|g|100|150|8|;sprouts|Green gram sprouts|g|100|105|7|;chickenbreast|Chicken breast (boiled or pepper fry, low oil)|g|150|210|40|chicken,fix;eggwhite|Egg whites (boiled)|pc|6|100|22|egg,fix;soya|Soya chunks curry|g|100|170|26|soy,fix;peanuts|Roasted peanuts|g|30|170|8|peanut,nut;almonds|Almonds|g|25|145|5|nut";
+var FI="idli|Idli|pc|3|175|6|st;dosa|Dosa|pc|2|260|6|st;puttu|Puttu|g|150|230|4|st;appam|Appam|pc|2|240|4|st;oats|Oats porridge (dry oats)|g|40|150|5|st;chapati|Chapati|pc|2|210|7|gluten,st;rice|Cooked rice|g|200|260|5|st;idiyappam|Idiyappam|g|150|220|4|st;upma|Upma|g|200|250|6|gluten,st;pesarattu|Pesarattu (green gram dosa)|pc|2|220|12|;sambar|Sambar|g|150|90|4|;kadala|Kadala curry (black chickpea)|g|150|200|9|;cherupayar|Cherupayar curry (green gram)|g|150|160|11|;dal|Parippu curry (dal)|g|150|150|9|;thoran|Vegetable thoran|g|100|90|3|;avial|Avial|g|120|130|3|;boiledegg|Boiled egg|pc|2|140|12|egg;omelette|Egg omelette|pc|2|200|13|egg;eggroast|Egg roast|pc|2|220|13|egg;chickencurry|Chicken curry|g|150|230|28|chicken;chickenroast|Chicken pepper roast|g|130|230|30|chicken;chickenstew|Chicken stew|g|200|260|25|chicken;beefcurry|Beef curry|g|130|260|26|beef;fishcurry|Fish curry|g|150|160|24|fish;fishfry|Fish fry|g|120|190|24|fish;milk|Milk|ml|250|150|8|dairy;curd|Curd|g|100|60|4|dairy;moru|Buttermilk|ml|200|40|3|dairy;banana|Banana|pc|1|105|1|st;fruit|Seasonal fruit|g|150|80|1|;nendran|Boiled nendran banana|g|100|120|1|st;sundal|Sundal (boiled chickpea)|g|100|150|8|;sprouts|Green gram sprouts|g|100|105|7|;chickenbreast|Chicken breast (boiled or pepper fry, low oil)|g|150|210|40|chicken,fix;eggwhite|Egg whites (boiled)|pc|6|100|22|egg,fix;soya|Soya chunks curry|g|100|170|26|soy,fix;peanuts|Roasted peanuts|g|30|170|8|peanut,nut;almonds|Almonds|g|25|145|5|nut";
 var FD={};FI.split(';').forEach(function(r){var q=r.split('|');FD[q[0]]={id:q[0],n:q[1],u:q[2],q:+q[3],k:+q[4],p:+q[5],t:q[6]?q[6].split(','):[]}});
 var ML={B:['idli+sambar+boiledegg','dosa+sambar+omelette','puttu+kadala','puttu+cherupayar','appam+eggroast','oats+milk+banana','idiyappam+kadala','pesarattu+sambar','upma+boiledegg','chapati+dal'],
 S:['boiledegg+fruit','curd+fruit','sundal','sprouts','peanuts+banana','almonds+fruit','nendran','moru+banana','banana','fruit','milk+banana'],
@@ -162,25 +162,27 @@ $('abuild').onclick=function(){var m=$('abm'),v={};
  function prot(x){var r=[];x.split('+').forEach(function(i){FD[i].t.forEach(function(g){if(PR.indexOf(g)>=0&&r.indexOf(g)<0)r.push(g)})});return r}
  function he(x){return x.split('+').some(function(i){return FD[i].t.indexOf('egg')>=0})}
  var AL=P.L.filter(function(x){return prot(x).length}),AD=P.D.filter(function(x){return prot(x).length});if(AL.length)P.L=AL;if(AD.length)P.D=AD;
+ var lk=0;
  var out='Daily target: about '+tg+' kcal and '+pt+' g protein ('+pk+' g per kg), Kerala style\n',low=0;
  var names=['Breakfast','Mid-morning snack','Lunch','Evening snack','Dinner'];
  for(var d=0;d<7;d++){var ch=[P.B[d%P.B.length],P.S[d%P.S.length],P.L[d%P.L.length],P.S[(d+3)%P.S.length],P.D[(d+1)%P.D.length]];
   for(var z=0;z<P.D.length&&prot(ch[2]).some(function(g){return prot(ch[4]).indexOf(g)>=0});z++)ch[4]=P.D[(d+1+z)%P.D.length];
   if(ch[3]===ch[1])ch[3]=P.S[(d+4)%P.S.length];
   for(var y=0;y<2;y++){if(ch.filter(he).length>2){var si=he(ch[1])?1:3;if(he(ch[si])){var alt=P.S.filter(function(x){return !he(x)&&x!==ch[1]&&x!==ch[3]})[0];if(alt)ch[si]=alt}}}
-  var ex=[],BO=['chickenbreast','eggwhite','soya','milk','curd'];
+  var ex=[],BO=['chickenbreast','eggwhite','soya','milk','curd'],SL={chickenbreast:3,eggwhite:1,soya:2,milk:0,curd:1};
   function isF(i){return FD[i].t.indexOf('egg')>=0||FD[i].t.indexOf('fix')>=0}
   function ev(){var fk=0,sk=0,tk=0,tp=0,L=[];ch.forEach(function(x){x.split('+').forEach(function(i){if(isF(i))fk+=FD[i].k;else sk+=FD[i].k})});ex.forEach(function(i){fk+=FD[i].k});
-   var sc=Math.min(1.7,Math.max(0.6,(tg-fk)/Math.max(1,sk)));
-   function fmt(i){var f=FD[i],q=isF(i)?f.q:f.q*sc;q=f.u==='pc'?Math.max(1,Math.round(q)):f.u==='ml'?Math.max(50,Math.round(q/50)*50):Math.max(10,Math.round(q/10)*10);tk+=f.k/f.q*q;tp+=f.p/f.q*q;return f.n+' '+q+(f.u==='pc'?' pc':' '+f.u)}
-   ch.forEach(function(x,n){var pa=x.split('+').map(fmt);if(n===3)ex.forEach(function(i){pa.push(fmt(i))});L.push(names[n]+': '+pa.join(', '))});
+   var sc=Math.min(1.5,Math.max(0.6,(tg-fk)/Math.max(1,sk))),stK=0,sc2=sc;ch.forEach(function(x){x.split('+').forEach(function(i){if(!isF(i)&&FD[i].t.indexOf('st')>=0)stK+=FD[i].k})});var dfc=tg-fk-sk*sc;if(dfc>0&&stK>0)sc2=Math.min(2.4,sc+dfc/stK);
+   function fmt(i){var f=FD[i],q=isF(i)?f.q:f.q*(f.t.indexOf('st')>=0?sc2:sc);q=f.u==='pc'?Math.max(1,Math.round(q)):f.u==='ml'?Math.max(50,Math.round(q/50)*50):Math.max(10,Math.round(q/10)*10);tk+=f.k/f.q*q;tp+=f.p/f.q*q;return f.n+' '+q+(f.u==='pc'?' pc':' '+f.u)}
+   ch.forEach(function(x,n){var pa=x.split('+').map(fmt);ex.forEach(function(i){if(SL[i]===n)pa.push(fmt(i))});L.push(names[n]+': '+pa.join(', '))});
    return{L:L,tk:tk,tp:tp}}
   var R=ev();
   for(var bz=0;bz<3&&R.tp<pt*0.95;bz++){var bi=BO.filter(function(i){return ok(i)&&ex.indexOf(i)<0})[0];if(!bi)break;ex.push(bi);R=ev()}
   out+='\nDay '+(d+1)+'\n'+R.L.join('\n')+'\n';var tp=R.tp,tk=R.tk;
-  if(tp<pt*0.9)low++;out+='Total: about '+Math.round(tk/10)*10+' kcal, '+Math.round(tp)+' g protein\n'}
+  if(tp<pt*0.9)low++;if(tk<tg*0.93)lk++;out+='Total: about '+Math.round(tk/10)*10+' kcal, '+Math.round(tp)+' g protein\n'}
  out+='\nWater: about '+(Math.round(w*35/100)/10)+' litres a day.\nTip: Eat a protein meal within an hour after training.\n';
  if(low)out+='Note: protein is below target on '+low+' day(s) with the foods this client accepts. Add a protein food or supplement the client accepts.\n';
+ if(lk)out+='Note: calories are more than 7% below target on '+lk+' day(s). Add a calorie food the client accepts.\n';
  $('diet').value=out;m.textContent='Plan ready ('+tg+' kcal, '+pt+' g protein).'+(unm.length?' Not matched to any food, check by eye: '+unm.join(', ')+'.':'')+' Check it, then press Save plan.'};
 $('dclean').onclick=function(){var t=$('diet').value,m=$('dcm');if(!t.trim()){m.textContent='Nothing to clean.';return}
  var re=/^[ \t]*#{1,3}[ \t]*(AI Studio|Model)[ \t]*$/gim,x,last=-1,end=0;
