@@ -23,7 +23,7 @@ html[lang=ar] button{letter-spacing:0}
 </style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RF FITNESS"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#140D0F"></head><body><div class="w">
 <div class="top"><img class="lg" src="logo.png" alt="Coach Ramees RF logo"><b>RF FITNESS</b><div class="lsw"><button class="s" data-l="en" type="button">EN</button><button class="s" data-l="ml" type="button">മലയാളം</button><button class="s" data-l="ar" type="button">عربي</button></div></div>
 <div id="login"><label data-t="ph"></label><input id="ph" type="tel" inputmode="tel"><label data-t="pin"></label><input id="pin" type="password" inputmode="numeric"><button id="go" data-t="login"></button><p id="e"></p><p><a href="index.html" data-t="back"></a></p></div>
-<div id="plan" hidden><p class="m" id="who"></p><h2 data-t="wp"></h2><div id="wk" class="nocopy"></div><h2 data-t="dp"></h2><div class="c" id="dt"></div><p><button id="cp" data-t="cp"></button> <button id="dl" data-t="dl"></button></p><button id="out" data-t="lo"></button></div>
+<div id="plan" hidden><p class="m" id="who"></p><h2 data-t="wp"></h2><div id="wk" class="nocopy"></div><h2 data-t="dp"></h2><div class="c" id="dt"></div><p><button id="cp" data-t="cp"></button></p><button id="out" data-t="lo"></button></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -79,7 +79,7 @@ function renderDiet(t){var box=$('dt');box.textContent='';t=String(t||'');var sp
   if(!sp.days.length){box.textContent=t;box.style.whiteSpace='pre-wrap';return}
   box.style.whiteSpace='';
   if(sp.pre.trim())dAdd(box,'p','dn',sp.pre.trim());
-  sp.days.forEach(function(p){var c=dCard(p,true);box.appendChild(c.el);if(c.rest)dAdd(box,'p','dn',c.rest)})}
+  sp.days.forEach(function(p){var c=dCard(p,true);if(c.rest)dAdd(box,'p','dn',c.rest)})}
 function dietInDays(t){var sp=dSplit(t);if(!sp.days.length)return;var map={};
   sp.days.forEach(function(p){var n=parseInt(p.replace(/^\s+/,'').split(/\r?\n/)[0].replace(/\D/g,''),10);if(n)map[n]=p});
   document.querySelectorAll('#wk details.dy').forEach(function(dy,i){var p=map[i+1];if(!p)return;var body=dy.querySelector('.dyb');if(!body)return;
@@ -114,5 +114,4 @@ paint();
 ['copy','cut','contextmenu','dragstart'].forEach(function(t){document.addEventListener(t,function(e){if(e.target.closest&&e.target.closest('.nocopy'))e.preventDefault()})});
 document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.key=='p'||e.key=='s'))e.preventDefault()});
 $('cp').onclick=function(){navigator.clipboard.writeText(cur.diet).then(function(){$('cp').textContent=T('cd')})};
-$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cur.diet],{type:'text/plain'}));a.download='diet-plan.txt';a.click()};
 </script><script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script></body></html>
