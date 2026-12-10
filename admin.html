@@ -26,7 +26,7 @@ details.day>summary{list-style:none;cursor:pointer;padding:14px 16px;display:fle
 <div class="r" style="display:block"><b>Plan builder (exact calories)</b>
 <button class="s" id="aread">1. Read answers with AI</button> <span id="arm"></span>
 <textarea id="asum" rows="9" placeholder="Summary appears here. Check it and fix any mistake before step 2."></textarea>
-<select id="atype"><option value="normal">Client type: Normal</option><option value="bb">Client type: Muscle builder (more protein)</option></select>
+<select id="atype"><option value="normal">Client type: Normal</option><option value="bb">Client type: Muscle builder (more protein)</option><option value="wl">Client type: Weight loss</option></select>
 <select id="ameals"><option value="3">Meals per day: 3</option><option value="4">Meals per day: 4</option><option value="5" selected>Meals per day: 5</option><option value="6">Meals per day: 6</option><option value="7">Meals per day: 7</option></select>
 <p class="m">Style: tick Arabian or Kerala in the style boxes above. None ticked = Kerala. Tick only one.</p><button id="abuild">2. Build plan</button> <span id="abm"></span></div>
 <h3>Diet plan</h3><textarea id="diet" rows="8"></textarea><button class="s" id="dclean">Clean pasted text</button> <span id="dcm"></span><br><button id="save">Save plan</button> <span id="ok"></span></div></div>
@@ -159,7 +159,7 @@ $('abuild').onclick=function(){var m=$('abm'),v={};
  if(!(a>0&&w>0&&h>0)){m.textContent='Age, weight and height must be numbers in the summary. Fix them.';return}
  if($('diet').value.trim()&&!confirm('Replace the current diet plan text?'))return;
  if(v.doctor==='yes'||a<18||v.doctor==='unknown'){$('diet').value='Please see a doctor before starting any diet plan. A general healthy eating plan can be made after the doctor agrees.';m.textContent=v.doctor==='unknown'?'Doctor line is unknown. Check the form, then build again.':'Doctor first. No plan made, a note was put in the Diet plan box.';return}
- var fem=/^f/.test(v.sex),goal=v.goal||'maintain',af={low:1.375,moderate:1.55,high:1.725}[v.activity]||1.55;
+ var fem=/^f/.test(v.sex),goal=$('atype').value==='wl'?'loss':(v.goal||'maintain'),af={low:1.375,moderate:1.55,high:1.725}[v.activity]||1.55;
  var bmr=10*w+6.25*h-5*a+(fem?-161:5),tg=bmr*af+(goal==='gain'?350:goal==='loss'?-450:0);tg=Math.round(Math.max(tg,fem?1200:1500)/10)*10;
  var pk=parseFloat(v.protein);if(!(pk>=1.2&&pk<=3.0))pk=$('atype').value==='bb'?2.4:(goal==='maintain'?1.8:2.0);var pt=Math.round(w*pk);
  var eats=(v.eats||'').split(/[ ,]+/),av=(v.avoid||'').split(',').map(function(x){return x.trim()}).filter(function(x){return x&&x!=='none'&&x!=='unknown'}),bad={},unm=[];
@@ -211,7 +211,7 @@ $('abuild').onclick=function(){var m=$('abm'),v={};
    function tot(x){var t=0;its.forEach(function(o){t+=FD[o.i].k*fa(o,x)});return t}
    var lo=0,hi=3,xs=0;if(tot(0)<tg){if(tot(hi)<=tg)xs=hi;else{for(var it=0;it<30;it++){var mid=(lo+hi)/2;if(tot(mid)<tg)lo=mid;else hi=mid}xs=hi}}
    function fmt(o){var f=FD[o.i],q=f.q*fa(o,xs);if(f.u===''){tk+=f.k;tp+=f.p;return f.n}q=f.u==='pc'||f.u==='tbsp'?Math.max(1,Math.round(q)):f.u==='ml'?Math.max(50,Math.round(q/50)*50):Math.max(10,Math.round(q/10)*10);tk+=f.k/f.q*q;tp+=f.p/f.q*q;return f.n+' '+q+(f.u==='pc'?' pc':' '+f.u)}
-   ch.forEach(function(x,n){var pa=[];its.forEach(function(o){if(o.n===n)pa.push(fmt(o))});L.push(names[n]+' ('+times[n]+'): '+pa.join(', '));if(n<ch.length-1)L.push('(wait about '+gaps[n]+' hours)')});
+   ch.forEach(function(x,n){var pa=[];its.forEach(function(o){if(o.n===n)pa.push(fmt(o))});L.push(names[n]+' ('+times[n]+'): '+pa.join(', '));if(n<ch.length-1){L.push('(wait about '+gaps[n]+' hours)');L.push('')}});
    return{L:L,tk:tk,tp:tp}}
   var R=ev();
   for(var bz=0;bz<3&&R.tp<pt*0.95;bz++){var bi=BO.filter(function(i){return FD[i]&&ok(i)&&ex.indexOf(i)<0&&ch.every(function(x){return x.split('+').indexOf(i)<0})&&!(i==='milk'&&ch.some(hm))})[0];if(!bi)break;ex.push(bi);R=ev()}
