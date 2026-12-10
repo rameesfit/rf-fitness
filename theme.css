@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hind:wght@400;600;700&family=Tajawal:wght@400;700;900&display=swap');
-:root{--bg:#EEF4E6;--s:#fff;--ink:#14230F;--m:#5C6B52;--l:#CFDCC2;--a:#3C6E0F;--on:#fff;--glow:rgba(222,143,0,.18);color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#12290F;--s:#1B3A15;--ink:#F3F0E2;--m:#A9BC9F;--l:#2F6A22;--a:#DE8F00;--on:#1A1205;--glow:rgba(222,143,0,.22)}}
+:root{--bg:#FFF1F3;--s:#fff;--ink:#2B1218;--m:#7A5560;--l:#EBC9D1;--a:#8A1538;--on:#fff;--glow:rgba(222,143,0,.18);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#3A0E1D;--s:#521628;--ink:#FFF1F3;--m:#D9A9B5;--l:#7E2842;--a:#DE8F00;--on:#1A1205;--glow:rgba(222,143,0,.22)}}
 button:not([class]),a.btn{background:#DE8F00;color:#1A1205}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Hind','Tajawal',system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
