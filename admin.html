@@ -27,6 +27,7 @@ details.day>summary{list-style:none;cursor:pointer;padding:14px 16px;display:fle
 <button class="s" id="aread">1. Read answers with AI</button> <span id="arm"></span>
 <textarea id="asum" rows="9" placeholder="Summary appears here. Check it and fix any mistake before step 2."></textarea>
 <select id="atype"><option value="normal">Client type: Normal</option><option value="bb">Client type: Muscle builder (more protein)</option></select>
+<select id="ameals"><option value="3">Meals per day: 3</option><option value="4">Meals per day: 4</option><option value="5" selected>Meals per day: 5</option><option value="6">Meals per day: 6</option><option value="7">Meals per day: 7</option></select>
 <p class="m">Style: tick Arabian or Kerala in the style boxes above. None ticked = Kerala. Tick only one.</p><button id="abuild">2. Build plan</button> <span id="abm"></span></div>
 <h3>Diet plan</h3><textarea id="diet" rows="8"></textarea><button class="s" id="dclean">Clean pasted text</button> <span id="dcm"></span><br><button id="save">Save plan</button> <span id="ok"></span></div></div>
 <button class="s" id="out">Logout</button></div></div>
@@ -126,7 +127,7 @@ var ML={B:['idli+sambar+boiledegg','dosa+sambar+omelette','puttu+kadala','puttu+
 S:['boiledegg+fruit','curd+fruit','sundal','sprouts','peanuts+banana','almonds+fruit','nendran','moru+banana','banana','fruit','milk+banana'],
 L:['rice+chickencurry+thoran','rice+fishcurry+thoran','rice+beefcurry+avial','rice+chickenroast+thoran+moru','rice+fishfry+sambar','rice+dal+thoran+curd','rice+sambar+cherupayar+thoran','rice+kadala+thoran','rice+eggroast+thoran+sambar'],
 D:['chapati+chickencurry+thoran','appam+chickenstew','chapati+fishcurry','puttu+kadala','chapati+dal+thoran','dosa+sambar+omelette','chapati+beefcurry','idiyappam+cherupayar+thoran','chapati+eggroast+thoran']};
-var FIAR="khubz|Khubz (Arabic bread)|pc|2|330|10|gluten,st;foul|Ful medames (fava beans)|g|200|250|14|;hummus|Hummus (chickpea dip)|g|80|190|6|sesame;labneh|Labneh|g|100|170|7|dairy;boiledegg|Boiled egg|pc|2|140|12|egg;omelette|Egg omelette|pc|2|200|13|egg;oats|Oats porridge (dry oats)|g|40|150|5|st;brice|Basmati rice|g|200|260|5|st;mrice|Mandi rice|g|200|310|6|st;krice|Kabsa rice|g|200|310|6|st;mchicken|Mandi chicken (roasted, no skin)|g|200|340|46|chicken;kchicken|Kabsa chicken|g|200|340|46|chicken;mlamb|Mandi lamb|g|180|420|40|beef,lamb;grillchicken|Grilled chicken|g|180|300|48|chicken;grillfish|Grilled fish (hamour)|g|180|200|38|fish;beefkabab|Beef kabab (grilled)|g|150|330|30|beef;shawarma|Chicken shawarma plate (no bread)|g|200|340|44|chicken;fattoush|Fattoush salad|g|150|140|3|gluten;tabbouleh|Tabbouleh|g|150|130|3|gluten;mutabbal|Mutabbal (eggplant dip)|g|80|110|3|sesame;lentilsoup|Lentil soup (shorbat adas)|g|200|180|10|;salad|Arabic salad (cucumber, tomato)|g|150|60|2|;laban|Laban (buttermilk)|ml|250|50|3|dairy;dates|Dates|pc|4|110|1|st;banana|Banana|pc|1|105|1|st;fruit|Seasonal fruit|g|150|80|1|;dryfruit|Dried fruit (raisins, apricot)|g|40|110|1|;almonds|Almonds|g|25|145|5|nut;milk|Milk|ml|250|150|8|dairy;curd|Curd (plain yogurt)|g|150|90|5|dairy;chickenbreast|Chicken breast (grilled or boiled, low oil)|g|150|210|40|chicken,fix;eggwhite|Egg whites (boiled)|pc|6|100|22|egg,fix";
+var FIAR="khubz|Khubz (Arabic bread)|pc|2|330|10|gluten,st;foul|Ful medames (fava beans)|g|200|250|14|;hummus|Hummus (chickpea dip)|g|80|190|6|sesame;labneh|Labneh|g|100|170|7|dairy;boiledegg|Boiled egg|pc|2|140|12|egg;omelette|Egg omelette|pc|2|200|13|egg;oats|Oats porridge (dry oats)|g|40|150|5|st;brice|Basmati rice|g|200|260|5|st;mrice|Mandi rice|g|200|310|6|st;krice|Kabsa rice|g|200|310|6|st;mchicken|Mandi chicken (roasted, no skin)|g|200|340|46|chicken;kchicken|Kabsa chicken|g|200|340|46|chicken;mlamb|Mandi lamb|g|180|420|40|beef,lamb;grillchicken|Grilled chicken|g|180|300|48|chicken;grillfish|Grilled fish (hamour)|g|180|200|38|fish;beefkabab|Beef kabab (grilled)|g|150|330|30|beef;shawarma|Chicken shawarma plate (no bread)|g|200|340|44|chicken;fattoush|Fattoush salad|g|150|140|3|gluten;tabbouleh|Tabbouleh|g|150|130|3|gluten;mutabbal|Mutabbal (eggplant dip)|g|80|110|3|sesame;lentilsoup|Lentil soup (shorbat adas)|g|200|180|10|;salad|Vegetable salad (with green leaves)|g|150|60|2|;laban|Laban (buttermilk)|ml|250|50|3|dairy;dates|Dates|pc|4|110|1|st;banana|Banana|pc|1|105|1|st;fruit|Seasonal fruit|g|150|80|1|;dryfruit|Dried fruit (raisins, apricot)|g|40|110|1|;almonds|Almonds|g|25|145|5|nut;milk|Milk|ml|250|150|8|dairy;curd|Curd (plain yogurt)|g|150|90|5|dairy;chickenbreast|Chicken breast (grilled or boiled, low oil)|g|150|210|40|chicken,fix;eggwhite|Egg whites (boiled)|pc|6|100|22|egg,fix";
 var FDA=fdParse(FIAR),FDK=FD,MLK=ML;
 var MLA={B:['foul+khubz+boiledegg','omelette+khubz+labneh','hummus+khubz+boiledegg','labneh+khubz+dates','oats+milk+dates','foul+khubz+labneh','oats+milk+banana','foul+khubz+omelette','omelette+khubz+curd+salad'],
 S:['dates+milk','banana','labneh+fruit','almonds+dates','dryfruit+almonds','curd+fruit','boiledegg+fruit','fruit','milk+banana','dates+curd'],
@@ -173,21 +174,39 @@ $('abuild').onclick=function(){var m=$('abm'),v={};
  function he(x){return x.split('+').some(function(i){return FD[i].t.indexOf('egg')>=0})}
  var AL=P.L.filter(function(x){return prot(x).length}),AD=P.D.filter(function(x){return prot(x).length});if(AL.length)P.L=AL;if(AD.length)P.D=AD;
  var lk=0,hk=0;
- var out='Daily target: about '+tg+' kcal and '+pt+' g protein ('+pk+' g per kg), '+SN+' style\n',low=0;
- var names=['Breakfast','Mid-morning snack','Lunch','Evening snack','Dinner'];
- for(var d=0;d<7;d++){var ch=[P.B[d%P.B.length],P.S[d%P.S.length],P.L[d%P.L.length],P.S[(d+3)%P.S.length],P.D[(d+1)%P.D.length]];
-  for(var z=0;z<P.D.length&&prot(ch[2]).some(function(g){return prot(ch[4]).indexOf(g)>=0});z++)ch[4]=P.D[(d+1+z)%P.D.length];
-  if(ch[3]===ch[1])ch[3]=P.S[(d+4)%P.S.length];
-  for(var y=0;y<2;y++){if(ch.filter(he).length>2){var si=he(ch[1])?1:3;if(he(ch[si])){var alt=P.S.filter(function(x){return !he(x)&&x!==ch[1]&&x!==ch[3]})[0];if(alt)ch[si]=alt}}}
-  var ex=[],BO=['chickenbreast','eggwhite','soya','milk','curd'],SL={chickenbreast:3,eggwhite:1,soya:2,milk:0,curd:1};
+ var out='Daily target: about '+tg+' kcal and '+pt+' g protein ('+pk+' g per kg), '+SN+' style\nMeal times are a guide. Change them to suit the client.\n',low=0;
+ var NM=parseInt($('ameals').value)||5;
+ var TPS={3:[['B','Breakfast','8:00 am'],['L','Lunch','1:30 pm'],['D','Dinner','8:00 pm']],
+ 4:[['B','Breakfast','7:30 am'],['L','Lunch','1:00 pm'],['S','Evening snack','4:30 pm'],['D','Dinner','8:00 pm']],
+ 5:[['B','Breakfast','7:30 am'],['S','Mid-morning snack','10:30 am'],['L','Lunch','1:30 pm'],['S','Evening snack','4:30 pm'],['D','Dinner','7:30 pm']],
+ 6:[['B','Breakfast','7:30 am'],['S','Mid-morning snack','10:30 am'],['L','Lunch','1:30 pm'],['S','Evening snack','4:30 pm'],['D','Dinner','7:30 pm'],['S','Late snack','9:30 pm']],
+ 7:[['B','Breakfast','7:00 am'],['S','Mid-morning snack','9:30 am'],['L','Lunch','12:00 pm'],['S','Afternoon snack','3:00 pm'],['S','Evening snack','6:00 pm'],['D','Dinner','8:30 pm'],['S','Late snack','10:30 pm']]},TP=TPS[NM]||TPS[5];
+ var kinds=TP.map(function(t){return t[0]}),names=TP.map(function(t){return t[1]}),times=TP.map(function(t){return t[2]});
+ function tmin(q){var r=q.match(/(\d+):(\d+) (am|pm)/);return(+r[1]%12+(r[3]==='pm'?12:0))*60+ +r[2]}
+ var gaps=times.map(function(t,n){return n<times.length-1?(tmin(times[n+1])-tmin(t))/60:0});
+ var li=kinds.indexOf('L'),di=kinds.indexOf('D'),fs=kinds.indexOf('S'),ps=-1;kinds.forEach(function(k,n){if(k==='S'&&n<di)ps=n});
+ var SL={milk:0,eggwhite:fs>=0?fs:0,curd:fs>=0?fs:li,chickenbreast:ps>=0?ps:di,soya:li};
+ var CPL=[],STC=[],bg=NM>=6?[1.35,1.8,2.0]:NM==5?[1.5,2.4,2.4]:[1.5,3,3];kinds.forEach(function(k){if(k==='S'){CPL.push(1.5);STC.push(NM>=6?4:3)}else if(k==='B'){CPL.push(1.5);STC.push(bg[2])}else{CPL.push(bg[0]);STC.push(bg[1])}});
+ for(var d=0;d<7;d++){var ch=[],su=[];
+  kinds.forEach(function(k,n){if(k==='B')ch.push(P.B[d%P.B.length]);else if(k==='L')ch.push(P.L[d%P.L.length]);else if(k==='D')ch.push(P.D[(d+1)%P.D.length]);else{var j=su.length,c=P.S[(d+3*j)%P.S.length],t=0;while(su.indexOf(c)>=0&&t<P.S.length){t++;c=P.S[(d+3*j+t)%P.S.length]}su.push(c);ch.push(c)}});
+  for(var z=0;z<P.D.length&&prot(ch[li]).some(function(g){return prot(ch[di]).indexOf(g)>=0});z++)ch[di]=P.D[(d+1+z)%P.D.length];
+  function hm(x){return x.split('+').indexOf('milk')>=0}
+  var mc=0;ch.forEach(function(x,n){if(hm(x)){mc++;if(mc>1&&kinds[n]==='S'){var al=P.S.filter(function(q){return !hm(q)&&ch.indexOf(q)<0});if(!al.length)al=P.S.filter(function(q){return !hm(q)});if(al.length)ch[n]=al[d%al.length]}}});
+  for(var y=0;y<4;y++){if(ch.filter(he).length>2){var si=-1;kinds.forEach(function(k,n){if(k==='S'&&si<0&&he(ch[n]))si=n});if(si>=0){var alt=P.S.filter(function(q){return !he(q)&&ch.indexOf(q)<0&&(!hm(q)||!ch.some(hm))})[0];if(alt)ch[si]=alt}}}
+  var ex=[],BO=['chickenbreast','eggwhite','soya','milk','curd'];
   function isF(i){return FD[i].t.indexOf('egg')>=0||FD[i].t.indexOf('fix')>=0}
-  function ev(){var fk=0,sk=0,tk=0,tp=0,L=[];ch.forEach(function(x){x.split('+').forEach(function(i){if(isF(i))fk+=FD[i].k;else sk+=FD[i].k})});ex.forEach(function(i){fk+=FD[i].k});
-   var sc=Math.min(1.5,Math.max(0.6,(tg-fk)/Math.max(1,sk))),stK=0,sc2=sc;ch.forEach(function(x){x.split('+').forEach(function(i){if(!isF(i)&&FD[i].t.indexOf('st')>=0)stK+=FD[i].k})});var dfc=tg-fk-sk*sc;if(dfc>0&&stK>0)sc2=Math.min(2.4,sc+dfc/stK);
-   function fmt(i){var f=FD[i],q=isF(i)?f.q:f.q*(f.t.indexOf('st')>=0?sc2:sc);q=f.u==='pc'?Math.max(1,Math.round(q)):f.u==='ml'?Math.max(50,Math.round(q/50)*50):Math.max(10,Math.round(q/10)*10);tk+=f.k/f.q*q;tp+=f.p/f.q*q;return f.n+' '+q+(f.u==='pc'?' pc':' '+f.u)}
-   ch.forEach(function(x,n){var pa=x.split('+').map(fmt);ex.forEach(function(i){if(SL[i]===n)pa.push(fmt(i))});L.push(names[n]+': '+pa.join(', '))});
+  function ev(){var fk=0,tk=0,tp=0,L=[],its=[];
+   ch.forEach(function(x,n){x.split('+').forEach(function(i){its.push({i:i,n:n})})});ex.forEach(function(i){its.push({i:i,n:SL[i]})});
+   var sk=0;its.forEach(function(o){if(isF(o.i))fk+=FD[o.i].k;else sk+=FD[o.i].k});
+   var sc=Math.min(1.5,Math.max(0.6,(tg-fk)/Math.max(1,sk)));
+   function fa(o,x){if(isF(o.i))return 1;return FD[o.i].t.indexOf('st')>=0?Math.min(STC[o.n],sc+x):Math.min(CPL[o.n],sc)}
+   function tot(x){var t=0;its.forEach(function(o){t+=FD[o.i].k*fa(o,x)});return t}
+   var lo=0,hi=3,xs=0;if(tot(0)<tg){if(tot(hi)<=tg)xs=hi;else{for(var it=0;it<30;it++){var mid=(lo+hi)/2;if(tot(mid)<tg)lo=mid;else hi=mid}xs=hi}}
+   function fmt(o){var f=FD[o.i],q=f.q*fa(o,xs);q=f.u==='pc'?Math.max(1,Math.round(q)):f.u==='ml'?Math.max(50,Math.round(q/50)*50):Math.max(10,Math.round(q/10)*10);tk+=f.k/f.q*q;tp+=f.p/f.q*q;return f.n+' '+q+(f.u==='pc'?' pc':' '+f.u)}
+   ch.forEach(function(x,n){var pa=[];its.forEach(function(o){if(o.n===n)pa.push(fmt(o))});L.push(names[n]+' ('+times[n]+'): '+pa.join(', '));if(n<ch.length-1)L.push('(wait about '+gaps[n]+' hours)')});
    return{L:L,tk:tk,tp:tp}}
   var R=ev();
-  for(var bz=0;bz<3&&R.tp<pt*0.95;bz++){var bi=BO.filter(function(i){return FD[i]&&ok(i)&&ex.indexOf(i)<0&&ch[SL[i]].split('+').indexOf(i)<0})[0];if(!bi)break;ex.push(bi);R=ev()}
+  for(var bz=0;bz<3&&R.tp<pt*0.95;bz++){var bi=BO.filter(function(i){return FD[i]&&ok(i)&&ex.indexOf(i)<0&&ch[SL[i]].split('+').indexOf(i)<0&&!(i==='milk'&&ch.some(hm))})[0];if(!bi)break;ex.push(bi);R=ev()}
   out+='\nDay '+(d+1)+'\n'+R.L.join('\n')+'\n';var tp=R.tp,tk=R.tk;
   if(tp<pt*0.9)low++;if(tk<tg*0.93)lk++;if(tk>tg*1.07)hk++;out+='Total: about '+Math.round(tk/10)*10+' kcal, '+Math.round(tp)+' g protein\n'}
  out+='\nWater: about '+(Math.round(w*35/100)/10)+' litres a day.\nTip: Eat a protein meal within an hour after training.\n';
