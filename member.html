@@ -19,6 +19,7 @@ html[lang=ar] button{letter-spacing:0}
 .dd .wt{margin:10px 0;font-size:13px;color:var(--m);text-align:center}
 .dd .tt{margin:12px 0 0;padding-top:8px;border-top:1px dashed var(--dc);font-weight:700;font-size:14px}
 .dn{margin:4px 0 0;line-height:1.6;white-space:pre-wrap}
+.dd2{margin:0 0 12px;border:1px solid var(--dc);border-radius:12px;padding:0 12px 10px;background:var(--bg);direction:ltr;text-align:left;white-space:normal}.dd2>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--dc)}.dd2 .dd{--db:transparent}
 </style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RF FITNESS"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#140D0F"></head><body><div class="w">
 <div class="top"><img class="lg" src="logo.png" alt="Coach Ramees RF logo"><b>RF FITNESS</b><div class="lsw"><button class="s" data-l="en" type="button">EN</button><button class="s" data-l="ml" type="button">മലയാളം</button><button class="s" data-l="ar" type="button">عربي</button></div></div>
 <div id="login"><label data-t="ph"></label><input id="ph" type="tel" inputmode="tel"><label data-t="pin"></label><input id="pin" type="password" inputmode="numeric"><button id="go" data-t="login"></button><p id="e"></p><p><a href="index.html" data-t="back"></a></p></div>
@@ -32,9 +33,9 @@ html[lang=ar] button{letter-spacing:0}
 <script>
 firebase.initializeApp(FIREBASE_CONFIG);var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)};
 var M={
-en:{week:'Week',lg:'Progressive Overload',kg:'kg',rp:'reps',set:'Set',sv:'Save',svd:'Saved',lastw:'Last',nolg:'First time. Enter your weights.',hist:'Top weight per week',lerr:'Could not save. Check connection.',ph:'Phone number',pin:'PIN',login:'Login',back:'Back',bad:'Wrong phone number or PIN.',exp:'Your membership has expired. Please renew.',nodoc:'No plan found for this account. Please contact your trainer.',err:'Could not load your plan.',wp:'Workout plan',dp:'Diet plan',cp:'Copy diet',dl:'Download diet',cd:'Copied',lo:'Logout',ends:'Membership ends',left:function(n){return n+(n==1?' day left':' days left')}},
-ml:{week:'ആഴ്ച',lg:'പ്രോഗ്രസീവ് ഓവർലോഡ്',kg:'കിലോ',rp:'റെപ്സ്',set:'സെറ്റ്',sv:'സേവ്',svd:'സേവ് ചെയ്തു',lastw:'കഴിഞ്ഞ തവണ',nolg:'ആദ്യ തവണ. ഭാരം നൽകുക.',hist:'ആഴ്ച തിരിച്ചുള്ള ഏറ്റവും ഭാരം',lerr:'സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് നോക്കുക.',ph:'ഫോൺ നമ്പർ',pin:'പിൻ',login:'ലോഗിൻ',back:'തിരികെ',bad:'ഫോൺ നമ്പറോ പിന്നോ തെറ്റാണ്.',exp:'നിങ്ങളുടെ അംഗത്വം കഴിഞ്ഞു. ദയവായി പുതുക്കുക.',nodoc:'ഈ അക്കൗണ്ടിന് പ്ലാൻ കണ്ടെത്തിയില്ല. ട്രെയിനറെ ബന്ധപ്പെടുക.',err:'പ്ലാൻ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.',wp:'വർക്കൗട്ട് പ്ലാൻ',dp:'ഡയറ്റ് പ്ലാൻ',cp:'ഡയറ്റ് കോപ്പി ചെയ്യുക',dl:'ഡയറ്റ് ഡൗൺലോഡ്',cd:'കോപ്പി ചെയ്തു',lo:'ലോഗൗട്ട്',ends:'അംഗത്വം അവസാനിക്കുന്നത്',left:function(n){return n+' ദിവസം ബാക്കി'}},
-ar:{week:'الأسبوع',lg:'التحميل التدريجي',kg:'كجم',rp:'تكرارات',set:'مجموعة',sv:'حفظ',svd:'تم الحفظ',lastw:'آخر مرة',nolg:'أول مرة. أدخل أوزانك.',hist:'أعلى وزن كل أسبوع',lerr:'تعذر الحفظ. تحقق من الاتصال.',ph:'رقم الهاتف',pin:'الرمز السري',login:'تسجيل الدخول',back:'رجوع',bad:'رقم الهاتف أو الرمز السري غير صحيح.',exp:'انتهت عضويتك. يرجى التجديد.',nodoc:'لم يتم العثور على خطة لهذا الحساب. يرجى التواصل مع المدرب.',err:'تعذر تحميل خطتك.',wp:'خطة التمرين',dp:'الخطة الغذائية',cp:'نسخ الخطة الغذائية',dl:'تحميل الخطة الغذائية',cd:'تم النسخ',lo:'تسجيل الخروج',ends:'تنتهي العضوية في',left:function(n){return 'متبقي '+n+' يوم'}}};
+en:{week:'Week',lg:'Progressive Overload',kg:'kg',rp:'reps',set:'Set',sv:'Save',svd:'Saved',lastw:'Last',nolg:'First time. Enter your weights.',hist:'Top weight per week',lerr:'Could not save. Check connection.',ph:'Phone number',pin:'PIN',login:'Login',back:'Back',bad:'Wrong phone number or PIN.',exp:'Your membership has expired. Please renew.',nodoc:'No plan found for this account. Please contact your trainer.',err:'Could not load your plan.',wp:'Workout plan',dp:'Diet plan',dd:'Diet',cp:'Copy diet',dl:'Download diet',cd:'Copied',lo:'Logout',ends:'Membership ends',left:function(n){return n+(n==1?' day left':' days left')}},
+ml:{week:'ആഴ്ച',lg:'പ്രോഗ്രസീവ് ഓവർലോഡ്',kg:'കിലോ',rp:'റെപ്സ്',set:'സെറ്റ്',sv:'സേവ്',svd:'സേവ് ചെയ്തു',lastw:'കഴിഞ്ഞ തവണ',nolg:'ആദ്യ തവണ. ഭാരം നൽകുക.',hist:'ആഴ്ച തിരിച്ചുള്ള ഏറ്റവും ഭാരം',lerr:'സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് നോക്കുക.',ph:'ഫോൺ നമ്പർ',pin:'പിൻ',login:'ലോഗിൻ',back:'തിരികെ',bad:'ഫോൺ നമ്പറോ പിന്നോ തെറ്റാണ്.',exp:'നിങ്ങളുടെ അംഗത്വം കഴിഞ്ഞു. ദയവായി പുതുക്കുക.',nodoc:'ഈ അക്കൗണ്ടിന് പ്ലാൻ കണ്ടെത്തിയില്ല. ട്രെയിനറെ ബന്ധപ്പെടുക.',err:'പ്ലാൻ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.',wp:'വർക്കൗട്ട് പ്ലാൻ',dp:'ഡയറ്റ് പ്ലാൻ',dd:'ഡയറ്റ്',cp:'ഡയറ്റ് കോപ്പി ചെയ്യുക',dl:'ഡയറ്റ് ഡൗൺലോഡ്',cd:'കോപ്പി ചെയ്തു',lo:'ലോഗൗട്ട്',ends:'അംഗത്വം അവസാനിക്കുന്നത്',left:function(n){return n+' ദിവസം ബാക്കി'}},
+ar:{week:'الأسبوع',lg:'التحميل التدريجي',kg:'كجم',rp:'تكرارات',set:'مجموعة',sv:'حفظ',svd:'تم الحفظ',lastw:'آخر مرة',nolg:'أول مرة. أدخل أوزانك.',hist:'أعلى وزن كل أسبوع',lerr:'تعذر الحفظ. تحقق من الاتصال.',ph:'رقم الهاتف',pin:'الرمز السري',login:'تسجيل الدخول',back:'رجوع',bad:'رقم الهاتف أو الرمز السري غير صحيح.',exp:'انتهت عضويتك. يرجى التجديد.',nodoc:'لم يتم العثور على خطة لهذا الحساب. يرجى التواصل مع المدرب.',err:'تعذر تحميل خطتك.',wp:'خطة التمرين',dp:'الخطة الغذائية',dd:'النظام الغذائي',cp:'نسخ الخطة الغذائية',dl:'تحميل الخطة الغذائية',cd:'تم النسخ',lo:'تسجيل الخروج',ends:'تنتهي العضوية في',left:function(n){return 'متبقي '+n+' يوم'}}};
 var lang='';try{lang=localStorage.getItem('rflang')||''}catch(x){}
 if(!M[lang]){var nl=(navigator.language||'').slice(0,2);lang=M[nl]?nl:'en'}
 var cur=null,errK='',errMsg='';
@@ -59,26 +60,35 @@ function buildLog(el,open,msg){var k=el.dataset.key;
       batch.set(db.collection('members').doc(UID).collection('logs').doc(id),doc);upd[id]={week:w,key:k,nm:doc.nm,sets:sets};any=true}
     if(!any)return;
     batch.commit().then(function(){for(var id in upd)LOGS[id]=upd[id];buildLog(el,true,' \u2713 '+T('svd'))}).catch(function(){el.querySelector('.ms').textContent=' '+T('lerr')})}}
-function renderDiet(t){var box=$('dt');box.textContent='';t=String(t||'');
-  var parts=t.split(/\r?\n(?=Day \d+[ \t]*\r?\n)/),pre='',days=[];
-  parts.forEach(function(p,i){if(/^\s*Day \d+[ \t]*(\r?\n|$)/.test(p))days.push(p);else if(i==0)pre=p});
-  if(!days.length){box.textContent=t;box.style.whiteSpace='pre-wrap';return}
+function dAdd(par,tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;par.appendChild(e);return e}
+function dSplit(t){t=String(t||'');var parts=t.split(/\r?\n(?=Day \d+[ \t]*\r?\n)/),pre='',days=[];
+  parts.forEach(function(p,i){if(/^\s*Day \d+[ \t]*(\r?\n|$)/.test(p))days.push(p);else if(i==0)pre=p});return{pre:pre,days:days}}
+function dCard(p,withHead){var ls=p.replace(/^\s+/,'').split(/\r?\n/),n=parseInt(ls[0].replace(/\D/g,''),10)||1,c=DCOL[(n-1)%DCOL.length];
+  var d=document.createElement('div');d.className='dd';d.style.setProperty('--dc',c);d.style.setProperty('--db',c+'1A');
+  if(withHead)dAdd(d,'div','dh',ls[0].trim());var after=[],seenT=false;
+  for(var i=1;i<ls.length;i++){var L=ls[i],tl=L.trim();
+    if(seenT){after.push(L);continue}
+    if(!tl)continue;
+    if(/^Total:/i.test(tl)){dAdd(d,'div','tt',tl);seenT=true;continue}
+    if(/^\(wait[^)]*\)$/i.test(tl)){dAdd(d,'div','wt','\u23F1 '+tl.slice(1,-1));continue}
+    var m=tl.match(/^(.+?)\s*\(([^)]*)\):\s*(.*)$/);
+    if(m){var w=dAdd(d,'div','ml','');var b=dAdd(w,'div','mt',m[1]);dAdd(b,'i','',m[2]);dAdd(w,'div','mi',m[3])}
+    else dAdd(d,'div','mi',tl)}
+  return{n:n,el:d,rest:after.join('\n').trim()}}
+function renderDiet(t){var box=$('dt');box.textContent='';t=String(t||'');var sp=dSplit(t);
+  if(!sp.days.length){box.textContent=t;box.style.whiteSpace='pre-wrap';return}
   box.style.whiteSpace='';
-  function add(par,tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;par.appendChild(e);return e}
-  if(pre.trim())add(box,'p','dn',pre.trim());
-  days.forEach(function(p){var ls=p.replace(/^\s+/,'').split(/\r?\n/),n=parseInt(ls[0].replace(/\D/g,''),10)||1,c=DCOL[(n-1)%DCOL.length];
-    var d=document.createElement('div');d.className='dd';d.style.setProperty('--dc',c);d.style.setProperty('--db',c+'1A');
-    add(d,'div','dh',ls[0].trim());var after=[],seenT=false;
-    for(var i=1;i<ls.length;i++){var L=ls[i],tl=L.trim();
-      if(seenT){after.push(L);continue}
-      if(!tl)continue;
-      if(/^Total:/i.test(tl)){add(d,'div','tt',tl);seenT=true;continue}
-      if(/^\(wait[^)]*\)$/i.test(tl)){add(d,'div','wt','\u23F1 '+tl.slice(1,-1));continue}
-      var m=tl.match(/^(.+?)\s*\(([^)]*)\):\s*(.*)$/);
-      if(m){var w=add(d,'div','ml','');var b=add(w,'div','mt',m[1]);add(b,'i','',m[2]);add(w,'div','mi',m[3])}
-      else add(d,'div','mi',tl)}
-    box.appendChild(d);
-    var rest=after.join('\n').trim();if(rest)add(box,'p','dn',rest)})}
+  if(sp.pre.trim())dAdd(box,'p','dn',sp.pre.trim());
+  sp.days.forEach(function(p){var c=dCard(p,true);box.appendChild(c.el);if(c.rest)dAdd(box,'p','dn',c.rest)})}
+function dietInDays(t){var sp=dSplit(t);if(!sp.days.length)return;var map={};
+  sp.days.forEach(function(p){var n=parseInt(p.replace(/^\s+/,'').split(/\r?\n/)[0].replace(/\D/g,''),10);if(n)map[n]=p});
+  document.querySelectorAll('#wk details.dy').forEach(function(dy,i){var p=map[i+1];if(!p)return;var body=dy.querySelector('.dyb');if(!body)return;
+    var c=dCard(p,false),col=DCOL[i%DCOL.length];
+    var dt=document.createElement('details');dt.className='dd2';dt.style.setProperty('--dc',col);
+    var sm=document.createElement('summary');sm.textContent=T('dd')+' \u2013 Day '+(i+1);dt.appendChild(sm);
+    c.el.style.border='0';c.el.style.borderRadius='0';c.el.style.margin='0';c.el.style.background='transparent';c.el.style.padding='6px 0 0';
+    dt.appendChild(c.el);if(dy.open)dt.open=true;
+    body.insertBefore(dt,body.firstChild)})}
 function T(k){return M[lang][k]}
 function mail(p){return p.replace(/\D/g,'')+"@rf.fit"}
 function paint(){var h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rtl':'ltr';setLang(lang);
@@ -87,7 +97,7 @@ function paint(){var h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rt
   $('e').textContent=errK?T(errK)+(errMsg?' ['+errMsg+']':''):'';
   if(cur){var loc={en:'en-GB',ml:'ml-IN',ar:'ar'}[lang];
     $('who').innerHTML='<b style="font-size:20px">'+cur.name+'</b><br>'+T('ends')+': <b>'+cur.ed.toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'})+'</b> ('+T('left')(cur.left)+')';
-    renderPlan('wk',cur.plan);wireLogs();renderDiet(cur.diet)}}
+    renderPlan('wk',cur.plan);dietInDays(cur.diet);wireLogs();renderDiet(cur.diet)}}
 document.querySelectorAll('.lsw button').forEach(function(b){b.onclick=function(){lang=b.dataset.l;try{localStorage.setItem('rflang',lang)}catch(x){}paint()}});
 $('go').onclick=function(){errK='';paint();auth.signInWithEmailAndPassword(mail($('ph').value),$('pin').value).catch(function(){errK='bad';paint()})};
 $('out').onclick=function(){cur=null;auth.signOut()};
