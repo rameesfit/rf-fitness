@@ -11,6 +11,14 @@ html[lang=ar] button{letter-spacing:0}
 .wl .ph0{font-size:12px;color:var(--m);text-align:center}.wl .wk0{font-weight:700;font-size:13px;color:var(--a)}
 .wl .cl{display:flex;flex-direction:column;gap:3px}.wl .cl input{width:100%;min-width:0;margin:0;padding:6px 0;text-align:center;font-size:16px;border-radius:8px}.wl .cl input::placeholder{font-size:12px}.wl .wk0{font-size:12px}
 .wl .sv{margin-top:12px}
+.dd{border-radius:14px;margin:0 0 14px;padding:12px 12px 10px;border:1px solid var(--l);border-inline-start:6px solid var(--dc);background:var(--db)}
+#dt{direction:ltr;text-align:left;white-space:normal}
+.dd .dh{font-weight:700;font-size:18px;color:var(--dc);margin:0 0 8px}
+.dd .ml{margin:0}.dd .mt{font-weight:700}.dd .mt i{font-style:normal;font-weight:400;color:var(--m);margin-inline-start:6px;font-size:14px}
+.dd .mi{margin:2px 0 0;line-height:1.5}
+.dd .wt{margin:10px 0;font-size:13px;color:var(--m);text-align:center}
+.dd .tt{margin:12px 0 0;padding-top:8px;border-top:1px dashed var(--dc);font-weight:700;font-size:14px}
+.dn{margin:4px 0 0;line-height:1.6;white-space:pre-wrap}
 </style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RF FITNESS"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#140D0F"></head><body><div class="w">
 <div class="top"><img class="lg" src="logo.png" alt="Coach Ramees RF logo"><b>RF FITNESS</b><div class="lsw"><button class="s" data-l="en" type="button">EN</button><button class="s" data-l="ml" type="button">മലയാളം</button><button class="s" data-l="ar" type="button">عربي</button></div></div>
 <div id="login"><label data-t="ph"></label><input id="ph" type="tel" inputmode="tel"><label data-t="pin"></label><input id="pin" type="password" inputmode="numeric"><button id="go" data-t="login"></button><p id="e"></p><p><a href="index.html" data-t="back"></a></p></div>
@@ -20,7 +28,7 @@ html[lang=ar] button{letter-spacing:0}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="guide.js?v=17"></script>
+<script src="guide.js?v=18"></script>
 <script>
 firebase.initializeApp(FIREBASE_CONFIG);var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)};
 var M={
@@ -51,6 +59,26 @@ function buildLog(el,open,msg){var k=el.dataset.key;
       batch.set(db.collection('members').doc(UID).collection('logs').doc(id),doc);upd[id]={week:w,key:k,nm:doc.nm,sets:sets};any=true}
     if(!any)return;
     batch.commit().then(function(){for(var id in upd)LOGS[id]=upd[id];buildLog(el,true,' \u2713 '+T('svd'))}).catch(function(){el.querySelector('.ms').textContent=' '+T('lerr')})}}
+function renderDiet(t){var box=$('dt');box.textContent='';t=String(t||'');
+  var parts=t.split(/\r?\n(?=Day \d+[ \t]*\r?\n)/),pre='',days=[];
+  parts.forEach(function(p,i){if(/^\s*Day \d+[ \t]*(\r?\n|$)/.test(p))days.push(p);else if(i==0)pre=p});
+  if(!days.length){box.textContent=t;box.style.whiteSpace='pre-wrap';return}
+  box.style.whiteSpace='';
+  function add(par,tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;par.appendChild(e);return e}
+  if(pre.trim())add(box,'p','dn',pre.trim());
+  days.forEach(function(p){var ls=p.replace(/^\s+/,'').split(/\r?\n/),n=parseInt(ls[0].replace(/\D/g,''),10)||1,c=DCOL[(n-1)%DCOL.length];
+    var d=document.createElement('div');d.className='dd';d.style.setProperty('--dc',c);d.style.setProperty('--db',c+'1A');
+    add(d,'div','dh',ls[0].trim());var after=[],seenT=false;
+    for(var i=1;i<ls.length;i++){var L=ls[i],tl=L.trim();
+      if(seenT){after.push(L);continue}
+      if(!tl)continue;
+      if(/^Total:/i.test(tl)){add(d,'div','tt',tl);seenT=true;continue}
+      if(/^\(wait[^)]*\)$/i.test(tl)){add(d,'div','wt','\u23F1 '+tl.slice(1,-1));continue}
+      var m=tl.match(/^(.+?)\s*\(([^)]*)\):\s*(.*)$/);
+      if(m){var w=add(d,'div','ml','');var b=add(w,'div','mt',m[1]);add(b,'i','',m[2]);add(w,'div','mi',m[3])}
+      else add(d,'div','mi',tl)}
+    box.appendChild(d);
+    var rest=after.join('\n').trim();if(rest)add(box,'p','dn',rest)})}
 function T(k){return M[lang][k]}
 function mail(p){return p.replace(/\D/g,'')+"@rf.fit"}
 function paint(){var h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rtl':'ltr';setLang(lang);
@@ -59,7 +87,7 @@ function paint(){var h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rt
   $('e').textContent=errK?T(errK)+(errMsg?' ['+errMsg+']':''):'';
   if(cur){var loc={en:'en-GB',ml:'ml-IN',ar:'ar'}[lang];
     $('who').innerHTML='<b style="font-size:20px">'+cur.name+'</b><br>'+T('ends')+': <b>'+cur.ed.toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'})+'</b> ('+T('left')(cur.left)+')';
-    renderPlan('wk',cur.plan);wireLogs();$('dt').textContent=cur.diet}}
+    renderPlan('wk',cur.plan);wireLogs();renderDiet(cur.diet)}}
 document.querySelectorAll('.lsw button').forEach(function(b){b.onclick=function(){lang=b.dataset.l;try{localStorage.setItem('rflang',lang)}catch(x){}paint()}});
 $('go').onclick=function(){errK='';paint();auth.signInWithEmailAndPassword(mail($('ph').value),$('pin').value).catch(function(){errK='bad';paint()})};
 $('out').onclick=function(){cur=null;auth.signOut()};
@@ -75,6 +103,6 @@ auth.onAuthStateChanged(function(u){
 paint();
 ['copy','cut','contextmenu','dragstart'].forEach(function(t){document.addEventListener(t,function(e){if(e.target.closest&&e.target.closest('.nocopy'))e.preventDefault()})});
 document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.key=='p'||e.key=='s'))e.preventDefault()});
-$('cp').onclick=function(){navigator.clipboard.writeText($('dt').textContent).then(function(){$('cp').textContent=T('cd')})};
-$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('dt').textContent],{type:'text/plain'}));a.download='diet-plan.txt';a.click()};
+$('cp').onclick=function(){navigator.clipboard.writeText(cur.diet).then(function(){$('cp').textContent=T('cd')})};
+$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cur.diet],{type:'text/plain'}));a.download='diet-plan.txt';a.click()};
 </script><script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script></body></html>
