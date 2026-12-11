@@ -19,12 +19,12 @@ html[lang=ar] button{letter-spacing:0}
 .dd .wt{margin:10px 0;font-size:13px;color:var(--m);text-align:center}
 .dd .tt{margin:12px 0 0;padding-top:8px;border-top:1px dashed var(--dc);font-weight:700;font-size:14px}
 .dn{margin:4px 0 0;line-height:1.6;white-space:pre-wrap}
-#prog{direction:ltr;text-align:left}#prog .pc{margin:10px 0}#prog .pn{font-weight:700;margin:0}#prog .ps{color:var(--m);font-size:14px;margin:2px 0 6px}#prog svg{width:100%;height:auto;display:block}#prog .ax{stroke:var(--l);stroke-width:1}#prog .ln{fill:none;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}#prog .dt{fill:var(--a)}#prog text{fill:var(--m);font-size:10px;font-family:inherit}#prog text.vl{fill:var(--ink);font-weight:700}
+.wl .pr{margin-top:12px}.wl .pc{direction:ltr;text-align:left;padding:0 4px 6px}.wl .ps{color:var(--m);font-size:14px;margin:2px 0 6px}.wl .pc svg{width:100%;height:auto;display:block}.wl .ax{stroke:var(--l);stroke-width:1}.wl .ln{fill:none;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.wl .dt{fill:var(--a)}.wl .pc text{fill:var(--m);font-size:10px;font-family:inherit}.wl .pc text.vl{fill:var(--ink);font-weight:700}
 .dd2{margin:0 0 12px;border:1px solid var(--dc);border-radius:12px;padding:0 12px 10px;background:var(--bg);direction:ltr;text-align:left;white-space:normal}.dd2>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--dc)}.dd2 .dd{--db:transparent}
 </style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RF FITNESS"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#140D0F"></head><body><div class="w">
 <div class="top"><img class="lg" src="logo.png" alt="Coach Ramees RF logo"><b>RF FITNESS</b><div class="lsw"><button class="s" data-l="en" type="button">EN</button><button class="s" data-l="ml" type="button">മലയാളം</button><button class="s" data-l="ar" type="button">عربي</button></div></div>
 <div id="login"><label data-t="ph"></label><input id="ph" type="tel" inputmode="tel"><label data-t="pin"></label><input id="pin" type="password" inputmode="numeric"><button id="go" data-t="login"></button><p id="e"></p><p><a href="index.html" data-t="back"></a></p></div>
-<div id="plan" hidden><p class="m" id="who"></p><p class="c" id="exp" hidden data-t="expm"></p><div id="pbody"><h2 data-t="wp"></h2><div id="wk" class="nocopy"></div><h2 data-t="dp"></h2><div class="c" id="dt"></div><p><button id="cp" data-t="cp"></button></p><h2 data-t="prg"></h2><div id="prog"></div></div><button id="out" data-t="lo"></button></div>
+<div id="plan" hidden><p class="m" id="who"></p><p class="c" id="exp" hidden data-t="expm"></p><div id="pbody"><h2 data-t="wp"></h2><div id="wk" class="nocopy"></div><h2 data-t="dp"></h2><div class="c" id="dt"></div><p><button id="cp" data-t="cp"></button></p></div><button id="out" data-t="lo"></button></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -43,33 +43,29 @@ var cur=null,errK='',errMsg='';
 window.WLOG=1;var LOGS={},UID=null,NS=5;
 function lgId(w,k){return 'w'+w+'_'+k}
 function loadLogs(u){UID=u;return db.collection('members').doc(u).collection('logs').get().then(function(q){LOGS={};q.forEach(function(d){LOGS[d.id]=d.data()})}).catch(function(){LOGS={}})}
-function drawProg(){var box=$('prog');if(!box)return;box.textContent='';var by={};
-  for(var id in LOGS){var c=LOGS[id];if(!c||!c.key||!c.sets||!c.sets.length)continue;var top=0,rp=0;c.sets.forEach(function(x){if(x.w>top)top=x.w;if(x.r>rp)rp=x.r});
-    var b=by[c.key]=by[c.key]||{nm:c.nm||c.key,w:{},r:{}};if(c.nm)b.nm=c.nm;if(top>0)b.w[c.week]=top;if(rp>0)b.r[c.week]=rp}
-  var keys=Object.keys(by).filter(function(k){var b=by[k];return Object.keys(b.w).length||Object.keys(b.r).length}).sort(function(a,b){return String(by[a].nm).localeCompare(String(by[b].nm))});
-  if(!keys.length){dAdd(box,'p','m',T('noprog'));return}
-  keys.forEach(function(k){var b=by[k],useW=Object.keys(b.w).length>0,D=useW?b.w:b.r,unit=useW?T('kg'):T('rp'),wks=Object.keys(D).map(Number).sort(function(x,y){return x-y});
-    var vals=wks.map(function(w){return D[w]}),mn=Math.min.apply(0,vals),mx=Math.max.apply(0,vals),lo=mn,hi=mx;if(hi===lo){hi=lo+1;lo=Math.max(0,lo-1)}var pad=(hi-lo)*0.15;lo=Math.max(0,lo-pad);hi=hi+pad;
-    var W=300,H=120,L=28,R=12,Tp=14,B=24,px=function(w){return L+(W-L-R)*(w-1)/11},py=function(v){return Tp+(H-Tp-B)*(1-(v-lo)/(hi-lo))};
-    var pts=wks.map(function(w){return px(w).toFixed(1)+','+py(D[w]).toFixed(1)}).join(' ');
-    var sv='<svg viewBox="0 0 '+W+' '+H+'" role="img"><line class="ax" x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'"/>';
-    [1,4,8,12].forEach(function(w){sv+='<text x="'+px(w).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">W'+w+'</text>'});
-    sv+='<polyline class="ln" points="'+pts+'"/>';
-    wks.forEach(function(w,i){var x=px(w).toFixed(1),y=py(D[w]).toFixed(1);sv+='<circle class="dt" cx="'+x+'" cy="'+y+'" r="3.5"/>';
-      if(i==0||i==wks.length-1||D[w]==mx)sv+='<text class="vl" x="'+x+'" y="'+(+y-8)+'" text-anchor="middle">'+D[w]+'</text>'});
-    sv+='</svg>';
-    var c=document.createElement('div');c.className='c pc';dAdd(c,'p','pn',b.nm);
-    var f=D[wks[0]],l=D[wks[wks.length-1]],d=Math.round((l-f)*10)/10;
-    dAdd(c,'p','ps','W'+wks[0]+' \u2192 W'+wks[wks.length-1]+': '+f+' \u2192 '+l+' '+unit+(wks.length>1?' ('+(d>0?'+':'')+d+')':''));
-    var w=document.createElement('div');w.innerHTML=sv;c.appendChild(w);box.appendChild(c)})}
+function fillProg(el,k){var box=el.querySelector('.pc');if(!box)return;box.textContent='';var D={},R={};
+  for(var id in LOGS){var c=LOGS[id];if(!c||c.key!==k||!c.sets||!c.sets.length)continue;var top=0,rp=0;c.sets.forEach(function(x){if(x.w>top)top=x.w;if(x.r>rp)rp=x.r});if(top>0)D[c.week]=top;if(rp>0)R[c.week]=rp}
+  var useW=Object.keys(D).length>0,V=useW?D:R,unit=useW?T('kg'):T('rp'),wks=Object.keys(V).map(Number).sort(function(x,y){return x-y});
+  if(!wks.length){dAdd(box,'p','m',T('noprog'));return}
+  var vals=wks.map(function(w){return V[w]}),mn=Math.min.apply(0,vals),mx=Math.max.apply(0,vals),lo=mn,hi=mx;if(hi===lo){hi=lo+1;lo=Math.max(0,lo-1)}var pad=(hi-lo)*0.15;lo=Math.max(0,lo-pad);hi=hi+pad;
+  var W=300,H=120,L=28,R2=12,Tp=14,B=24,px=function(w){return L+(W-L-R2)*(w-1)/11},py=function(v){return Tp+(H-Tp-B)*(1-(v-lo)/(hi-lo))};
+  var pts=wks.map(function(w){return px(w).toFixed(1)+','+py(V[w]).toFixed(1)}).join(' ');
+  var sv='<svg viewBox="0 0 '+W+' '+H+'" role="img"><line class="ax" x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R2)+'" y2="'+(H-B)+'"/>';
+  [1,4,8,12].forEach(function(w){sv+='<text x="'+px(w).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">W'+w+'</text>'});
+  sv+='<polyline class="ln" points="'+pts+'"/>';
+  wks.forEach(function(w,i){var x=px(w).toFixed(1),y=py(V[w]).toFixed(1);sv+='<circle class="dt" cx="'+x+'" cy="'+y+'" r="3.5"/>';if(i==0||i==wks.length-1||V[w]==mx)sv+='<text class="vl" x="'+x+'" y="'+(+y-8)+'" text-anchor="middle">'+V[w]+'</text>'});
+  sv+='</svg>';
+  var f=V[wks[0]],l=V[wks[wks.length-1]],d=Math.round((l-f)*10)/10;
+  dAdd(box,'p','ps','W'+wks[0]+' \u2192 W'+wks[wks.length-1]+': '+f+' \u2192 '+l+' '+unit+(wks.length>1?' ('+(d>0?'+':'')+d+')':''));
+  var w2=document.createElement('div');w2.innerHTML=sv;box.appendChild(w2)}
 function wireLogs(){document.querySelectorAll('#wk .wl').forEach(function(el){buildLog(el,false,'')})}
 function buildLog(el,open,msg){var k=el.dataset.key;
   var h='<details class="po"'+(open?' open':'')+'><summary>'+T('lg')+'<span class="ms">'+msg+'</span></summary><div class="pw"><div class="pg">';
   h+='<div class="ph0"></div>';for(var i=1;i<=NS;i++)h+='<div class="ph0">'+T('set')+' '+i+'</div>';
   for(var w=1;w<=12;w++){var c=LOGS[lgId(w,k)],ss=(c&&c.sets)||[];h+='<div class="wk0">W'+w+'</div>';
     for(var j=0;j<NS;j++){var s=ss[j]||{};h+='<div class="cl"><input type="number" inputmode="decimal" step="any" min="0" max="1000" placeholder="'+T('kg')+'" value="'+(s.w?s.w:'')+'"><input type="number" inputmode="numeric" min="0" max="100" placeholder="'+T('rp')+'" value="'+(s.r?s.r:'')+'"></div>'}}
-  h+='</div></div><button class="s sv" type="button">'+T('sv')+'</button></details>';
-  el.innerHTML=h;
+  h+='</div></div><button class="s sv" type="button">'+T('sv')+'</button><details class="pr"><summary>'+T('prg')+'</summary><div class="pc"></div></details></details>';
+  el.innerHTML=h;fillProg(el,k);
   el.querySelector('.sv').onclick=function(){var cells=el.querySelectorAll('.cl'),batch=db.batch(),any=false,upd={};
     for(var w=1;w<=12;w++){var sets=[],has=false;
       for(var j=0;j<NS;j++){var c=cells[(w-1)*NS+j].querySelectorAll('input'),x=parseFloat(c[0].value),r=parseInt(c[1].value,10);
@@ -79,7 +75,7 @@ function buildLog(el,open,msg){var k=el.dataset.key;
       var doc={week:w,key:k,nm:String(el.dataset.nm||'').slice(0,80),sets:sets,ts:firebase.firestore.FieldValue.serverTimestamp()};
       batch.set(db.collection('members').doc(UID).collection('logs').doc(id),doc);upd[id]={week:w,key:k,nm:doc.nm,sets:sets};any=true}
     if(!any)return;
-    batch.commit().then(function(){for(var id in upd)LOGS[id]=upd[id];buildLog(el,true,' \u2713 '+T('svd'));drawProg()}).catch(function(){el.querySelector('.ms').textContent=' '+T('lerr')})}}
+    batch.commit().then(function(){for(var id in upd)LOGS[id]=upd[id];buildLog(el,true,' \u2713 '+T('svd'))}).catch(function(){el.querySelector('.ms').textContent=' '+T('lerr')})}}
 function dAdd(par,tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;par.appendChild(e);return e}
 function dSplit(t){t=String(t||'');var parts=t.split(/\r?\n(?=Day \d+[ \t]*\r?\n)/),pre='',days=[];
   parts.forEach(function(p,i){if(/^\s*Day \d+[ \t]*(\r?\n|$)/.test(p))days.push(p);else if(i==0)pre=p});return{pre:pre,days:days}}
@@ -119,7 +115,7 @@ function paint(){var h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rt
     var dt=cur.ed.toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'});
     $('who').innerHTML='<b style="font-size:20px">'+cur.name+'</b><br>'+(cur.expired?T('endd')+': <b>'+dt+'</b>':T('ends')+': <b>'+dt+'</b> ('+T('left')(cur.left)+')');
     $('exp').hidden=!cur.expired;$('pbody').hidden=!!cur.expired;
-    if(!cur.expired){renderPlan('wk',cur.plan);dietInDays(cur.diet);wireLogs();renderDiet(cur.diet);drawProg()}}}
+    if(!cur.expired){renderPlan('wk',cur.plan);dietInDays(cur.diet);wireLogs();renderDiet(cur.diet)}}}
 document.querySelectorAll('.lsw button').forEach(function(b){b.onclick=function(){lang=b.dataset.l;try{localStorage.setItem('rflang',lang)}catch(x){}paint()}});
 $('go').onclick=function(){errK='';paint();auth.signInWithEmailAndPassword(mail($('ph').value),$('pin').value).catch(function(){errK='bad';paint()})};
 $('out').onclick=function(){cur=null;auth.signOut()};
