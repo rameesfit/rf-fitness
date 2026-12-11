@@ -13,6 +13,7 @@ details.day>summary{list-style:none;cursor:pointer;padding:14px 16px;display:fle
 <div id="login"><input id="em" type="email" placeholder="Trainer email"><input id="pw" type="password" placeholder="Password"><button id="go">Login</button><p id="e"></p><p><a href="#" id="fp">Forgot password?</a> <span id="fpm"></span></p></div>
 <div id="app" hidden><p id="who2" style="color:var(--m);font-size:14px"></p>
 <div class="c"><h2>New client</h2><input id="nn" placeholder="Name"><input id="np" type="tel" placeholder="Phone number"><input id="npin" inputmode="numeric" placeholder="6-digit PIN"><input id="nd" type="number" placeholder="Membership days (default 30)"><button id="add">Add client (after cash paid)</button><p id="m"></p></div>
+<div class="c"><h2>Membership ending</h2><select id="dsel"><option value="3">Ending within 3 days</option><option value="5" selected>Ending within 5 days</option><option value="7">Ending within 7 days</option><option value="14">Ending within 14 days</option></select><select id="dlang"><option value="en">Message in English</option><option value="ml">Message in Malayalam</option><option value="ar">Message in Arabic</option></select><div id="dlist"></div><p style="color:var(--m);font-size:13px">Also shows memberships that ended in the last 30 days. A 10 digit number gets 91 added for WhatsApp; for other countries save the number with its country code.</p></div>
 <div class="c"><h2>Client plan</h2><select id="sel"></select>
 <div id="ed" hidden><div class="r"><b>Body figure for this client</b><select id="gen"><option value="male">Male</option><option value="female">Female</option></select></div><div class="r"><b>Copy workout from another client</b><select id="cs"></select><button class="s" id="cc">Copy workout</button></div><div id="b"></div><datalist id="mus"><option value="Chest"><option value="Back"><option value="Shoulders"><option value="Front shoulder"><option value="Rear shoulder"><option value="Biceps"><option value="Triceps"><option value="Forearms"><option value="Legs"><option value="Quadriceps"><option value="Hamstrings"><option value="Glutes"><option value="Calves"><option value="Abs"><option value="Cardio"></datalist>
 <div class="r"><details id="aik"><summary><b>AI key settings</b></summary>
@@ -56,10 +57,30 @@ $('pwsave').onclick=function(){var m=$('pwm'),u=auth.currentUser,o=$('opw').valu
  .catch(function(e){var c=e&&e.code||'';m.textContent=/wrong-password|invalid-credential|invalid-login/.test(c)?'Current password is wrong.':'Could not change. Log out, log in again and try.'})
  .then(function(){$('pwsave').disabled=false})};
 auth.onAuthStateChanged(function(u){$('login').hidden=!!u;$('app').hidden=!u;if(u){$('who2').textContent='Logged in: '+u.email;load()}});
-function load(){db.collection('members').get().then(function(s){M={};var h='<option value="">Select client</option>';s.forEach(function(d){M[d.id]=d.data();h+='<option value="'+d.id+'">'+esc(d.data().name)+'</option>'});$('sel').innerHTML=h;$('cs').innerHTML=h.replace('Select client','Choose client to copy from');$('who2').textContent+=' | Clients found: '+s.size}).catch(function(e){$('who2').textContent+=' | ERROR: '+e.message+' (log out and log in with the trainer email)'})}
+var DMSG={en:{s:function(n,d,k){return 'Hi '+n+', your RF FITNESS membership ends on '+d+' ('+k+' day'+(k==1?'':'s')+' left). Please renew to continue your plan. - Coach Ramees'},e:function(n,d){return 'Hi '+n+', your RF FITNESS membership ended on '+d+'. Please renew to continue your plan. - Coach Ramees'}},
+ ml:{s:function(n,d,k){return 'ഹായ് '+n+', നിങ്ങളുടെ RF FITNESS അംഗത്വം '+d+'-ന് അവസാനിക്കും ('+k+' ദിവസം ബാക്കി). പ്ലാൻ തുടരാൻ ദയവായി പുതുക്കുക. - കോച്ച് റമീസ്'},e:function(n,d){return 'ഹായ് '+n+', നിങ്ങളുടെ RF FITNESS അംഗത്വം '+d+'-ന് അവസാനിച്ചു. പ്ലാൻ തുടരാൻ ദയവായി പുതുക്കുക. - കോച്ച് റമീസ്'}},
+ ar:{s:function(n,d,k){return 'مرحباً '+n+'، تنتهي عضويتك في RF FITNESS بتاريخ '+d+' (متبقي '+k+' يوم). يرجى التجديد لمتابعة خطتك. - المدرب رميس'},e:function(n,d){return 'مرحباً '+n+'، انتهت عضويتك في RF FITNESS بتاريخ '+d+'. يرجى التجديد لمتابعة خطتك. - المدرب رميس'}}};
+function waNum(p){var d=String(p||'').replace(/\D/g,'');return d.length==10?'91'+d:d}
+function renderDue(){var box=$('dlist');if(!box)return;box.textContent='';var lim=+$('dsel').value||5,lg=$('dlang').value,now=Date.now(),rows=[];
+ Object.keys(M).forEach(function(id){var m=M[id],ex=m.expiry&&m.expiry.toDate?m.expiry.toDate():null;if(!ex)return;var left=Math.ceil((ex-now)/864e5),ago=Math.floor((now-ex)/864e5);
+  if(left>0&&left<=lim)rows.push({id:id,m:m,ex:ex,left:left,exp:false});else if(left<=0&&ago<=30)rows.push({id:id,m:m,ex:ex,left:left,exp:true,ago:ago})});
+ rows.sort(function(a,b){return a.ex-b.ex});
+ if(!rows.length){var p=document.createElement('p');p.style.color='var(--m)';p.textContent='No memberships ending soon.';box.appendChild(p);return}
+ rows.forEach(function(r){var nm=esc(r.m.name),ds=r.ex.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),w=document.createElement('div');w.style.cssText='border-top:1px solid var(--l);padding:10px 0';
+  var t=document.createElement('div');t.style.fontWeight='700';t.textContent=nm;w.appendChild(t);
+  var st=document.createElement('div');st.style.cssText='font-size:14px;color:var(--m);margin:2px 0 8px';st.textContent=r.exp?('Ended '+ds+(r.ago<=0?' (today)':' ('+r.ago+' day'+(r.ago==1?'':'s')+' ago)')):('Ends '+ds+' ('+r.left+' day'+(r.left==1?'':'s')+' left)');w.appendChild(st);
+  var num=waNum(r.m.phone);
+  if(num){var a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='WhatsApp reminder';
+   a.href='https://wa.me/'+num+'?text='+encodeURIComponent(r.exp?DMSG[lg].e(nm,ds):DMSG[lg].s(nm,ds,r.left));w.appendChild(a)}
+  else{var i=document.createElement('input');i.type='tel';i.placeholder='Phone number (with country code if not India)';w.appendChild(i);
+   var b=document.createElement('button');b.textContent='Save number';b.onclick=function(){var d=i.value.replace(/\D/g,'');if(d.length<8){i.value='';i.placeholder='Type a valid phone number';return}
+    b.disabled=true;db.collection('members').doc(r.id).update({phone:d}).then(function(){M[r.id].phone=d;renderDue()}).catch(function(e){b.disabled=false;st.textContent='Could not save: '+e.message})};w.appendChild(b)}
+  box.appendChild(w)})}
+$('dsel').onchange=renderDue;$('dlang').onchange=renderDue;
+function load(){db.collection('members').get().then(function(s){M={};var h='<option value="">Select client</option>';s.forEach(function(d){M[d.id]=d.data();h+='<option value="'+d.id+'">'+esc(d.data().name)+'</option>'});$('sel').innerHTML=h;$('cs').innerHTML=h.replace('Select client','Choose client to copy from');$('who2').textContent+=' | Clients found: '+s.size;renderDue()}).catch(function(e){$('who2').textContent+=' | ERROR: '+e.message+' (log out and log in with the trainer email)'})}
 $('add').onclick=function(){var sec;try{sec=firebase.app('sec')}catch(e){sec=firebase.initializeApp(FIREBASE_CONFIG,'sec')}
  sec.auth().createUserWithEmailAndPassword(mail($('np').value),$('npin').value).then(function(c){var x=new Date();x.setDate(x.getDate()+(+$('nd').value||30));
-  return db.collection('members').doc(c.user.uid).set({name:$('nn').value,expiry:firebase.firestore.Timestamp.fromDate(x),plan:'[]',diet:''}).then(function(){return sec.auth().signOut()})})
+  return db.collection('members').doc(c.user.uid).set({name:$('nn').value,phone:$('np').value.replace(/\D/g,''),expiry:firebase.firestore.Timestamp.fromDate(x),plan:'[]',diet:''}).then(function(){return sec.auth().signOut()})})
  .then(function(){$('m').textContent="Client added.";load()}).catch(function(e){$('m').textContent=e.message})};
 $('sel').onchange=function(){cur=this.value;$('ed').hidden=!cur;if(!cur)return;P=normWeek(JSON.parse(M[cur].plan||'[]'));$('diet').value=M[cur].diet||'';$('gen').value=M[cur].gender||'male';draw()};
 var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
