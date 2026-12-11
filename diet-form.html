@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ഡയറ്റ്, വ്യായാമ പ്ലാൻ: വിവര ഫോം</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f7f2;--card:#fff;--tx:#17261c;--mut:#5d7164;--ac:#1f7a4d;--acx:#fff;--bd:#cfdccf;--sel:#dff1e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a14;--card:#18261d;--tx:#e8f2ea;--mut:#9db3a3;--ac:#4fc486;--acx:#08140d;--bd:#2d4535;--sel:#21402e}}
+:root[data-theme="dark"]{--bg:#101a14;--card:#18261d;--tx:#e8f2ea;--mut:#9db3a3;--ac:#4fc486;--acx:#08140d;--bd:#2d4535;--sel:#21402e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 "Noto Sans Malayalam",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.45rem;line-height:1.4;margin:8px 0 6px}
+h2{font-size:1.1rem;margin:28px 0 10px;color:var(--ac)}
+p.n{color:var(--mut);margin:0 0 16px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 0 12px}
+label.q,.q{display:block;font-weight:600;margin:0 0 8px;font-size:.97rem}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+textarea{min-height:72px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch label{position:relative}
+.ch input{position:absolute;opacity:0;inset:0}
+.ch span{display:block;padding:8px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--bg);font-size:.93rem}
+.ch input:checked+span{background:var(--sel);border-color:var(--ac);font-weight:600}
+.ch input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g button{font:inherit;font-weight:700;padding:16px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.g button.on{border-color:var(--ac);background:var(--sel)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:1.05rem;padding:15px;border:0;border-radius:14px;background:var(--ac);color:var(--acx);cursor:pointer;margin-top:16px}
+.btn.s{background:transparent;color:var(--ac);border:1px solid var(--ac);margin-top:10px}
+.cb{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:.93rem}
+.cb input{margin-top:6px;width:18px;height:18px;accent-color:var(--ac)}
+#err{color:#c0392b;font-weight:600;margin-top:10px}
+a.btn{text-decoration:none;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>ഡയറ്റ്, വ്യായാമ പ്ലാൻ: വിവര ഫോം</h1>
+<p class="n">ഉത്തരങ്ങൾ തൊട്ട് തിരഞ്ഞെടുക്കുക, വരികളിൽ ടൈപ്പ് ചെയ്യുക. അറിയാത്തവ ഏകദേശം എഴുതിയാൽ മതി. വിവരങ്ങൾ രഹസ്യമായി സൂക്ഷിക്കും.</p>
+<div class="q">നിങ്ങൾ?</div>
+<div class="g"><button type="button" data-g="m">പുരുഷൻ</button><button type="button" data-g="f">സ്ത്രീ</button></div>
+<div id="form" hidden>
+<div id="fields"></div>
+<h2>സമ്മതം</h2>
+<div class="card">
+<label class="cb"><input type="checkbox" id="c1"><span>ഈ വിവരങ്ങൾ എന്റെ പ്ലാൻ തയ്യാറാക്കാൻ ഉപയോഗിക്കുന്നതിൽ എനിക്ക് സമ്മതമാണ്.</span></label>
+<label class="cb"><input type="checkbox" id="c2"><span>ഈ പ്ലാൻ ഡോക്ടറുടെ ചികിത്സയ്ക്ക് പകരമല്ലെന്ന് ഞാൻ മനസ്സിലാക്കുന്നു.</span></label>
+</div>
+<div id="err" role="alert"></div>
+<button type="button" class="btn" id="send">WhatsApp-ൽ അയക്കുക</button>
+<a id="wa" class="btn s" hidden>വാട്സ്ആപ്പ് തുറന്നില്ലെങ്കിൽ ഇവിടെ തൊടുക</a>
+<button type="button" class="btn s" id="copy">ഉത്തരങ്ങൾ കോപ്പി ചെയ്യുക</button>
+</div>
+</main>
+<script>
+var NO='8921843552',gen='';
+var S=[
+['1. നിങ്ങളെക്കുറിച്ച്',[
+['പേര്','t'],['വയസ്സ്','n'],['ഉയരം (സെ.മീ)','n'],['ഇപ്പോഴത്തെ ഭാരം (കിലോ)','n'],['ലക്ഷ്യ ഭാരം (കിലോ)','n'],['അരവണ്ണം (സെ.മീ) - അറിയില്ലെങ്കിൽ വിടുക','n'],
+['നിങ്ങൾ ഇപ്പോൾ എവിടെയാണ്?','o',['നാട്ടിൽ','പ്രവാസി (വിദേശത്ത്)']]]],
+['2. ദിവസത്തെ ജീവിതം',[
+['ഉണരുന്ന സമയം','t'],['ഉറങ്ങുന്ന സമയം','t'],['ഉറക്കം (മണിക്കൂർ)','n'],
+['നിങ്ങളുടെ ജോലി എങ്ങനെയാണ്?','o',['ഇരുന്ന് ചെയ്യുന്നത് കൂടുതലും','നിന്ന് ചെയ്യുന്നത്','നടന്ന് ചെയ്യുന്നത്','ഭാരം എടുക്കുന്ന ജോലി','ജോലിയില്ല']],
+['ജോലി സമയം (ദിവസം എത്ര മണിക്കൂർ)','n'],['ഷിഫ്റ്റ് ജോലിയാണോ?','o',['അതെ','അല്ല']],
+['ദിവസം എത്ര നടക്കും? (മിനിറ്റ് / സ്റ്റെപ്പ്)','t'],
+['ഇപ്പോൾ വ്യായാമം ചെയ്യാറുണ്ടോ?','o',['ഇല്ല','ആഴ്ചയിൽ 1-2 ദിവസം','ആഴ്ചയിൽ 3-4 ദിവസം','ആഴ്ചയിൽ 5 ദിവസമോ കൂടുതലോ']],
+['ചെയ്യുന്നുണ്ടെങ്കിൽ എന്ത് വ്യായാമം, എത്ര മിനിറ്റ്?','t']]],
+['3. ഭക്ഷണം (അളവും എഴുതുക. ഉദാ: 2 ദോശ, 1 ഗ്ലാസ് ചായ)',[
+['രാവിലെ','a'],['ഉച്ചയ്ക്ക്','a'],['വൈകുന്നേരം','a'],['രാത്രി','a'],['ഇടയ്ക്ക് കഴിക്കുന്നത് (സ്നാക്ക്സ്, ബിസ്കറ്റ്)','a'],
+['ചായ/കാപ്പി ദിവസം എത്ര? പഞ്ചസാര ഇടുമോ?','t'],['ദിവസം എത്ര ലിറ്റർ വെള്ളം?','t'],
+['കൂൾഡ്രിങ്ക്, ജ്യൂസ്: ആഴ്ചയിൽ എത്ര തവണ?','t'],['പുറത്തുനിന്ന് ഭക്ഷണം: ആഴ്ചയിൽ എത്ര തവണ?','t'],
+['ഭക്ഷണ രീതി','o',['വെജ്','നോൺ-വെജ്','മുട്ട മാത്രം']],
+['ഭക്ഷണം ആരാണ് ഉണ്ടാക്കുന്നത്?','o',['ഞാൻ തന്നെ','വീട്ടുകാർ','കൂട്ടുകാർ','ഹോട്ടൽ / കടയിൽ നിന്ന്']],
+['ഇഷ്ടമില്ലാത്തതോ അലർജി ഉള്ളതോ ആയ ഭക്ഷണം','a']]],
+['4. ഭാരം കൂടിയത്',[
+['ഭാരം കൂടാൻ തുടങ്ങിയത് എപ്പോൾ മുതൽ?','o',['1 വർഷത്തിനുള്ളിൽ','1-3 വർഷം മുമ്പ്','3-5 വർഷം മുമ്പ്','5 വർഷത്തിൽ കൂടുതൽ','ചെറുപ്പം മുതൽ']],
+['ഭാരം കൂടിയത് എങ്ങനെ?','o',['പെട്ടെന്ന്','പതുക്കെ']],
+['കാരണം എന്ന് തോന്നുന്നത്','m',['ഭക്ഷണം','വ്യായാമമില്ലായ്മ','ജോലി','ടെൻഷൻ','ഉറക്കക്കുറവ്','മരുന്ന്','അസുഖം','അറിയില്ല']],
+['ടെൻഷൻ ഉള്ളപ്പോൾ കൂടുതൽ കഴിക്കാറുണ്ടോ?','o',['ഇല്ല','ചിലപ്പോൾ','മിക്കപ്പോഴും']],
+['മുമ്പ് ഭാരം കുറയ്ക്കാൻ ശ്രമിച്ചിട്ടുണ്ടോ? എന്ത് ചെയ്തു? എന്തുകൊണ്ട് നിർത്തി?','a']]],
+['5. ആരോഗ്യം',[
+['ഡോക്ടർ പറഞ്ഞിട്ടുള്ള അസുഖങ്ങൾ','m',['പ്രമേഹം','രക്തസമ്മർദ്ദം','കൊളസ്ട്രോൾ','തൈറോയിഡ്','ഹൃദ്രോഗം','കിഡ്നി രോഗം','ലിവർ രോഗം','ആസ്ത്മ','ഒന്നുമില്ല'],'m'],
+['ഡോക്ടർ പറഞ്ഞിട്ടുള്ള അസുഖങ്ങൾ','m',['പ്രമേഹം','രക്തസമ്മർദ്ദം','കൊളസ്ട്രോൾ','തൈറോയിഡ്','പിസിഒഎസ് (PCOS)','ഹൃദ്രോഗം','കിഡ്നി രോഗം','ലിവർ രോഗം','ആസ്ത്മ','ഒന്നുമില്ല'],'f'],
+['മറ്റ് അസുഖങ്ങൾ ഉണ്ടെങ്കിൽ എഴുതുക','a'],['സ്ഥിരമായി കഴിക്കുന്ന മരുന്നുകൾ','a'],
+['സന്ധി വേദന, നടുവേദന, പരിക്ക് ഉണ്ടെങ്കിൽ എവിടെ?','a'],
+['വ്യായാമം ചെയ്യുമ്പോൾ നെഞ്ചുവേദന, ശ്വാസംമുട്ടൽ, തലകറക്കം ഉണ്ടാകാറുണ്ടോ?','o',['ഇല്ല','ചിലപ്പോൾ','മിക്കപ്പോഴും']],
+['ഭക്ഷണം അമിതമായി ഒഴിവാക്കുക, അല്ലെങ്കിൽ കഴിച്ച ശേഷം ഛർദ്ദിക്കുക പോലുള്ള ശീലം ഉണ്ടോ?','o',['ഇല്ല','ഉണ്ട്']],
+['പുകവലി ഉണ്ടോ?','o',['ഇല്ല','ഉണ്ട്'],'m'],
+['ആർത്തവം ക്രമമാണോ?','o',['അതെ','അല്ല','ആർത്തവവിരാമം കഴിഞ്ഞു'],'f'],
+['ഇപ്പോൾ ഗർഭിണിയാണോ? മുലയൂട്ടുന്നുണ്ടോ?','o',['ഇല്ല','ഗർഭിണിയാണ്','മുലയൂട്ടുന്നു'],'f'],
+['പ്രസവത്തിന് ശേഷം ഭാരം കൂടിയോ?','o',['അതെ','അല്ല','ബാധകമല്ല'],'f'],
+['ഇപ്പോൾ കഴിക്കുന്ന സപ്ലിമെന്റുകൾ','a'],
+['ബ്ലഡ് ടെസ്റ്റ് റിസൾട്ട് (ഷുഗർ, കൊളസ്ട്രോൾ, തൈറോയിഡ്, വിറ്റാമിൻ D, B12, ലിവർ, കിഡ്നി)','a']]],
+['6. സൗകര്യം',[
+['വ്യായാമം ചെയ്യാൻ എവിടെയാണ് സൗകര്യം?','m',['വീട് / റൂം','ടെറസ് / പുറത്ത്','ജിം']],
+['ഉപകരണങ്ങൾ ഉണ്ടോ? (ഡംബൽ, റബ്ബർ ബാൻഡ്, യോഗ മാറ്റ്)','t'],['ദിവസം എത്ര മിനിറ്റ് ഉണ്ട്?','n'],
+['ഒരു മാസം കൊണ്ട് ആഗ്രഹിക്കുന്ന മാറ്റം','t'],
+['സൗകര്യമുള്ള സമയം','m',['രാവിലെ','ഉച്ചയ്ക്ക്','വൈകുന്നേരം','രാത്രി']]]]
+];
+var F=document.getElementById('fields'),h='',id=0;
+S.forEach(function(s){
+ h+='<h2>'+s[0]+'</h2>';
+ s[1].forEach(function(f){
+  var i=id++,g=f[3]||'',n='q'+i;
+  h+='<div class="card" data-i="'+i+'" data-g="'+g+'"'+(g?' hidden':'')+'>';
+  if(f[1]=='t')h+='<label class="q" for="'+n+'">'+f[0]+'</label><input type="text" id="'+n+'">';
+  else if(f[1]=='n')h+='<label class="q" for="'+n+'">'+f[0]+'</label><input type="number" inputmode="decimal" id="'+n+'">';
+  else if(f[1]=='a')h+='<label class="q" for="'+n+'">'+f[0]+'</label><textarea id="'+n+'"></textarea>';
+  else{
+   h+='<div class="q">'+f[0]+'</div><div class="ch">';
+   f[2].forEach(function(o){h+='<label><input type="'+(f[1]=='o'?'radio':'checkbox')+'" name="'+n+'" value="'+o+'"><span>'+o+'</span></label>'});
+   h+='</div>';
+  }
+  h+='</div>';
+ });
+});
+F.innerHTML=h;
+document.querySelectorAll('.g button').forEach(function(b){b.onclick=function(){
+ gen=b.dataset.g;
+ document.querySelectorAll('.g button').forEach(function(x){x.classList.toggle('on',x==b)});
+ document.getElementById('form').hidden=false;
+ document.querySelectorAll('.card[data-g]').forEach(function(c){if(c.dataset.g)c.hidden=c.dataset.g!=gen});
+ document.getElementById('form').scrollIntoView({behavior:'smooth'});
+}});
+function build(){
+ var out='*ഡയറ്റ്, വ്യായാമ പ്ലാൻ: വിവര ഫോം* ('+(gen=='m'?'പുരുഷൻ':'സ്ത്രീ')+')\n',idx=0;
+ S.forEach(function(s){
+  var lines=[];
+  s[1].forEach(function(f){
+   var c=F.querySelector('.card[data-i="'+(idx++)+'"]');
+   if(c.hidden)return;
+   var v='';
+   if(f[1]=='o'||f[1]=='m'){
+    v=[].map.call(c.querySelectorAll('input:checked'),function(x){return x.value}).join(', ');
+   }else v=c.querySelector('input,textarea').value.trim();
+   if(v)lines.push(f[0].split(' (')[0].split('?')[0]+': '+v);
+  });
+  if(lines.length)out+='\n*'+s[0].split(' (')[0]+'*\n'+lines.join('\n')+'\n';
+ });
+ return out;
+}
+function ok(){
+ var e=document.getElementById('err');
+ if(!gen){e.textContent='ആദ്യം പുരുഷൻ / സ്ത്രീ തിരഞ്ഞെടുക്കുക.';return false}
+ if(!document.getElementById('q0').value.trim()){e.textContent='പേര് എഴുതുക.';document.getElementById('q0').focus();return false}
+ if(!document.getElementById('c1').checked||!document.getElementById('c2').checked){e.textContent='രണ്ട് സമ്മതങ്ങളും ടിക്ക് ചെയ്യുക.';return false}
+ e.textContent='';return true;
+}
+document.getElementById('send').onclick=function(){
+ if(!ok())return;
+ var t=encodeURIComponent(build()),w=document.getElementById('wa');
+ w.href='https://api.whatsapp.com/send?phone=91'+NO+'&text='+t;
+ w.hidden=false;
+ window.__rfSent=1;
+ window.location.href='whatsapp://send?phone=91'+NO+'&text='+t;
+};
+document.getElementById('copy').onclick=function(){
+ if(!ok())return;
+ var t=build(),b=this;
+ function done(){b.textContent='കോപ്പി ചെയ്തു. WhatsApp-ൽ പേസ്റ്റ് ചെയ്യുക'}
+ function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){}x.remove()}
+ try{navigator.clipboard.writeText(t).then(done,fb)}catch(x){fb()}
+};
+(function(){var U='https://rameesfit.github.io/rf-fitness/member.html?login=1';function go(){if(window.__rfSent){window.__rfSent=0;setTimeout(function(){location.href=U},400)}}document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});window.addEventListener('pageshow',function(e){if(e.persisted)go()});var wl=document.getElementById('wa');if(wl)wl.addEventListener('click',function(){window.__rfSent=1})})();
+</script>
+</body>
+</html>

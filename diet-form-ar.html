@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نموذج معلومات خطة الغذاء والتمارين</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f7f2;--card:#fff;--tx:#17261c;--mut:#5d7164;--ac:#1f7a4d;--acx:#fff;--bd:#cfdccf;--sel:#dff1e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a14;--card:#18261d;--tx:#e8f2ea;--mut:#9db3a3;--ac:#4fc486;--acx:#08140d;--bd:#2d4535;--sel:#21402e}}
+:root[data-theme="dark"]{--bg:#101a14;--card:#18261d;--tx:#e8f2ea;--mut:#9db3a3;--ac:#4fc486;--acx:#08140d;--bd:#2d4535;--sel:#21402e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 'Noto Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.45rem;line-height:1.4;margin:8px 0 6px}
+h2{font-size:1.1rem;margin:28px 0 10px;color:var(--ac)}
+p.n{color:var(--mut);margin:0 0 16px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 0 12px}
+label.q,.q{display:block;font-weight:600;margin:0 0 8px;font-size:.97rem}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+textarea{min-height:72px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch label{position:relative}
+.ch input{position:absolute;opacity:0;inset:0}
+.ch span{display:block;padding:8px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--bg);font-size:.93rem}
+.ch input:checked+span{background:var(--sel);border-color:var(--ac);font-weight:600}
+.ch input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g button{font:inherit;font-weight:700;padding:16px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.g button.on{border-color:var(--ac);background:var(--sel)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:1.05rem;padding:15px;border:0;border-radius:14px;background:var(--ac);color:var(--acx);cursor:pointer;margin-top:16px}
+.btn.s{background:transparent;color:var(--ac);border:1px solid var(--ac);margin-top:10px}
+.cb{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:.93rem}
+.cb input{margin-top:6px;width:18px;height:18px;accent-color:var(--ac)}
+#err{color:#c0392b;font-weight:600;margin-top:10px}
+a.btn{text-decoration:none;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>نموذج معلومات خطة الغذاء والتمارين</h1>
+<p class="n">اضغط لاختيار الإجابة واكتب عند الحاجة. اكتب قيمًا تقريبية إن لم تكن متأكدًا. معلوماتك سرية.</p>
+<div class="q">أنت:</div>
+<div class="g"><button type="button" data-g="m">رجل</button><button type="button" data-g="f">امرأة</button></div>
+<div id="form" hidden>
+<div id="fields"></div>
+<h2>الموافقة</h2>
+<div class="card">
+<label class="cb"><input type="checkbox" id="c1"><span>أوافق على استخدام هذه المعلومات لإعداد خطتي.</span></label>
+<label class="cb"><input type="checkbox" id="c2"><span>أفهم أن هذه الخطة لا تغني عن علاج الطبيب.</span></label>
+</div>
+<div id="err" role="alert"></div>
+<button type="button" class="btn" id="send">إرسال عبر واتساب</button>
+<a id="wa" class="btn s" hidden>اضغط هنا إذا لم يفتح واتساب</a>
+<button type="button" class="btn s" id="copy">نسخ الإجابات</button>
+</div>
+</main>
+<script>
+var NO="8921843552",gen="",S=[["١. عنك", "1. About you", [["الاسم", "t", null, "", "Name", null], ["العمر", "n", null, "", "Age", null], ["الطول (سم)", "n", null, "", "Height (cm)", null], ["الوزن الحالي (كجم)", "n", null, "", "Current weight (kg)", null], ["الوزن المستهدف (كجم)", "n", null, "", "Target weight (kg)", null], ["محيط الخصر (سم) - اتركه فارغًا إن لم تعرفه", "n", null, "", "Waist (cm) - leave blank if unknown", null], ["أين تقيم الآن؟", "o", ["في بلدي", "مغترب (في الخارج)"], "", "Where are you now?", ["In my home country", "Abroad (expatriate)"]]]], ["٢. حياتك اليومية", "2. Daily life", [["وقت الاستيقاظ", "t", null, "", "Wake-up time", null], ["وقت النوم", "t", null, "", "Bedtime", null], ["ساعات النوم", "n", null, "", "Sleep (hours)", null], ["كيف طبيعة عملك؟", "o", ["معظمه جلوس", "وقوف", "مشي", "حمل أشياء ثقيلة", "لا أعمل"], "", "What is your job like?", ["Mostly sitting", "Standing", "Walking", "Heavy lifting", "No job"]], ["ساعات العمل يوميًا", "n", null, "", "Work hours per day", null], ["هل تعمل بنظام الورديات؟", "o", ["نعم", "لا"], "", "Do you work in shifts?", ["Yes", "No"]], ["كم تمشي يوميًا؟ (دقائق أو عدد الخطوات)", "t", null, "", "How much do you walk daily? (minutes or phone step count)", null], ["هل تمارس الرياضة حاليًا؟", "o", ["لا", "1-2 أيام في الأسبوع", "3-4 أيام في الأسبوع", "5 أيام أو أكثر في الأسبوع"], "", "Do you exercise now?", ["No", "1-2 days a week", "3-4 days a week", "5 or more days a week"]], ["إن كانت الإجابة نعم، ما نوع التمرين وكم دقيقة؟", "t", null, "", "If yes, what exercise and how many minutes?", null]]], ["٣. الطعام (اكتب الكميات، مثال: بيضتان، كوب شاي)", "3. Food (write quantities, e.g. 2 eggs, 1 cup of tea)", [["الصباح", "a", null, "", "Morning", null], ["الغداء", "a", null, "", "Lunch", null], ["المساء", "a", null, "", "Evening", null], ["العشاء", "a", null, "", "Night", null], ["وجبات خفيفة بين الوجبات (بسكويت وغيره)", "a", null, "", "Snacks between meals (biscuits etc.)", null], ["كم كوب شاي أو قهوة يوميًا؟ هل تضيف سكرًا؟", "t", null, "", "Tea/coffee per day? Do you add sugar?", null], ["كمية الماء يوميًا (لتر)", "t", null, "", "Water per day (litres)", null], ["المشروبات الغازية أو العصائر: كم مرة في الأسبوع؟", "t", null, "", "Soft drinks or juice: times per week", null], ["الأكل من الخارج: كم مرة في الأسبوع؟", "t", null, "", "Eating out: times per week", null], ["نوع النظام الغذائي", "o", ["نباتي", "غير نباتي", "بيض فقط"], "", "Diet type", ["Vegetarian", "Non-vegetarian", "Eggs only"]], ["من يطبخ طعامك؟", "o", ["أنا", "الأسرة", "الأصدقاء", "مطعم أو محل"], "", "Who cooks your food?", ["Myself", "Family", "Friends", "Hotel / shop"]], ["أطعمة لا تحبها أو لديك حساسية منها", "a", null, "", "Foods you dislike or are allergic to", null]]], ["٤. زيادة الوزن", "4. Weight gain", [["منذ متى بدأ وزنك يزداد؟", "o", ["خلال سنة", "قبل 1-3 سنوات", "قبل 3-5 سنوات", "قبل أكثر من 5 سنوات", "منذ الطفولة"], "", "Since when did you start gaining weight?", ["Within 1 year", "1-3 years ago", "3-5 years ago", "More than 5 years ago", "Since childhood"]], ["كيف زاد وزنك؟", "o", ["فجأة", "تدريجيًا"], "", "How did you gain weight?", ["Suddenly", "Slowly"]], ["ما السبب في رأيك؟", "m", ["الطعام", "قلة الحركة", "العمل", "التوتر", "قلة النوم", "الأدوية", "مرض", "لا أعرف"], "", "What do you think is the cause?", ["Food", "Lack of exercise", "Job", "Stress", "Lack of sleep", "Medication", "Illness", "Not sure"]], ["هل تأكل أكثر عند التوتر؟", "o", ["لا", "أحيانًا", "غالبًا"], "", "Do you eat more when stressed?", ["No", "Sometimes", "Often"]], ["هل حاولت إنقاص وزنك من قبل؟ ماذا فعلت؟ ولماذا توقفت؟", "a", null, "", "Have you tried to lose weight before? What did you do? Why did you stop?", null]]], ["٥. الصحة", "5. Health", [["الأمراض التي شخصها الطبيب", "m", ["السكري", "ضغط الدم", "الكوليسترول", "الغدة الدرقية", "أمراض القلب", "أمراض الكلى", "أمراض الكبد", "الربو", "لا شيء"], "m", "Conditions diagnosed by a doctor", ["Diabetes", "Blood pressure", "Cholesterol", "Thyroid", "Heart disease", "Kidney disease", "Liver disease", "Asthma", "None"]], ["الأمراض التي شخصها الطبيب", "m", ["السكري", "ضغط الدم", "الكوليسترول", "الغدة الدرقية", "تكيس المبايض (PCOS)", "أمراض القلب", "أمراض الكلى", "أمراض الكبد", "الربو", "لا شيء"], "f", "Conditions diagnosed by a doctor", ["Diabetes", "Blood pressure", "Cholesterol", "Thyroid", "PCOS", "Heart disease", "Kidney disease", "Liver disease", "Asthma", "None"]], ["أمراض أخرى إن وجدت", "a", null, "", "Other conditions, if any", null], ["الأدوية المنتظمة", "a", null, "", "Regular medicines", null], ["آلام المفاصل أو الظهر أو إصابات - أين؟", "a", null, "", "Joint pain, back pain or injury - where?", null], ["هل تشعر بألم في الصدر أو ضيق في التنفس أو دوار أثناء التمرين؟", "o", ["لا", "أحيانًا", "غالبًا"], "", "Chest pain, breathlessness or dizziness during exercise?", ["No", "Sometimes", "Often"]], ["هل تتجنب الأكل بشكل مفرط أو تتقيأ بعد الأكل؟", "o", ["لا", "نعم"], "", "Do you skip meals excessively or vomit after eating?", ["No", "Yes"]], ["هل تدخن؟", "o", ["لا", "نعم"], "m", "Do you smoke?", ["No", "Yes"]], ["هل الدورة الشهرية منتظمة؟", "o", ["نعم", "لا", "انقطع الطمث"], "f", "Are your periods regular?", ["Yes", "No", "Menopause reached"]], ["هل أنتِ حامل أو مرضعة؟", "o", ["لا", "حامل", "مرضعة"], "f", "Are you pregnant or breastfeeding?", ["No", "Pregnant", "Breastfeeding"]], ["هل زاد وزنك بعد الولادة؟", "o", ["نعم", "لا", "لا ينطبق"], "f", "Did you gain weight after childbirth?", ["Yes", "No", "Not applicable"]], ["المكملات الغذائية التي تتناولها حاليًا", "a", null, "", "Supplements you take now", null], ["نتائج تحاليل الدم (السكر، الكوليسترول، الغدة الدرقية، فيتامين د، ب12، الكبد، الكلى)", "a", null, "", "Blood test results (sugar, cholesterol, thyroid, vitamin D, B12, liver, kidney)", null]]], ["٦. الإمكانيات", "6. Your setup", [["أين يمكنك ممارسة التمارين؟", "m", ["المنزل أو الغرفة", "السطح أو الخارج", "النادي الرياضي"], "", "Where can you exercise?", ["Home / room", "Terrace / outdoors", "Gym"]], ["المعدات المتوفرة (دمبل، حبل مقاومة، سجادة يوغا)", "t", null, "", "Equipment you have (dumbbells, resistance band, yoga mat)", null], ["كم دقيقة متاحة يوميًا؟", "n", null, "", "Minutes available per day", null], ["التغيير الذي تريده خلال شهر", "t", null, "", "Change you want in one month", null], ["الوقت المناسب", "m", ["الصباح", "الظهر", "المساء", "الليل"], "", "Convenient time", ["Morning", "Afternoon", "Evening", "Night"]]]]],UI={"lang": "ar", "e1": "اختر رجل أو امرأة أولًا.", "e2": "اكتب اسمك.", "e3": "ضع علامة على الموافقتين.", "copied": "تم النسخ. الصقها في واتساب."};
+var F=document.getElementById("fields"),h="",id=0;
+S.forEach(function(s){
+ h+="<h2>"+s[0]+"</h2>";
+ s[2].forEach(function(f){
+  var i=id++,g=f[3],n="q"+i;
+  h+="<div class=\"card\" data-i=\""+i+"\" data-g=\""+g+"\""+(g?" hidden":"")+">";
+  if(f[1]=="t")h+="<label class=\"q\" for=\""+n+"\">"+f[0]+"</label><input type=\"text\" id=\""+n+"\">";
+  else if(f[1]=="n")h+="<label class=\"q\" for=\""+n+"\">"+f[0]+"</label><input type=\"number\" inputmode=\"decimal\" id=\""+n+"\">";
+  else if(f[1]=="a")h+="<label class=\"q\" for=\""+n+"\">"+f[0]+"</label><textarea id=\""+n+"\"></textarea>";
+  else{
+   h+="<div class=\"q\">"+f[0]+"</div><div class=\"ch\">";
+   f[2].forEach(function(o,j){h+="<label><input type=\""+(f[1]=="o"?"radio":"checkbox")+"\" name=\""+n+"\" value=\""+f[5][j]+"\"><span>"+o+"</span></label>"});
+   h+="</div>";
+  }
+  h+="</div>";
+ });
+});
+F.innerHTML=h;
+document.querySelectorAll(".g button").forEach(function(b){b.onclick=function(){
+ gen=b.dataset.g;
+ document.querySelectorAll(".g button").forEach(function(x){x.classList.toggle("on",x==b)});
+ document.getElementById("form").hidden=false;
+ document.querySelectorAll(".card[data-g]").forEach(function(c){if(c.dataset.g)c.hidden=c.dataset.g!=gen});
+ document.getElementById("form").scrollIntoView({behavior:"smooth"});
+}});
+function build(){
+ var out="*Diet & Exercise Plan: Information Form* ("+(gen=="m"?"Male":"Female")+", "+UI.lang+" form)\n",idx=0;
+ S.forEach(function(s){
+  var lines=[];
+  s[2].forEach(function(f){
+   var c=F.querySelector(".card[data-i=\""+(idx++)+"\"]");
+   if(c.hidden)return;
+   var v="";
+   if(f[1]=="o"||f[1]=="m")v=[].map.call(c.querySelectorAll("input:checked"),function(x){return x.value}).join(", ");
+   else v=c.querySelector("input,textarea").value.trim();
+   if(v)lines.push(f[4].split(" (")[0].split("?")[0]+": "+v);
+  });
+  if(lines.length)out+="\n*"+s[1].split(" (")[0]+"*\n"+lines.join("\n")+"\n";
+ });
+ return out;
+}
+function ok(){
+ var e=document.getElementById("err");
+ if(!gen){e.textContent=UI.e1;return false}
+ if(!document.getElementById("q0").value.trim()){e.textContent=UI.e2;document.getElementById("q0").focus();return false}
+ if(!document.getElementById("c1").checked||!document.getElementById("c2").checked){e.textContent=UI.e3;return false}
+ e.textContent="";return true;
+}
+document.getElementById("send").onclick=function(){
+ if(!ok())return;
+ var t=encodeURIComponent(build()),w=document.getElementById("wa");
+ w.href="https://api.whatsapp.com/send?phone=91"+NO+"&text="+t;
+ w.hidden=false;
+ window.__rfSent=1;
+ window.location.href="whatsapp://send?phone=91"+NO+"&text="+t;
+};
+document.getElementById("copy").onclick=function(){
+ if(!ok())return;
+ var t=build(),b=this;
+ function done(){b.textContent=UI.copied}
+ function fb(){var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");done()}catch(e){}x.remove()}
+ try{navigator.clipboard.writeText(t).then(done,fb)}catch(x){fb()}
+};
+(function(){var U='https://rameesfit.github.io/rf-fitness/member.html?login=1';function go(){if(window.__rfSent){window.__rfSent=0;setTimeout(function(){location.href=U},400)}}document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});window.addEventListener('pageshow',function(e){if(e.persisted)go()});var wl=document.getElementById('wa');if(wl)wl.addEventListener('click',function(){window.__rfSent=1})})();
+</script>
+</body>
+</html>
