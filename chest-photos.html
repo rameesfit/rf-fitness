@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RF - Chest ഫോട്ടോ</title>
+<style>
+body{margin:0;padding:12px;font-family:system-ui,sans-serif;background:#10201f;color:#eef;max-width:430px;margin-inline:auto}
+input,button,textarea{font-size:16px;border-radius:8px;border:0;padding:10px;box-sizing:border-box}
+input,textarea{width:100%}button{background:#DE8F00;color:#1A1205;font-weight:700}
+.o{border:3px solid #2a4644;border-radius:10px;padding:6px;margin:8px 0}.o.on{border-color:#DE8F00}
+.o img{width:49%;border-radius:6px}.o img+img{margin-left:2%}
+</style></head><body>
+<h2 id="h">ലോഡ് ആകുന്നു...</h2>
+<p><button id="pv">◀ മുമ്പത്തേത്</button> <button id="nx">അടുത്തത് ▶</button></p>
+<input id="q" placeholder="ഇംഗ്ലീഷിൽ search (ഉദാ: machine press)">
+<div id="l"></div>
+<p><button id="cp">തിരഞ്ഞെടുത്തത് Copy ചെയ്യുക</button></p><textarea id="t" rows="6" readonly></textarea>
+<script>
+var N=['Barbell Bench Press','Incline Barbell Press','Decline Bench Press','Smith Machine Bench Press','Dumbbell Bench Press','Incline Dumbbell Press','Decline Dumbbell Press','Dumbbell Fly','Incline Dumbbell Fly','Machine Chest Press','Incline Chest Press Machine','Decline Chest Press Machine','Pec Deck Fly','Cable Crossover','Upper Chest Cable Crossover','High-to-Low Cable Fly','Incline Cable Fly','Push-up','Decline Push-up','Chest Dip','Dumbbell Pullover','Knee Push-up','Incline Push-up','Assisted Chest Dip'];
+var BASE='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/',DB=[],i=0,P={};
+try{P=JSON.parse(localStorage.getItem('rf_pick')||'{}')}catch(e){}
+function $(x){return document.getElementById(x)}
+function words(s){return s.toLowerCase().replace(/push-?ups?/g,'pushup').replace(/fly(es)?|flye/g,'fly').replace(/dips/g,'dip').split(/[^a-z]+/).filter(Boolean)}
+function list(){
+ var w=words($('q').value||N[i]);
+ return DB.map(function(e){var n=words(e.name),hit=w.filter(function(x){return n.indexOf(x)>=0}).length;return{e:e,s:hit*10-n.length+((e.primaryMuscles||[]).indexOf('chest')>=0?3:0),h:hit}})
+ .filter(function(x){return x.h}).sort(function(a,b){return b.s-a.s}).slice(0,8)}
+function out(){$('t').value=N.filter(function(n){return P[n]}).map(function(n){return n+' = '+P[n]}).join('\n')}
+function draw(){
+ $('h').textContent=(i+1)+'/'+N.length+' '+N[i];$('l').textContent='';
+ var add=function(id,label,imgs){var d=document.createElement('div');d.className='o'+(P[N[i]]===id?' on':'');
+  imgs.slice(0,2).forEach(function(p){var m=document.createElement('img');m.loading='lazy';m.src=BASE+'exercises/'+p;d.appendChild(m)});
+  var s=document.createElement('div');s.textContent=label;d.appendChild(s);
+  d.onclick=function(){P[N[i]]=id;try{localStorage.setItem('rf_pick',JSON.stringify(P))}catch(e){}out();draw()};$('l').appendChild(d)};
+ list().forEach(function(x){add(x.e.id,x.e.name,x.e.images)});
+ add('OWN','ഇതിൽ ശരിയായ ഫോട്ടോ ഇല്ല',[]);out()}
+function go(d){i=(i+d+N.length)%N.length;$('q').value='';draw();scrollTo(0,0)}
+$('pv').onclick=function(){go(-1)};$('nx').onclick=function(){go(1)};$('q').oninput=draw;
+$('cp').onclick=function(){var b=this;navigator.clipboard.writeText($('t').value).then(function(){b.textContent='Copy ആയി ✓'}).catch(function(){$('t').select()})};
+fetch(BASE+'dist/exercises.json').then(function(r){return r.json()}).then(function(j){DB=j;draw()}).catch(function(){$('h').textContent='ഫോട്ടോ ലിസ്റ്റ് കിട്ടിയില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും തുറക്കുക.'});
+</script></body></html>
