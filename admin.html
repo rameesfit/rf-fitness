@@ -44,7 +44,7 @@ details.day>summary{list-style:none;cursor:pointer;padding:14px 16px;display:fle
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="config.js"></script><script src="guide.js?v=20"></script>
+<script src="config.js"></script><script src="guide.js?v=22"></script>
 <script>
 firebase.initializeApp(FIREBASE_CONFIG);var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)},P=[],cur=null,M={};
 var GR={};EX.forEach(function(e,i){if(!e.hide)(GR[e.g||'Other']=GR[e.g||'Other']||[]).push('<option value="'+i+'">'+e.n+'</option>')});var opts=Object.keys(GR).map(function(g){return '<optgroup label="'+g+'">'+GR[g].join('')+'</optgroup>'}).join('');
@@ -102,7 +102,7 @@ function blankWeek(){return WD.map(function(n){return{day:n,title:'',rest:false,
 function normWeek(x){return(x.length==7&&x[0].day=='Sunday')?x:blankWeek()}
 $('cc').onclick=function(){var id=$('cs').value;if(!id||!cur)return;P=normWeek(JSON.parse(M[id].plan||'[]'));draw()};
 var MAXG=4,PEND={},TK={},TRAY={},OPEN={};
-var SEC=[{n:'Chest',a:[0,5,6,1,47,48,7,49,50,2,8,3,51,4,52,53]},{n:'Back',a:[10,54,55,12,13,14,56,57,58,15,59]},{n:'Shoulders',a:[17,16,76,77,19,78,20,79,80,81,82,21]},{n:'Shoulders - Front & Side',a:[17,16,76,77,19,78,20,79,80]},{n:'Shoulders - Front',a:[17,16,76,77,20,79]},{n:'Shoulders - Side',a:[19,78,80]},{n:'Shoulders - Rear',a:[81,82,21]},{n:'Traps',a:[80,22,83]},{n:'Biceps',a:[23,24,25,60,26,61,62,63,64]},{n:'Triceps',a:[65,28,66,67,68,69,92,93]},{n:'Quadriceps',a:[70,31,71,72,32,36,33,34]},{n:'Hamstrings',a:[35,37]},{n:'Glutes',a:[38,73,74]},{n:'Calves',a:[40,75]},{n:'Abs',a:[84,85,86,87,45]},{n:'Obliques',a:[88,89,90,91]}];
+var SEC=[{n:'Chest',a:[0,5,6,1,47,48,7,49,50,2,8,3,51,4,52,53]},{n:'Back',a:[10,54,55,12,13,14,56,57,58,15,59]},{n:'Shoulders',a:[17,16,76,77,19,78,20,79,80,81,82,21]},{n:'Shoulders - Front & Side',a:[17,16,76,77,19,78,20,79,80]},{n:'Shoulders - Front',a:[17,16,76,77,20,79]},{n:'Shoulders - Side',a:[19,78,80]},{n:'Shoulders - Rear',a:[81,82,21]},{n:'Traps',a:[80,22,83]},{n:'Biceps',a:[23,24,25,60,26,61,62,63,64]},{n:'Triceps',a:[65,28,66,67,68,69,92,93]},{n:'Forearms',a:[96,97]},{n:'Legs',a:[70,31,71,72,32,36,33,34,35,37,38,73,74,40,75]},{n:'Quadriceps',a:[70,31,71,72,32,36,33,34]},{n:'Hamstrings',a:[35,37]},{n:'Glutes',a:[38,73,74]},{n:'Calves',a:[40,75]},{n:'Abs',a:[84,85,86,87,45,94,95]},{n:'Obliques',a:[88,89,90,91]}];
 function eh(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function secDef(n){for(var k=0;k<SEC.length;k++)if(SEC[k].n==n)return SEC[k];return{custom:1}}
 function secOpts(cur,withCustom){var h=SEC.map(function(x){return '<option value="'+eh(x.n)+'"'+(x.n==cur?' selected':'')+'>'+eh(x.n)+'</option>'}).join('');if(cur&&!SEC.some(function(x){return x.n==cur}))h='<option selected value="'+eh(cur)+'">'+eh(cur)+'</option>'+h;return h+'<option value="__c">Other / custom...</option>'}

@@ -553,5 +553,13 @@ EX.push(X("Arms","Triceps Cable Pushdown",'','3 x 10-15','2-1-2','60 sec',["Stan
 EX[EX.length-1].img="triceps-cable-pushdown.jpg";
 EX.push(X("Arms","Triceps Rope Pushdown",'','3 x 10-15','2-1-2','60 sec',["Stand tall, elbows tucked in, hold the rope with both hands", "Push down and spread the rope apart at the bottom", "Return slowly, keep the elbows still"],"Swinging the body or flaring the elbows."));
 EX[EX.length-1].img="triceps-rope-pushdown.jpg";
+EX.push(X("Abs","Captain's Chair Leg Raise",'','3 x 10-15','2-1-2','60 sec',["Back against the pad, forearms on the arm rests, hold the handles", "Raise the legs in front of you until about hip height", "Lower slowly without swinging"],"Swinging the body or using momentum."));
+EX[EX.length-1].img="abs-06-captains-chair-leg-raise.jpg";
+EX.push(X("Abs","Decline Bench Leg Raise",'','3 x 10-15','2-1-2','60 sec',["Lie on the decline bench and hold the bench behind your head", "Pull the knees in toward the chest", "Lower the legs slowly without arching the lower back"],"Swinging the legs or arching the back."));
+EX[EX.length-1].img="abs-07-decline-bench-leg-raise.jpg";
+EX.push(X("Forearms","Reverse Barbell Curl",'','3 x 10-12','2-1-2','60 sec',["Stand tall, hold the bar with an overhand grip, hands shoulder width", "Curl the bar up, keep the elbows at your sides", "Lower slowly with the wrists straight"],"Swinging the body or letting the wrists bend back."));
+EX[EX.length-1].img="forearm-01-reverse-barbell-curl.jpg";
+EX.push(X("Forearms","Wrist Curl Machine",'','3 x 12-15','2-1-2','60 sec',["Rest the forearms on the pad and hold the handle", "Curl the wrists up using only the forearms", "Lower slowly until you feel a stretch"],"Lifting the elbows off the pad or using the shoulders."));
+EX[EX.length-1].img="forearm-02-wrist-curl-machine.jpg";
 EX.forEach(function(e){if(!e.img)e.hide=1});
-I18N.ml.sec.Obliques='Obliques';I18N.ar.sec.Obliques='البطن الجانبي';
+I18N.ml.sec.Obliques='Obliques';I18N.ar.sec.Obliques='البطن الجانبي';I18N.ml.sec.Forearms='കൈത്തണ്ട';I18N.ar.sec.Forearms='الساعد';
