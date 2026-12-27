@@ -164,13 +164,10 @@ function renderPlan(id,plan){var el=document.getElementById(id);if(!el)return;
       var e=EX[t.k];if(!e)return;
       var cu=(LANG=='ml'&&e.ml)?e.ml:e.cues,bd=(LANG=='ml'&&e.mlbad)?e.mlbad:e.bad,cl='<ol class="cue">'+cu.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ol>';
       if(e.img){h+=rpCard(i,k,e.n,'<div class="figw" style="max-width:100%;padding:0"><img src="'+e.img+'" alt="'+e.n+'" style="display:block;width:100%;position:relative;z-index:1"></div>',t,cl,bd,sn(t.sec||''));return}
-      var pro=proSvg(t.k,GENDER,t.tempo||e.tempo);
-      h+=rpCard(i,k,e.n,'<div class="figw"'+(CF3[t.k]?' data-k="'+t.k+'" data-tp="'+rpE(t.tempo||e.tempo)+'"':'')+'>'+'<svg class="fig" viewBox="0 0 200 '+(pro?180:118)+'" role="img" aria-label="'+e.n+' animation">'+(pro||e.svg)+'</svg></div>'+(CF3[t.k]?legend3(t.k):(pro?proLegend(t.k):'')),t,cl,bd,sn(t.sec||''))});
+      h+=rpCard(i,k,e.n,'',t,cl,bd,sn(t.sec||''))});
     h+='</div></details>'});
-  el.innerHTML=RPCSS+PROCSS+h;
-  auto3(el);
-  el.querySelectorAll('details.dy').forEach(function(d){if(d.open)d.classList.add('go');d.addEventListener('toggle',function(){d.classList.toggle('go',d.open)})});
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)el.querySelectorAll('svg').forEach(function(s){s.pauseAnimations()})}
+  el.innerHTML=RPCSS+h;
+  el.querySelectorAll('details.dy').forEach(function(d){if(d.open)d.classList.add('go');d.addEventListener('toggle',function(){d.classList.toggle('go',d.open)})});}
 
 // ================= Muscle-body figures (male / female), front view. Chest exercises first =================
 var GENDER='male';function setGender(g){GENDER=(g=='female')?'female':'male'}
