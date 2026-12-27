@@ -302,6 +302,7 @@ M:['guava:x yogurt:x','strawberry:x yogurt:x','papaya:x almond:x','orange:x waln
 S:['banana:x soybean:x','spotato:c tofu:p','spotato:c cheese:x white:x','chana:c carrot:x','cherupayar:c carrot:x','spotato:c chicken:p','popcorn:c yogurt:x','soybean:x carrot:x'],
 N:['milk:x almond:x','yogurt:x walnut:x','milk:x','soymilk:x almond:x','soymilk:x']};
 var BASE={chapati:2,wdosa:2,bread:2,oats:50,spotato:150,cherupayar:150,pasta:200,rice:200,chana:40,popcorn:30};
+var CAP={rice:400,pasta:400,oats:100,bread:4,chapati:4,wdosa:4,spotato:300,cherupayar:250,chana:60,popcorn:40};
 var FIX={veg:150,salad:150,carrot:100,avocado:30,apple:1,banana:1,guava:150,strawberry:150,papaya:150,orange:1,almond:15,walnut:15,pb:15,chana:30,soybean:80,yogurt:150,milk:250,soymilk:250,cheese:1,white:2,oliveoil:1};
 /* kcal change, protein g/kg, protein food g, lunch rice g, oil tsp, whole eggs, whites, meals */
 var G={loss:['Weight loss',-350,2,120,120,3,2,2,5],maint:['Maintain',0,1.6,120,160,4,2,0,4],muscle:['Muscle build',250,2,150,200,4,3,3,5],gain:['Weight gain',400,1.8,150,300,5.5,4,0,5],
@@ -353,12 +354,12 @@ function day(d,slots,g,ok,tg,pt,rice){var meals=[],left=g[6];
   else if(Math.abs(gap)>pt*.05){var mp=0;meals.forEach(function(m){m.it.forEach(function(o){if(o[2]==='p')mp+=F[o[0]][3]*o[1]})});
    if(mp){var k=Math.min(1.4,Math.max(.7,(mp+gap)/mp));meals.forEach(function(m){m.it.forEach(function(o){if(o[2]==='p')o[1]*=k})})}}}
  function fitK(){var t=sum(),ck=0;meals.forEach(function(m){m.it.forEach(function(o){if(o[2]==='c')ck+=F[o[0]][2]*o[1]})});
-  if(ck){var k=Math.min(2.4,Math.max(.4,(ck+tg-t[0]-oil*.5)/ck));meals.forEach(function(m){m.it.forEach(function(o){if(o[2]==='c')o[1]*=k})})}}
- fitP();fitK();fitP();fitK();
- var short=tg-sum()[0]-oil*.5;
- if(short>120&&ok.almond)meals[0].it.push(['almond',Math.min(40,short/5.8),'x']);
- short=tg-sum()[0]-oil*.5;
- if(short>150&&ok.milk)meals[meals.length-1].it.push(['milk',Math.min(300,short/.6),'x']);
+  if(ck){var k=Math.min(2.4,Math.max(.4,(ck+tg-t[0]-oil*.5)/ck));meals.forEach(function(m){m.it.forEach(function(o){if(o[2]==='c')o[1]=Math.min(CAP[o[0]],o[1]*k)})})}}
+ fitP();fitK();fitP();
+ meals.forEach(function(m){if(m.s!=='S')m.it.forEach(function(o){if(o[2]==='p'&&F[o[0]][1]==='g')o[1]=Math.max(o[1],120)})});
+ fitK();
+ function add(mi,k,max){var short=tg-sum()[0]-oil*.5;if(short<100||!ok[k])return;var it=meals[mi].it,e=it.filter(function(o){return o[0]===k})[0],have=e?e[1]:0,q=Math.min(max-have,short/F[k][2]);if(F[k][1]==='pc')q=Math.floor(q);if(q<=0)return;if(e)e[1]+=q;else it.push([k,q,'x'])}
+ var end=meals.length-1;add(0,'pb',30);add(1,'banana',2);add(0,'almond',40);add(1,'almond',30);add(end,'milk',300);add(end,'soymilk',300);add(1,'walnut',30);
  var t=sum();t[0]+=oil*.5;t[3]+=g[5]*2.5;return{meals:meals,t:t}}
 var old=$('abuild').onclick,oldAi=$('aigo').onclick;
 $('aigo').onclick=function(e){var r=risk($('aform').value);if(r.length){$('aim').textContent='Doctor first. No plan made. Check: '+r.join(' | ');return}oldAi.call(this,e)};
@@ -373,6 +374,7 @@ $('abuild').onclick=function(e){var m=$('abm'),v={},form=$('aform').value.trim()
  var g=G[$('atype').value];if(!g){m.textContent='Select the goal.';return}
  if([].slice.call(document.querySelectorAll('.ast:checked')).some(function(x){return x.value!=='Kerala'})){return old.call(self,e)}
  var key=$('atype').value,peak=key==='peak',slots=SL[g[8]],al=allowed(v),p=pools(al.ok,slots,peak);
+ if(g[1]>0)p.D=p.D.filter(function(i){return /:c/.test(C.D[i])});
  if(slots.some(function(s){return !p[s].length})){m.textContent='Not enough allowed foods for: '+slots.filter(function(s){return !p[s].length}).map(function(s){return NM[s]}).join(', ');return}
  if($('diet').value.trim()&&!confirm('Replace the current diet plan text?'))return;
  var fem=/^f/.test(v.sex),maint=(10*w+6.25*h-5*a+(fem?-161:5))*({low:1.375,moderate:1.55,high:1.725}[v.activity]||1.55);
